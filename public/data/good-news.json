@@ -1,9 +1,9 @@
 {
   "dataset": "vibe-o-meter/good-news",
-  "lastUpdated": "2026-11-30T06:23:02.764Z",
-  "count24h": 41,
+  "lastUpdated": "2026-11-30T06:55:06.732Z",
+  "count24h": 42,
   "count7d": 408,
-  "constructiveClusterCount": 36,
+  "constructiveClusterCount": 38,
   "top5DailyAntidote": [
     {
       "title": "The UAE’s genome project could transform health care",
@@ -28,6 +28,32 @@
       "isPast24h": true,
       "isPast48h": true,
       "antidoteRank": 0.61
+    },
+    {
+      "title": "NHS blood test could help solve thousands of mystery cancer cases",
+      "description": "The ctDNA blood test looks for tell-tale genetic material that can suggest where the cancer began.",
+      "sentiment": 0.477,
+      "significanceScore": 0.587,
+      "factors": [
+        55,
+        70,
+        65,
+        20
+      ],
+      "clusterId": "nhs-rolls-out-ctdna-blood-test-for-advanced-cancer",
+      "clusterStory": "NHS Rolls Out ctDNA Blood Test for Advanced Cancer",
+      "outletCount": 2,
+      "explanation": "New NHS ctDNA blood test trial shows promise in accurately identifying mystery cancer origins for thousands of patients. [Event Base: +0.43 | Editorial Framing: +0.04]",
+      "category": "health",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/01f4/live/5770a220-ea3d-11f1-9fc4-ef897a334b75.jpg",
+      "sourceId": "bbc",
+      "sourceName": "BBC News",
+      "region": "UK",
+      "link": "https://www.bbc.co.uk/news/articles/ck62pw71237wo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 30 Nov 2026 00:10:40 GMT",
+      "isPast24h": true,
+      "isPast48h": true,
+      "antidoteRank": 0.587
     },
     {
       "title": "Pakistani astronaut returns to Earth after landmark mission to China’s space station",
@@ -106,32 +132,6 @@
       "isPast24h": false,
       "isPast48h": true,
       "antidoteRank": 0.557
-    },
-    {
-      "title": "NHS blood test could help solve thousands of mystery cancer cases",
-      "description": "The ctDNA blood test looks for tell-tale genetic material that can suggest where the cancer began.",
-      "sentiment": 0.477,
-      "significanceScore": 0.523,
-      "factors": [
-        55,
-        70,
-        65,
-        20
-      ],
-      "clusterId": "nhs-to-test-ai-technology-in-world-s-largest-breast-cancer-screening-trial",
-      "clusterStory": "NHS to Test AI Technology in World's Largest Breast Cancer Screening Trial",
-      "outletCount": 4,
-      "explanation": "New NHS ctDNA blood test trial shows promise in accurately identifying mystery cancer origins for thousands of patients. [Event Base: +0.43 | Editorial Framing: +0.04]",
-      "category": "health",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/01f4/live/5770a220-ea3d-11f1-9fc4-ef897a334b75.jpg",
-      "sourceId": "bbc",
-      "sourceName": "BBC News",
-      "region": "UK",
-      "link": "https://www.bbc.co.uk/news/articles/ck62pw71237wo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 30 Nov 2026 00:10:40 GMT",
-      "isPast24h": true,
-      "isPast48h": true,
-      "antidoteRank": 0.523
     }
   ],
   "constructiveClusters": [
@@ -1450,7 +1450,8 @@
       "summarySynthesizedSig": "china-s-shenzhou-23-spacecraft-returns-to-earth|v1|h1",
       "lastEvaluatedCoverageMs": 1796014300000,
       "evaluatedDesyncTokens": [
-        "carry"
+        "carry",
+        "comple"
       ],
       "primaryLocation": {
         "name": "Tiangong Space Station",
@@ -1661,6 +1662,127 @@
           "imageUrl": null,
           "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQazdOTy1xdWJWZ0hZVkUtc21uZG1YOFhQMVVNZ3c1VVgyRDJrWXNEWXR3R3gzYS1fOGk1RDNfeDZoMng5ODNuWG9fM1FPLUZuYmV4TVdlNkhpci16R2JwREdEMmhDcy1ZSWk5aEpkWGZYWVNMaTUxMmVza0JTU01ZN3JQT0RxTXotZVlSZmNKbUYwMzgybVJYQjI1V0U3YWd1eGdTQnFxOTh3YnlzbWlzZE5oZUFGQ3hNNzhGYjRTYw?oc=5",
           "pubDate": "Sun, 29 Nov 2026 21:47:27 GMT"
+        }
+      ]
+    },
+    {
+      "id": "nhs-rolls-out-ctdna-blood-test-for-advanced-cancer",
+      "story": "NHS Rolls Out ctDNA Blood Test for Advanced Cancer",
+      "summary": "The NHS in England has launched a nationwide deployment of circulating tumor DNA (ctDNA) blood tests to identify primary tumor origins in advanced cancer patients. The precision diagnostic tool scans for free-floating genetic material, aiming to replace months of invasive exploratory biopsies with rapid targeted treatments.",
+      "version": 1,
+      "summarySynthesizedSig": "nhs-rolls-out-ctdna-blood-test-for-advanced-cancer|v1|h1",
+      "primaryLocation": {
+        "name": "London",
+        "region": "England, United Kingdom",
+        "countryIso": "gb",
+        "lat": 51.5074,
+        "lon": -0.1278,
+        "lng": -0.1278,
+        "zoom": 9,
+        "whyHere": "NHS England announced the nationwide clinical rollout of the ctDNA diagnostic program from London."
+      },
+      "briefing": {
+        "whyItMattersLabel": "Why It Matters",
+        "whyItMatters": "The diagnostic rollout provides immediate clinical utility by shortening the period required to locate origin tumors in complex, metastatic cancers from months to days. By identifying genetic markers via a simple blood draw, the NHS reduces diagnostic waiting lists and avoids costly, high-risk invasive biopsies, allowing oncologists to tailor precision therapies far earlier.",
+        "whatsNextLabel": "What's Next",
+        "whatsNext": "Regional NHS hospital trusts across England will integrate the blood tests into standard diagnostic pathways for complex oncology patients. Health authorities will track clinical trial data to assess overall patient survival rate improvements and diagnostic cost savings."
+      },
+      "evolutionHistory": [
+        {
+          "version": 1,
+          "type": "initial",
+          "timestamp": "2026-11-30T00:10:40.000Z",
+          "batchConsolidatedAt": "2026-11-30T06:53:12.869Z",
+          "headline": "NHS Rolls Out ctDNA Blood Test for Advanced Cancer",
+          "summary": "The NHS in England has launched a nationwide deployment of circulating tumor DNA (ctDNA) blood tests to identify primary tumor origins in advanced cancer patients. The precision diagnostic tool scans for free-floating genetic material, aiming to replace months of invasive exploratory biopsies with rapid targeted treatments.",
+          "outletCount": 2,
+          "note": "Initial cluster formation on the wire"
+        }
+      ],
+      "domains": [
+        "health",
+        "science"
+      ],
+      "concepts": [
+        "liquid-biopsy",
+        "cancer-detection",
+        "ctdna-test"
+      ],
+      "entities": [
+        "National Health Service"
+      ],
+      "temporalKind": "announcement",
+      "eventDate": "2026-11-30",
+      "eventTime": {
+        "startDate": "2026-11-30",
+        "endDate": null,
+        "timeOfDay": null,
+        "precision": "day",
+        "label": "Mon Nov 30, 2026",
+        "sourceBacked": true,
+        "clarifiedAt": null
+      },
+      "eventTimeLabel": "Mon Nov 30, 2026",
+      "topic": "health",
+      "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-blood-test_7396906.jpg?20261104132648",
+      "averageSentiment": 0.47,
+      "eventBase": 0.433,
+      "significanceScore": 0.545,
+      "factors": [
+        55,
+        70,
+        65,
+        17
+      ],
+      "sentimentSpread": 0.01,
+      "outletCount": 2,
+      "regionsCovered": [
+        "UK"
+      ],
+      "firstSeenAt": "2026-11-30T00:10:40.000Z",
+      "latestUpdateAt": "2026-11-30T03:24:00.000Z",
+      "coverage": [
+        {
+          "sourceId": "skynews",
+          "sourceName": "Sky News",
+          "region": "UK",
+          "title": "Blood test could benefit thousands of patients with advanced cancer",
+          "description": "Patients in England with advanced cancer where the original source of their tumour cannot be identified could benefit from a new blood test being rolled out on the NHS.",
+          "sentiment": 0.466,
+          "eventBase": 0.433,
+          "framingMod": 0.033,
+          "factors": [
+            55,
+            70,
+            65,
+            15
+          ],
+          "explanation": "England's NHS rolls out a new blood test expected to aid thousands of advanced cancer patients. [Event Base: +0.43 | Editorial Framing: +0.03]",
+          "category": "health",
+          "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-blood-test_7396906.jpg?20261104132648",
+          "link": "https://news.sky.com/story/blood-test-could-benefit-thousands-of-patients-with-advanced-cancer-13618229",
+          "pubDate": "Mon, 30 Nov 2026 03:24:00 +0000"
+        },
+        {
+          "sourceId": "bbc",
+          "sourceName": "BBC News",
+          "region": "UK",
+          "title": "NHS blood test could help solve thousands of mystery cancer cases",
+          "description": "The ctDNA blood test looks for tell-tale genetic material that can suggest where the cancer began.",
+          "sentiment": 0.477,
+          "eventBase": 0.433,
+          "framingMod": 0.044,
+          "factors": [
+            55,
+            70,
+            65,
+            20
+          ],
+          "explanation": "New NHS ctDNA blood test trial shows promise in accurately identifying mystery cancer origins for thousands of patients. [Event Base: +0.43 | Editorial Framing: +0.04]",
+          "category": "health",
+          "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/01f4/live/5770a220-ea3d-11f1-9fc4-ef897a334b75.jpg",
+          "link": "https://www.bbc.co.uk/news/articles/ck62pw71237wo?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Mon, 30 Nov 2026 00:10:40 GMT"
         }
       ]
     },
@@ -7774,6 +7896,127 @@
       ]
     },
     {
+      "id": "uk-enforces-strict-social-housing-safety-deadlines-under-awaab-s-law",
+      "story": "UK Enforces Strict Social Housing Safety Deadlines Under Awaab's Law",
+      "summary": "The UK government introduced enforceable regulatory deadlines forcing social housing landlords to fix hazardous damp, severe mold, and extreme temperatures within strict statutory windows. The legal mandates enforce Awaab's Law, enacted following the 2020 death of two-year-old Awaab Ishak from prolonged toxic mold exposure.",
+      "version": 1,
+      "summarySynthesizedSig": "uk-enforces-strict-social-housing-safety-deadlines-under-awaab-s-law|v1|h1",
+      "primaryLocation": {
+        "name": "London",
+        "region": "England, United Kingdom",
+        "countryIso": "gb",
+        "lat": 51.5074,
+        "lon": -0.1278,
+        "lng": -0.1278,
+        "zoom": 9,
+        "whyHere": "The UK government unveiled nationwide social housing regulatory deadlines from London."
+      },
+      "briefing": {
+        "whyItMattersLabel": "Why It Matters",
+        "whyItMatters": "The regulations shift legal leverage directly to social housing tenants by establishing mandatory repair timelines for life-threatening structural defects, stripping housing associations and councils of stall tactics. Local authorities and social landlords face severe balance-sheet pressure, caught between strict legal liability for non-compliance and multi-billion-pound maintenance backlogs in aging housing stock.",
+        "whatsNextLabel": "What's Next",
+        "whatsNext": "The Housing Ombudsman and Regulator of Social Housing will begin formal enforcement of the emergency repair windows. Compliance metrics and potential statutory financial penalties will face their first official review in upcoming regulatory audit reports."
+      },
+      "evolutionHistory": [
+        {
+          "version": 1,
+          "type": "initial",
+          "timestamp": "2026-11-29T22:31:48.000Z",
+          "batchConsolidatedAt": "2026-11-30T06:53:14.842Z",
+          "headline": "UK Enforces Strict Social Housing Safety Deadlines Under Awaab's Law",
+          "summary": "The UK government introduced enforceable regulatory deadlines forcing social housing landlords to fix hazardous damp, severe mold, and extreme temperatures within strict statutory windows. The legal mandates enforce Awaab's Law, enacted following the 2020 death of two-year-old Awaab Ishak from prolonged toxic mold exposure.",
+          "outletCount": 2,
+          "note": "Initial cluster formation on the wire"
+        }
+      ],
+      "domains": [
+        "law",
+        "society"
+      ],
+      "concepts": [
+        "social-housing-standards",
+        "awaabs-law",
+        "tenant-safety"
+      ],
+      "entities": [
+        "Ministry of Housing, Communities and Local Government"
+      ],
+      "temporalKind": "announcement",
+      "eventDate": "2026-11-30",
+      "eventTime": {
+        "startDate": "2026-11-30",
+        "endDate": null,
+        "timeOfDay": null,
+        "precision": "day",
+        "label": "Mon Nov 30, 2026",
+        "sourceBacked": true,
+        "clarifiedAt": null
+      },
+      "eventTimeLabel": "Mon Nov 30, 2026",
+      "topic": "politics",
+      "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-mould-housing_7420264.jpg?20261130044906",
+      "averageSentiment": 0.11,
+      "eventBase": 0.1,
+      "significanceScore": 0.185,
+      "factors": [
+        25,
+        45,
+        50,
+        7
+      ],
+      "sentimentSpread": 0.01,
+      "outletCount": 2,
+      "regionsCovered": [
+        "UK"
+      ],
+      "firstSeenAt": "2026-11-29T22:31:48.000Z",
+      "latestUpdateAt": "2026-11-30T04:26:00.000Z",
+      "coverage": [
+        {
+          "sourceId": "skynews",
+          "sourceName": "Sky News",
+          "region": "UK",
+          "title": "Landlords must tackle 'significant risks' in social housing more quickly under new rules",
+          "description": "Landlords will have to act more quickly to tackle \"significant risks\" in social housing, including excess cold and heat.",
+          "sentiment": 0.109,
+          "eventBase": 0.1,
+          "framingMod": 0.009,
+          "factors": [
+            25,
+            45,
+            50,
+            5
+          ],
+          "explanation": "New regulatory rules require landlords to address significant risks in social housing more rapidly. [Event Base: +0.10 | Editorial Framing: +0.01]",
+          "category": "politics",
+          "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-mould-housing_7420264.jpg?20261130044906",
+          "link": "https://news.sky.com/story/landlords-must-tackle-significant-risks-in-social-housing-more-quickly-under-new-rules-13618231",
+          "pubDate": "Mon, 30 Nov 2026 04:26:00 +0000"
+        },
+        {
+          "sourceId": "bbc",
+          "sourceName": "BBC News",
+          "region": "UK",
+          "title": "New deadlines for landlords on serious social housing risks",
+          "description": "Awaab's Law came into effect in England on 27 October 2025, following the toddler's death in 2020.",
+          "sentiment": 0.117,
+          "eventBase": 0.1,
+          "framingMod": 0.017,
+          "factors": [
+            25,
+            45,
+            50,
+            10
+          ],
+          "explanation": "Awaab's Law takes effect in England, establishing strict new deadlines for landlords to address severe social housing health hazards. [Event Base: +0.10 | Editorial Framing: +0.02]",
+          "category": "politics",
+          "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/255f/live/8cca4d60-ec16-11f1-b11d-3991e70125bb.jpg",
+          "link": "https://www.bbc.co.uk/news/articles/cw33gr3ln1r1o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Sun, 29 Nov 2026 22:31:48 GMT"
+        }
+      ]
+    },
+    {
       "id": "poland-signs-300-million-palantir-defense-deal",
       "story": "Poland Signs $300 Million Palantir Defense Deal",
       "summary": "Poland's Ministry of National Defence signed a five-year, $300 million contract with U.S. data analytics firm Palantir Technologies. The agreement supplies the Polish Armed Forces with an artificial intelligence-driven battlefield management and operational intelligence platform to enhance military readiness on NATO's eastern flank.",
@@ -8033,6 +8276,31 @@
       "isPast48h": true
     },
     {
+      "title": "NHS blood test could help solve thousands of mystery cancer cases",
+      "description": "The ctDNA blood test looks for tell-tale genetic material that can suggest where the cancer began.",
+      "sentiment": 0.477,
+      "significanceScore": 0.587,
+      "factors": [
+        55,
+        70,
+        65,
+        20
+      ],
+      "clusterId": "nhs-rolls-out-ctdna-blood-test-for-advanced-cancer",
+      "clusterStory": "NHS Rolls Out ctDNA Blood Test for Advanced Cancer",
+      "outletCount": 2,
+      "explanation": "New NHS ctDNA blood test trial shows promise in accurately identifying mystery cancer origins for thousands of patients. [Event Base: +0.43 | Editorial Framing: +0.04]",
+      "category": "health",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/01f4/live/5770a220-ea3d-11f1-9fc4-ef897a334b75.jpg",
+      "sourceId": "bbc",
+      "sourceName": "BBC News",
+      "region": "UK",
+      "link": "https://www.bbc.co.uk/news/articles/ck62pw71237wo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 30 Nov 2026 00:10:40 GMT",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "Pakistani astronaut returns to Earth after landmark mission to China’s space station",
       "description": "Two Chinese astronauts and a Pakistani astronaut returned to Earth on Monday after the first mission to China’s space station to include a foreign national. The Shenzhou 23 capsule landed in China’s Inner Mongolia region, and all three crew members were in good physical condition, China’s state news agency Xinhua reported.",
       "sentiment": 0.32,
@@ -8083,50 +8351,27 @@
       "isPast48h": true
     },
     {
-      "title": "NHS blood test could help solve thousands of mystery cancer cases",
-      "description": "The ctDNA blood test looks for tell-tale genetic material that can suggest where the cancer began.",
-      "sentiment": 0.477,
+      "title": "United Kingdom launches world's largest AI-assisted breast cancer screening trial",
+      "description": "The UK initiates a massive clinical trial combining conventional mammograms with artificial intelligence screening tools.",
+      "sentiment": 0.38,
       "significanceScore": 0.523,
       "factors": [
-        55,
+        40,
         70,
-        65,
-        20
+        60,
+        35
       ],
       "clusterId": "nhs-to-test-ai-technology-in-world-s-largest-breast-cancer-screening-trial",
       "clusterStory": "NHS to Test AI Technology in World's Largest Breast Cancer Screening Trial",
       "outletCount": 4,
-      "explanation": "New NHS ctDNA blood test trial shows promise in accurately identifying mystery cancer origins for thousands of patients. [Event Base: +0.43 | Editorial Framing: +0.04]",
+      "explanation": "ENGLISH: United Kingdom launches world's largest AI-assisted breast cancer screening trial. SUMMARY: The UK initiates a massive clinical trial combining conventional mammograms with artificial intelligence screening tools. [Event Base: +0.30 | Editorial Framing: +0.08]",
       "category": "health",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/01f4/live/5770a220-ea3d-11f1-9fc4-ef897a334b75.jpg",
-      "sourceId": "bbc",
-      "sourceName": "BBC News",
-      "region": "UK",
-      "link": "https://www.bbc.co.uk/news/articles/ck62pw71237wo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 30 Nov 2026 00:10:40 GMT",
-      "isPast24h": true,
-      "isPast48h": true
-    },
-    {
-      "title": "Blood test could benefit thousands of patients with advanced cancer",
-      "description": "Patients in England with advanced cancer where the original source of their tumour cannot be identified could benefit from a new blood test being rolled out on the NHS.",
-      "sentiment": 0.466,
-      "significanceScore": 0.516,
-      "factors": [
-        55,
-        70,
-        65,
-        15
-      ],
-      "outletCount": 1,
-      "explanation": "England's NHS rolls out a new blood test expected to aid thousands of advanced cancer patients. [Event Base: +0.43 | Editorial Framing: +0.03]",
-      "category": "health",
-      "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-blood-test_7396906.jpg?20261104132648",
-      "sourceId": "skynews",
-      "sourceName": "Sky News",
-      "region": "UK",
-      "link": "https://news.sky.com/story/blood-test-could-benefit-thousands-of-patients-with-advanced-cancer-13618229",
-      "pubDate": "Mon, 30 Nov 2026 03:24:00 +0000",
+      "imageUrl": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/10/21/68f822734b277.jpeg",
+      "sourceId": "eleconomista",
+      "sourceName": "El Economista",
+      "region": "LATAM",
+      "link": "https://www.eleconomista.com.mx/arteseideas/reino-unido-lanza-mayor-ensayo-mundial-deteccion-cancer-mama-asistida-ia-20261129-846364.html",
+      "pubDate": "Sun, 29 Nov 2026 07:00:00 -0600",
       "isPast24h": true,
       "isPast48h": true
     },
@@ -8802,6 +9047,29 @@
       "isPast48h": true
     },
     {
+      "title": "Querétaro consolidates its position as the state with the best labor quality in the country",
+      "description": "During the third quarter of the year, several states ranked at the lower end of the ICCOE, while Querétaro solidified its top position in labor quality.",
+      "sentiment": 0.175,
+      "significanceScore": 0.175,
+      "factors": [
+        35,
+        42,
+        40,
+        25
+      ],
+      "outletCount": 1,
+      "explanation": "Reports on regional labor quality consolidation reflect positive economic standing and institutional stability. [Event Base: +0.14 | Editorial Framing: +0.04]",
+      "category": "business",
+      "imageUrl": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/06/09/68475529d46e3.jpeg",
+      "sourceId": "eleconomista",
+      "sourceName": "El Economista",
+      "region": "LATAM",
+      "link": "https://www.eleconomista.com.mx/estados/queretaro-consolida-mejor-calidad-laboral-pais-20261130-846486.html",
+      "pubDate": "Mon, 30 Nov 2026 00:25:03 -0600",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "Tamaulipas, the \"hidden jewel\" of Mexican tourism, makes history: Encounter of Magical and Community Pueblos surpasses 110,000 attendees",
       "description": "Federal tourism officials highlighted Tamaulipas as a premier national destination as a major community tourism event drew over 110,000 visitors.",
       "sentiment": 0.172,
@@ -9084,6 +9352,31 @@
       "isPast48h": true
     },
     {
+      "title": "NHS blood test could help solve thousands of mystery cancer cases",
+      "description": "The ctDNA blood test looks for tell-tale genetic material that can suggest where the cancer began.",
+      "sentiment": 0.477,
+      "significanceScore": 0.587,
+      "factors": [
+        55,
+        70,
+        65,
+        20
+      ],
+      "clusterId": "nhs-rolls-out-ctdna-blood-test-for-advanced-cancer",
+      "clusterStory": "NHS Rolls Out ctDNA Blood Test for Advanced Cancer",
+      "outletCount": 2,
+      "explanation": "New NHS ctDNA blood test trial shows promise in accurately identifying mystery cancer origins for thousands of patients. [Event Base: +0.43 | Editorial Framing: +0.04]",
+      "category": "health",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/01f4/live/5770a220-ea3d-11f1-9fc4-ef897a334b75.jpg",
+      "sourceId": "bbc",
+      "sourceName": "BBC News",
+      "region": "UK",
+      "link": "https://www.bbc.co.uk/news/articles/ck62pw71237wo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 30 Nov 2026 00:10:40 GMT",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "SpaceX wins FCC approval to deploy 1 million orbital data center satellites",
       "description": "SpaceX won approval from the FCC to put 1 million orbital data center satellites into space, a proposal that was opposed by Amazon and other groups.",
       "sentiment": 0.352,
@@ -9276,27 +9569,27 @@
       "isPast48h": false
     },
     {
-      "title": "NHS blood test could help solve thousands of mystery cancer cases",
-      "description": "The ctDNA blood test looks for tell-tale genetic material that can suggest where the cancer began.",
-      "sentiment": 0.477,
+      "title": "United Kingdom launches world's largest AI-assisted breast cancer screening trial",
+      "description": "The UK initiates a massive clinical trial combining conventional mammograms with artificial intelligence screening tools.",
+      "sentiment": 0.38,
       "significanceScore": 0.523,
       "factors": [
-        55,
+        40,
         70,
-        65,
-        20
+        60,
+        35
       ],
       "clusterId": "nhs-to-test-ai-technology-in-world-s-largest-breast-cancer-screening-trial",
       "clusterStory": "NHS to Test AI Technology in World's Largest Breast Cancer Screening Trial",
       "outletCount": 4,
-      "explanation": "New NHS ctDNA blood test trial shows promise in accurately identifying mystery cancer origins for thousands of patients. [Event Base: +0.43 | Editorial Framing: +0.04]",
+      "explanation": "ENGLISH: United Kingdom launches world's largest AI-assisted breast cancer screening trial. SUMMARY: The UK initiates a massive clinical trial combining conventional mammograms with artificial intelligence screening tools. [Event Base: +0.30 | Editorial Framing: +0.08]",
       "category": "health",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/01f4/live/5770a220-ea3d-11f1-9fc4-ef897a334b75.jpg",
-      "sourceId": "bbc",
-      "sourceName": "BBC News",
-      "region": "UK",
-      "link": "https://www.bbc.co.uk/news/articles/ck62pw71237wo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 30 Nov 2026 00:10:40 GMT",
+      "imageUrl": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/10/21/68f822734b277.jpeg",
+      "sourceId": "eleconomista",
+      "sourceName": "El Economista",
+      "region": "LATAM",
+      "link": "https://www.eleconomista.com.mx/arteseideas/reino-unido-lanza-mayor-ensayo-mundial-deteccion-cancer-mama-asistida-ia-20261129-846364.html",
+      "pubDate": "Sun, 29 Nov 2026 07:00:00 -0600",
       "isPast24h": true,
       "isPast48h": true
     },
@@ -9395,29 +9688,6 @@
       "pubDate": "Mon, 23 Nov 2026 14:56:30 +0000",
       "isPast24h": false,
       "isPast48h": false
-    },
-    {
-      "title": "Blood test could benefit thousands of patients with advanced cancer",
-      "description": "Patients in England with advanced cancer where the original source of their tumour cannot be identified could benefit from a new blood test being rolled out on the NHS.",
-      "sentiment": 0.466,
-      "significanceScore": 0.516,
-      "factors": [
-        55,
-        70,
-        65,
-        15
-      ],
-      "outletCount": 1,
-      "explanation": "England's NHS rolls out a new blood test expected to aid thousands of advanced cancer patients. [Event Base: +0.43 | Editorial Framing: +0.03]",
-      "category": "health",
-      "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-blood-test_7396906.jpg?20261104132648",
-      "sourceId": "skynews",
-      "sourceName": "Sky News",
-      "region": "UK",
-      "link": "https://news.sky.com/story/blood-test-could-benefit-thousands-of-patients-with-advanced-cancer-13618229",
-      "pubDate": "Mon, 30 Nov 2026 03:24:00 +0000",
-      "isPast24h": true,
-      "isPast48h": true
     },
     {
       "title": "EU Inks Trade Deal With Indonesia to Cut Tariffs, Catalyze Investment - WSJ",
@@ -11764,7 +12034,7 @@
       "link": "https://oglobo.globo.com/brasil/noticia/2026/11/28/longevidade-do-brasileiro-avanca-mas-ainda-esta-distante-de-paises-ricos-veja-comparacao.ghtml",
       "pubDate": "Sat, 28 Nov 2026 06:30:00 -0000",
       "isPast24h": false,
-      "isPast48h": true
+      "isPast48h": false
     },
     {
       "title": "Hong Kong completes ‘historic’ overhaul of colonial-era laws 7 months early",
@@ -11993,29 +12263,6 @@
       "region": "ME",
       "link": "https://www.timesofisrael.com/ex-mossad-chief-says-agency-helped-foil-isis-terror-plot-at-2024-taylor-swift-show/",
       "pubDate": "Mon, 23 Nov 2026 15:12:30 +0000",
-      "isPast24h": false,
-      "isPast48h": false
-    },
-    {
-      "title": "IIT Bombay Wins Gold Medal For Excellence In Health Technology Research",
-      "description": "IIT Bombay credited its faculty members, students, and staff for the achievement, stating that it reflects their dedication and contributions to the projects.",
-      "sentiment": 0.29,
-      "significanceScore": 0.29,
-      "factors": [
-        45,
-        50,
-        55,
-        30
-      ],
-      "outletCount": 1,
-      "explanation": "Winning a gold medal for health technology research recognizes tangible scientific innovation with societal benefits. [Event Base: +0.24 | Editorial Framing: +0.05]",
-      "category": "science",
-      "imageUrl": "https://c.ndtvimg.com/2026-11/gf5jr3ik_iit-bombay-gold-medal-in-health-technology-research_625x300_26_November_26.jpeg",
-      "sourceId": "ndtv",
-      "sourceName": "NDTV",
-      "region": "SA",
-      "link": "https://www.ndtv.com/education/iit-bombay-wins-gold-medal-for-excellence-in-health-technology-research-12378906#publisher=newsstand",
-      "pubDate": "Thu, 26 Nov 2026 10:57:23 +0530",
       "isPast24h": false,
       "isPast48h": false
     },
@@ -16446,6 +16693,29 @@
       "isPast48h": false
     },
     {
+      "title": "Querétaro consolidates its position as the state with the best labor quality in the country",
+      "description": "During the third quarter of the year, several states ranked at the lower end of the ICCOE, while Querétaro solidified its top position in labor quality.",
+      "sentiment": 0.175,
+      "significanceScore": 0.175,
+      "factors": [
+        35,
+        42,
+        40,
+        25
+      ],
+      "outletCount": 1,
+      "explanation": "Reports on regional labor quality consolidation reflect positive economic standing and institutional stability. [Event Base: +0.14 | Editorial Framing: +0.04]",
+      "category": "business",
+      "imageUrl": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/06/09/68475529d46e3.jpeg",
+      "sourceId": "eleconomista",
+      "sourceName": "El Economista",
+      "region": "LATAM",
+      "link": "https://www.eleconomista.com.mx/estados/queretaro-consolida-mejor-calidad-laboral-pais-20261130-846486.html",
+      "pubDate": "Mon, 30 Nov 2026 00:25:03 -0600",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "China, Mongolia, Russia train route welcomes passengers again after six-year suspension",
       "description": "A direct passenger railway service connecting China, Mongolia, and Russia has reopened after six years, with the first train departing from Beijing Railway Station on Nov. 25.",
       "sentiment": 0.175,
@@ -16673,7 +16943,7 @@
       "link": "https://www.ndtv.com/india-news/39-naga-ancestral-remains-return-home-after-nearly-a-century-in-uk-12388035#publisher=newsstand",
       "pubDate": "Sat, 28 Nov 2026 12:08:18 +0530",
       "isPast24h": false,
-      "isPast48h": true
+      "isPast48h": false
     },
     {
       "title": "Taiex posts record single-day point gain on Huang's return to Nvidia",
