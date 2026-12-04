@@ -2,7 +2,7 @@
   "dataset": "vibe-o-meter/clusters",
   "lastUpdated": "2026-12-04T16:10:53.426Z",
   "lastClusteredAt": "2026-12-04T16:10:53.426Z",
-  "count": 554,
+  "count": 552,
   "clusters": [
     {
       "id": "pp-and-vox-win-majority-in-spain-s-snap-election",
@@ -1607,6 +1607,13 @@
           "note": "Houthi attack at Saudi military base kills head of Syrian navy and three other Syrian officers; Pakistan condemns Riyadh strike."
         }
       ],
+      "lateralConnections": [
+        {
+          "clusterId": "oil-rebounds-above-90-as-strait-of-hormuz-attacks-escalate",
+          "headline": "Oil Rebounds Above $90 as Strait of Hormuz Attacks Escalate",
+          "howItConnects": "Lethal Houthi strikes hitting Saudi Aramco refineries contributed to crude oil prices surging back toward $95 a barrel."
+        }
+      ],
       "domains": [
         "conflict",
         "economy"
@@ -2351,8 +2358,8 @@
       "id": "nvidia-reinstates-jensen-huang-amid-doj-subpoenas-and-house-probe",
       "story": "Nvidia Reinstates Jensen Huang Amid DOJ Subpoenas and House Probe",
       "summary": "Nvidia CEO Jensen Huang underwent 12 hours of closed-door House testimony and a combative three-hour Senate Banking Committee hearing where he admitted advanced AI chips were smuggled to China and apologized for an affair with an alleged Chinese spy. Following the hearings, DOJ export-control subpoenas landed and company shares tumbled, prompting President Donald Trump to publicly defend Huang and urge Congress to end its inquiries.",
-      "version": 4,
-      "summarySynthesizedSig": "nvidia-reinstates-jensen-huang-amid-doj-subpoenas-and-house-probe|v4|h15",
+      "version": 5,
+      "summarySynthesizedSig": "nvidia-reinstates-jensen-huang-amid-doj-subpoenas-and-house-probe|v5|h16",
       "lastEvaluatedCoverageMs": 1796396892000,
       "evaluatedDesyncTokens": [
         "americ",
@@ -2431,23 +2438,33 @@
         "asian-stocks-rally-after-jensen-huang-returns-to-nvidia",
         "nvidia-ceo-jensen-huang-to-testify-before-congress",
         "nvidia-reinstates-jensen-huang-as-ceo-amid-trump-lobbying-and-sec-probe",
-        "nvidia-ceo-denies-espionage-allegations"
+        "nvidia-ceo-denies-espionage-allegations",
+        "nvidia-ceo-jensen-huang-testifies-before-senate"
       ],
       "evolutionHistory": [
         {
           "version": 1,
           "type": "initial",
+          "timestamp": "2026-11-29T22:21:20.000Z",
+          "headline": "Nvidia CEO Jensen Huang Testifies Before Senate",
+          "summary": "Nvidia CEO Jensen Huang faced three hours of fierce bipartisan questioning before the Senate Banking Committee over illicit chip smuggling into China and his undisclosed affair with a senior employee suspected of Chinese intelligence ties. Huang admitted to the relationship while defending Nvidia's commitment to U.S. national security.",
+          "outletCount": 50,
+          "note": "Initial cluster formation on the wire"
+        },
+        {
+          "version": 2,
+          "type": "material_shift",
           "timestamp": "2026-11-30T22:34:10.000Z",
           "batchConsolidatedAt": "2026-11-30T22:56:57.156Z",
           "headline": "Nvidia Tightens Chip Export Controls",
           "summary": "Nvidia announced it is expanding national security compliance programs, adding chip-tracking technology, and placing a new compliance chief in one of three new security roles directly under CEO Jensen Huang. The overhaul comes ahead of transcribed House panel interviews for Huang and general counsel Tim Teter, which sparked fierce Democratic backlash over Republican committee leadership's exclusion, while the State Department, Homeland Security, and USTR issued a joint advisory warning US firms of deteriorating business risks in China.",
-          "beforeStory": "Nvidia Investigates CEO Relationship with Chinese Spy",
+          "beforeStory": "Nvidia CEO Jensen Huang Testifies Before Senate",
           "beforeSummary": "Nvidia announced it is expanding national security compliance programs, adding advanced chip-tracking technology, and creating three senior security roles to prevent unauthorized AI processor exports to China. CEO Jensen Huang placed a new compliance chief directly under his supervision ahead of US congressional hearings examining export safeguards.",
           "outletCount": 17,
           "note": "US issues joint China risk advisory; Democrats slam exclusion from Huang and counsel Tim Teter's House interviews"
         },
         {
-          "version": 2,
+          "version": 3,
           "type": "material_shift",
           "timestamp": "2026-12-01T10:00:20.000Z",
           "headline": "Nvidia Reinstates Jensen Huang as CEO Amid Trump Lobbying and SEC Probe",
@@ -2458,7 +2475,7 @@
           "note": "Huang arrives on Capitol Hill for closed-door House testimony; Trump suggests potential U.S. government equity stake in Nvidia"
         },
         {
-          "version": 2,
+          "version": 3,
           "type": "clarification",
           "timestamp": "2026-12-01T21:53:04.000Z",
           "batchConsolidatedAt": "2026-12-01T22:42:42.940Z",
@@ -2470,7 +2487,7 @@
           "note": "Jensen Huang tells Congress he did not share sensitive info; NYT reports Nvidia ignored firm warnings."
         },
         {
-          "version": 2,
+          "version": 3,
           "type": "clarification",
           "timestamp": "2026-12-02T00:40:11.000Z",
           "batchConsolidatedAt": "2026-12-02T00:52:02.596Z",
@@ -2482,7 +2499,7 @@
           "note": "GOP senator threatens to subpoena Howard Lutnick if he refuses to testify on Nvidia"
         },
         {
-          "version": 2,
+          "version": 3,
           "type": "clarification",
           "timestamp": "2026-12-02T00:50:42.000Z",
           "batchConsolidatedAt": "2026-12-02T02:35:28.349Z",
@@ -2494,7 +2511,7 @@
           "note": "Filings show nearly 400 servers with restricted Nvidia chips delivered to Alice Huang-linked firms"
         },
         {
-          "version": 3,
+          "version": 4,
           "type": "material_shift",
           "timestamp": "2026-12-02T02:29:55.000Z",
           "batchConsolidatedAt": "2026-12-02T02:35:28.340Z",
@@ -2506,7 +2523,7 @@
           "note": "Lutnick refuses to testify before Senate committee; Huang's closed-door questioning tops 11 hours"
         },
         {
-          "version": 3,
+          "version": 4,
           "type": "clarification",
           "timestamp": "2026-12-02T04:45:43.000Z",
           "batchConsolidatedAt": "2026-12-02T05:12:27.282Z",
@@ -2518,7 +2535,7 @@
           "note": "Top Republican lawmaker Brian Mast accuses Huang of being evasive and showing 'willful blindness' during 12-hour session."
         },
         {
-          "version": 4,
+          "version": 5,
           "type": "material_shift",
           "timestamp": "2026-12-02T06:30:22.000Z",
           "batchConsolidatedAt": "2026-12-02T07:33:48.432Z",
@@ -2530,7 +2547,7 @@
           "note": "US DOJ sends subpoenas to Nvidia in chip smuggling probes; Rep. Khanna says Vance called board"
         },
         {
-          "version": 4,
+          "version": 5,
           "type": "clarification",
           "timestamp": "2026-12-02T10:09:36.000Z",
           "batchConsolidatedAt": "2026-12-02T11:06:59.708Z",
@@ -2542,7 +2559,7 @@
           "note": "Huang admits some chips diverted to China; Commerce Secretary Lutnick agrees to Senate testimony"
         },
         {
-          "version": 4,
+          "version": 5,
           "type": "clarification",
           "timestamp": "2026-12-02T17:28:57.000Z",
           "batchConsolidatedAt": "2026-12-02T17:47:54.252Z",
@@ -2554,7 +2571,7 @@
           "note": "Huang makes surprise appearance at Nvidia GTC in Washington; top lawyer faces House questioning."
         },
         {
-          "version": 4,
+          "version": 5,
           "type": "clarification",
           "timestamp": "2026-12-03T06:30:19.000Z",
           "batchConsolidatedAt": "2026-12-03T06:51:58.503Z",
@@ -2566,7 +2583,7 @@
           "note": "Lawmakers say Nvidia counsel Tim Teter contradicted Huang in 9-hour interview; executive Kimberly Powell on leave."
         },
         {
-          "version": 4,
+          "version": 5,
           "type": "clarification",
           "timestamp": "2026-12-03T19:44:35.000Z",
           "batchConsolidatedAt": "2026-12-03T19:54:38.434Z",
@@ -2578,7 +2595,7 @@
           "note": "Huang acknowledges for first time in Senate grilling that Nvidia AI chips were smuggled to China; Warren criticizes Trump's Nvidia stock."
         },
         {
-          "version": 4,
+          "version": 5,
           "type": "clarification",
           "timestamp": "2026-12-03T22:12:15.000Z",
           "batchConsolidatedAt": "2026-12-03T22:59:27.140Z",
@@ -2590,7 +2607,7 @@
           "note": "Huang apologizes for affair at Senate hearing; Sen. Gallego accuses him of selling out country; Nvidia shares fall."
         },
         {
-          "version": 4,
+          "version": 5,
           "type": "clarification",
           "timestamp": "2026-12-03T23:43:00.000Z",
           "batchConsolidatedAt": "2026-12-03T23:58:47.555Z",
@@ -2602,7 +2619,7 @@
           "note": "Fox News reports Nvidia lobbyists sought senators' questions before hearing; Sen. Britt spars with Huang"
         },
         {
-          "version": 4,
+          "version": 5,
           "type": "clarification",
           "timestamp": "2026-12-04T15:08:12.000Z",
           "batchConsolidatedAt": "2026-12-04T15:39:28.622Z",
@@ -2664,18 +2681,18 @@
       },
       "eventTimeLabel": "Oct 29-Nov 21, 2026",
       "topic": "business",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/82d3/live/a79b13e0-efea-11f1-94e8-f5fc2bd6120d.jpg",
-      "averageSentiment": -0.11,
-      "eventBase": -0.106,
-      "significanceScore": -0.36,
+      "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/trump-south-lawn-reporters-white-house-1.jpg?ve=1&tl=1",
+      "averageSentiment": -0.14,
+      "eventBase": -0.124,
+      "significanceScore": -0.39,
       "factors": [
-        -14,
-        59,
-        34,
-        10
+        -15,
+        61,
+        36,
+        12
       ],
-      "sentimentSpread": 0.47,
-      "outletCount": 46,
+      "sentimentSpread": 0.66,
+      "outletCount": 50,
       "regionsCovered": [
         "NA",
         "LATAM",
@@ -2688,28 +2705,49 @@
         "GLOBAL"
       ],
       "firstSeenAt": "2026-10-29T15:53:45.000Z",
-      "latestUpdateAt": "2026-12-04T15:47:23.000Z",
+      "latestUpdateAt": "2026-12-04T15:54:12.000Z",
       "coverage": [
         {
-          "sourceId": "bbc",
-          "sourceName": "BBC News",
-          "region": "UK",
-          "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
-          "description": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
-          "sentiment": -0.025,
-          "eventBase": -0.037,
-          "framingMod": 0.012,
+          "sourceId": "fox",
+          "sourceName": "Fox News",
+          "region": "NA",
+          "title": "Trump gets in dig at reporter while defending Jensen Huang",
+          "description": "President Donald Trump clashed with a reporter on Friday while defending Nvidia CEO Jensen Huang's testimony to the Senate Banking Committee.",
+          "sentiment": -0.089,
+          "eventBase": -0.112,
+          "framingMod": 0.023,
           "factors": [
-            -5,
+            -15,
             60,
             35,
-            5
+            10
           ],
-          "explanation": "The US president defends Nvidia's leadership following intense congressional scrutiny over export controls. [Event Base: -0.04 | Editorial Framing: +0.01]",
-          "category": "technology",
-          "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/82d3/live/a79b13e0-efea-11f1-94e8-f5fc2bd6120d.jpg",
-          "link": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Fri, 04 Dec 2026 15:08:12 GMT"
+          "explanation": "President Trump clashes with a reporter while defending Nvidia CEO Jensen Huang's Senate testimony. [Event Base: -0.11 | Editorial Framing: +0.02]",
+          "category": "politics",
+          "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/trump-south-lawn-reporters-white-house-1.jpg?ve=1&tl=1",
+          "link": "https://www.foxnews.com/politics/trump-gets-dig-reporter-defending-jensen-huang",
+          "pubDate": "Fri, 04 Dec 2026 10:54:12 -0500"
+        },
+        {
+          "sourceId": "cnn",
+          "sourceName": "CNN",
+          "region": "NA",
+          "title": "Trump ‘hasn’t seen anything’ that warrants Huang leaving Nvidia - CNN",
+          "description": "Trump ‘hasn’t seen anything’ that warrants Huang leaving Nvidia CNN",
+          "sentiment": -0.112,
+          "eventBase": -0.112,
+          "framingMod": 0,
+          "factors": [
+            -15,
+            60,
+            35,
+            0
+          ],
+          "explanation": "Trump defends Nvidia CEO Jensen Huang against calls for his departure following congressional testimony. [Event Base: -0.11 | Editorial Framing: +0.00]",
+          "category": "politics",
+          "imageUrl": null,
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQlplMHEwN0R0ejFDUUpNLW1COTZzOVFLdDYyLVNoOXE3c0RZOFlVc0QteVJlM293NHNuV0FoQ2thOGFTNk5mZWExRmFzcGVVLTV3ckpxLXBOZmxkY2pJbVpJMERfUXJ3eGo5YlM1ckd1X0hEN3lYZEU1ZWx4SW1ORWpRb1Y3bmRiczVpckFSVUo3THZzUG51aUtxck5zNTlSa2VrdWJBczhOdw?oc=5",
+          "pubDate": "Fri, 04 Dec 2026 15:53:00 GMT"
         },
         {
           "sourceId": "cnbc",
@@ -2733,6 +2771,48 @@
           "pubDate": "Fri, 04 Dec 2026 15:47:23 GMT"
         },
         {
+          "sourceId": "reuters",
+          "sourceName": "Reuters",
+          "region": "GLOBAL",
+          "title": "Trump says told Republicans to do what they want to do on Nvidia's Huang - Reuters",
+          "description": "Trump says told Republicans to do what they want to do on Nvidia's Huang Reuters",
+          "sentiment": -0.112,
+          "eventBase": -0.112,
+          "framingMod": 0,
+          "factors": [
+            -15,
+            60,
+            35,
+            0
+          ],
+          "explanation": "President Trump's neutral statement giving Republicans freedom of action on Nvidia CEO Jensen Huang's congressional scrutiny. [Event Base: -0.11 | Editorial Framing: +0.00]",
+          "category": "technology",
+          "imageUrl": null,
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQT3VzTkgwMHBnLUxQUWFjc1MtczRKTFZEZlRVVWhFcnQ4VzBmVnFBYkpOSDJadURIekFNbHczRkpmTm9rd2ZGdWdtYVo1c0ZPejYxaFlDc05pdjR1cWFsMUxILWNrTVAtanFId1BRX1ZwQTYxN1dJWTM1dGxveC1KRnd0SlhmX2lZeC1mYWwwOVN0Z3JQcGVyMTJoaDRLMTdaM2tWcU0talRocTFiZXc?oc=5",
+          "pubDate": "Fri, 04 Dec 2026 15:24:10 GMT"
+        },
+        {
+          "sourceId": "bbc",
+          "sourceName": "BBC News",
+          "region": "UK",
+          "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+          "description": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
+          "sentiment": -0.025,
+          "eventBase": -0.037,
+          "framingMod": 0.012,
+          "factors": [
+            -5,
+            60,
+            35,
+            5
+          ],
+          "explanation": "The US president defends Nvidia's leadership following intense congressional scrutiny over export controls. [Event Base: -0.04 | Editorial Framing: +0.01]",
+          "category": "technology",
+          "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/82d3/live/a79b13e0-efea-11f1-94e8-f5fc2bd6120d.jpg",
+          "link": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Fri, 04 Dec 2026 15:08:12 GMT"
+        },
+        {
           "sourceId": "euronews",
           "sourceName": "Euronews",
           "region": "EU",
@@ -2752,27 +2832,6 @@
           "imageUrl": "https://images.euronews.com/articles/stories/10/02/12/31/696x392_cmsv2_990525a3-e887-50f2-bce0-62676412a3d7-10021231.jpg",
           "link": "https://www.euronews.com/2026/12/04/trump-says-he-does-not-want-to-lose-nvidia-ceo-jensen-huang",
           "pubDate": "Fri, 04 Dec 2026 15:52:25 +0100"
-        },
-        {
-          "sourceId": "cna",
-          "sourceName": "CNA",
-          "region": "APAC",
-          "title": "Trump says 'saw nothing criminal' in Huang's actions",
-          "description": "\"I saw nothing that would make him leave the company. I saw nothing criminal,\" US President Donald Trump told reporters at the White House when asked about Nvidia CEO Jensen Huang's Senate testimony.",
-          "sentiment": -0.112,
-          "eventBase": -0.112,
-          "framingMod": 0,
-          "factors": [
-            -15,
-            60,
-            35,
-            0
-          ],
-          "explanation": "President Trump states he saw nothing criminal or fireable in Nvidia CEO Jensen Huang's actions during his Senate testimony. [Event Base: -0.11 | Editorial Framing: +0.00]",
-          "category": "technology",
-          "imageUrl": "https://dam.mediacorp.sg/image/upload/s--m-PRszvB--/c_crop,h_449,w_799,x_1,y_1/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-11-23T192307Z_2_LYNXNPEMAM1JE_RTROPTP_3_NVIDIA-CEO.JPG?itok=ryFdmRnM",
-          "link": "https://www.channelnewsasia.com/world/trump-jensen-huang-nvidia-nothing-criminal-6605431",
-          "pubDate": "Fri, 04 Dec 2026 22:38:00 +0800"
         },
         {
           "sourceId": "wsj",
@@ -2796,11 +2855,11 @@
           "pubDate": "Fri, 04 Dec 2026 14:42:00 GMT"
         },
         {
-          "sourceId": "reuters",
-          "sourceName": "Reuters",
-          "region": "GLOBAL",
-          "title": "Trump says told Republicans to do what they want to do on Nvidia's Huang - Reuters",
-          "description": "Trump says told Republicans to do what they want to do on Nvidia's Huang Reuters",
+          "sourceId": "cna",
+          "sourceName": "CNA",
+          "region": "APAC",
+          "title": "Trump says 'saw nothing criminal' in Huang's actions",
+          "description": "\"I saw nothing that would make him leave the company. I saw nothing criminal,\" US President Donald Trump told reporters at the White House when asked about Nvidia CEO Jensen Huang's Senate testimony.",
           "sentiment": -0.112,
           "eventBase": -0.112,
           "framingMod": 0,
@@ -2810,11 +2869,74 @@
             35,
             0
           ],
-          "explanation": "President Trump's neutral statement giving Republicans freedom of action on Nvidia CEO Jensen Huang's congressional scrutiny. [Event Base: -0.11 | Editorial Framing: +0.00]",
+          "explanation": "President Trump states he saw nothing criminal or fireable in Nvidia CEO Jensen Huang's actions during his Senate testimony. [Event Base: -0.11 | Editorial Framing: +0.00]",
           "category": "technology",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQT3VzTkgwMHBnLUxQUWFjc1MtczRKTFZEZlRVVWhFcnQ4VzBmVnFBYkpOSDJadURIekFNbHczRkpmTm9rd2ZGdWdtYVo1c0ZPejYxaFlDc05pdjR1cWFsMUxILWNrTVAtanFId1BRX1ZwQTYxN1dJWTM1dGxveC1KRnd0SlhmX2lZeC1mYWwwOVN0Z3JQcGVyMTJoaDRLMTdaM2tWcU0talRocTFiZXc?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 15:24:10 GMT"
+          "imageUrl": "https://dam.mediacorp.sg/image/upload/s--m-PRszvB--/c_crop,h_449,w_799,x_1,y_1/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-11-23T192307Z_2_LYNXNPEMAM1JE_RTROPTP_3_NVIDIA-CEO.JPG?itok=ryFdmRnM",
+          "link": "https://www.channelnewsasia.com/world/trump-jensen-huang-nvidia-nothing-criminal-6605431",
+          "pubDate": "Fri, 04 Dec 2026 22:38:00 +0800"
+        },
+        {
+          "sourceId": "nzz",
+          "sourceName": "Neue Zürcher Zeitung",
+          "region": "EU",
+          "title": "COMMENTARY - Twilight of the Gods in Silicon Valley: Jensen Huang Is Barely Tenable",
+          "description": "An opinion commentary argues that contradictory congressional testimony has severely damaged Nvidia co-founder Jensen Huang's credibility and executive standing.",
+          "sentiment": -0.286,
+          "eventBase": -0.128,
+          "framingMod": -0.158,
+          "factors": [
+            -18,
+            55,
+            30,
+            -35
+          ],
+          "explanation": "An analytical commentary criticizes Nvidia's leadership following contentious legislative hearings. [Event Base: -0.13 | Editorial Framing: -0.16]",
+          "category": "technology",
+          "imageUrl": "https://img-msp-prod.nzz.ch/2026/12/04/3f160c0d-0e4f-4274-89b1-d0885b9fb845.jpg?width=200&height=200&fit=bounds&quality=75&auto=webp&crop=1862,1862,x1632,y1075",
+          "link": "https://www.nzz.ch/meinung/goetterdaemmerung-im-silicon-valley-jensen-huang-ist-kaum-noch-tragbar-ld.10082971",
+          "pubDate": "Fri, 04 Dec 2026 13:09:58 GMT"
+        },
+        {
+          "sourceId": "elpaisamerica",
+          "sourceName": "El País América",
+          "region": "LATAM",
+          "title": "Jensen Huang wasn't in love!",
+          "description": "A colorful commentary on Nvidia CEO Jensen Huang enduring harsh questioning and insults during his appearance before US lawmakers regarding a Chinese espionage and chip-smuggling controversy.",
+          "sentiment": -0.073,
+          "eventBase": -0.112,
+          "framingMod": 0.039,
+          "factors": [
+            -15,
+            60,
+            35,
+            35
+          ],
+          "explanation": "El País commentary uses vivid, sarcastic rhetoric to describe Nvidia CEO Jensen Huang's humbling congressional grilling over the espionage and chip smuggling scandal. [Event Base: -0.11 | Editorial Framing: +0.04]",
+          "category": "technology",
+          "imageUrl": "https://imagenes.elpais.com/resizer/v2/SO5BY5TNAVDMNMIGOKWGAV7O4A.jpg?auth=1bcf7d16edb2c5b1d45c530e661e37a41695326ed4e6175aad022c650786eedd",
+          "link": "https://elpais.com/tecnologia/2026-12-04/jensen-huang-no-estaba-enamorado.html",
+          "pubDate": "Fri, 04 Dec 2026 13:06:44 GMT"
+        },
+        {
+          "sourceId": "guardian",
+          "sourceName": "The Guardian",
+          "region": "UK",
+          "title": "Jensen Huang Senate hearing exposes Republicans’ growing rift with Trump",
+          "description": "Lawmakers appear to be breaking with Trump’s reign after dozens of Republican candidates lost midterm races Republican lawmakers fiercely grilled Jensen Huang, the Nvidia CEO, during Senate testimony this week, exposing a growing appetite within the party to break with Donald Trump after their midterm defeat. For more than roughly three hours, top Republicans allied with the US president pressed Huang on his affair with a suspected Chinese spy...",
+          "sentiment": -0.077,
+          "eventBase": -0.112,
+          "framingMod": 0.035,
+          "factors": [
+            -15,
+            60,
+            35,
+            15
+          ],
+          "explanation": "Congressional testimony from Nvidia's CEO highlights widening internal policy rifts among Republicans. [Event Base: -0.11 | Editorial Framing: +0.04]",
+          "category": "politics",
+          "imageUrl": "https://i.guim.co.uk/img/media/63fafc538c7f6140d7bf7b5bc6a45e7add9e304d/339_0_3418_2736/master/3418.jpg?width=700&quality=85&auto=format&fit=max&s=414542d853cd9bb9dd6b9b7bf926709f",
+          "link": "https://www.theguardian.com/technology/2026/dec/04/jensen-huang-hearing-republicans-trump",
+          "pubDate": "Fri, 04 Dec 2026 12:08:21 GMT"
         },
         {
           "sourceId": "npr",
@@ -2859,6 +2981,48 @@
           "pubDate": "Fri, 04 Dec 2026 11:24:00 GMT"
         },
         {
+          "sourceId": "nyt",
+          "sourceName": "The New York Times",
+          "region": "NA",
+          "title": "Nvidia’s Future Is One of Unrelenting Scrutiny",
+          "description": "Jensen Huang’s testimony did not satisfy lawmakers, who said they would keep focusing on his company’s role in national security.",
+          "sentiment": -0.111,
+          "eventBase": -0.088,
+          "framingMod": -0.023,
+          "factors": [
+            -12,
+            54,
+            48,
+            -5
+          ],
+          "explanation": "Reports on regulatory pressure and security scrutiny for a major tech firm, suggesting a negative outlook for its corporate autonomy. [Event Base: -0.09 | Editorial Framing: -0.02]",
+          "category": "business",
+          "imageUrl": "https://static01.nyt.com/images/2026/12/03/multimedia/00biz-nvidia-future-1-tcgb/00biz-nvidia-future-1-tcgb-mediumSquareAt3X.jpg",
+          "link": "https://www.nytimes.com/2026/12/04/technology/nvidia-jensen-huang-future.html",
+          "pubDate": "Fri, 04 Dec 2026 10:04:12 +0000"
+        },
+        {
+          "sourceId": "scmp",
+          "sourceName": "South China Morning Post",
+          "region": "APAC",
+          "title": "Jensen Huang grilling, Kim state visit, China economy meeting",
+          "description": "United States senators battered Nvidia chief executive Jensen Huang in three hours of public testimony on Thursday over his relationship with an alleged Chinese spy and security lapses that helped restricted artificial intelligence (AI) chips reach China. Huang told the Senate Banking Committee that he continued an affair with the alleged spy, Alice Huang, even after she came under suspicion for diverting high-end chips to China. He also said ...",
+          "sentiment": -0.157,
+          "eventBase": -0.112,
+          "framingMod": -0.045,
+          "factors": [
+            -15,
+            60,
+            35,
+            -10
+          ],
+          "explanation": "Nvidia chief executive Jensen Huang faces tough US congressional questioning over chip security and relations. [Event Base: -0.11 | Editorial Framing: -0.04]",
+          "category": "business",
+          "imageUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/88dddc6f-03ba-4f67-9091-dc833c317306_28c8f5f1.jpg?itok=BE6VwRpi&v=1796373682",
+          "link": "https://www.scmp.com/plus/tech/tech-war/article/3376860/jensen-huang-grilling-kim-state-visit-china-economy-meeting",
+          "pubDate": "Fri, 04 Dec 2026 09:00:14 +0000"
+        },
+        {
           "sourceId": "bloomberg",
           "sourceName": "Bloomberg",
           "region": "GLOBAL",
@@ -2880,25 +3044,88 @@
           "pubDate": "Fri, 04 Dec 2026 07:49:33 GMT"
         },
         {
-          "sourceId": "nyt",
-          "sourceName": "The New York Times",
-          "region": "NA",
-          "title": "Ronny Chieng Cheers Jensen Huang for Repping the Culture",
-          "description": "“I haven’t seen this many people pile on an Asian man since Bruce Lee,” Chieng said on “The Daily Show.”",
-          "sentiment": 0.006,
-          "eventBase": 0.005,
-          "framingMod": 0.001,
+          "sourceId": "ndtv",
+          "sourceName": "NDTV",
+          "region": "SA",
+          "title": "Nvidia Stock Shrugs Off Jensen Huang Grilling. Why Investors Aren't Selling",
+          "description": "Nvidia shares fell 0.8% on Thursday after Huang testified for three hours before the Senate Banking Committee, leaving them roughly flat on the week.",
+          "sentiment": 0.014,
+          "eventBase": 0.011,
+          "framingMod": 0.003,
           "factors": [
-            10,
-            15,
-            10,
-            35
+            5,
+            60,
+            30,
+            10
           ],
-          "explanation": "Comedian Ronny Chieng lightheartedly praises tech executive Jensen Huang on late-night television, offering positive cultural commentary with mild reach and ephemeral pop-culture impact. [Event Base: +0.01 | Editorial Framing: +0.00]",
-          "category": "entertainment",
-          "imageUrl": null,
-          "link": "https://www.nytimes.com/2026/12/04/arts/television/late-night-jensen-huang-affair.html",
-          "pubDate": "Fri, 04 Dec 2026 06:56:47 +0000"
+          "explanation": "Nvidia shares experienced only a minor dip following CEO Jensen Huang's Senate testimony, showing market resilience. [Event Base: +0.01 | Editorial Framing: +0.00]",
+          "category": "business",
+          "imageUrl": "https://c.ndtvimg.com/2026-12/9f2ca06y3_jensen-huang_625x300_04_December_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+          "link": "https://www.ndtv.com/business-news/nvidia-stock-shrugs-off-jensen-huang-grilling-why-investors-arent-selling-12415959#publisher=newsstand",
+          "pubDate": "Fri, 04 Dec 2026 11:55:18 +0530"
+        },
+        {
+          "sourceId": "inquirer",
+          "sourceName": "Philippine Daily Inquirer",
+          "region": "APAC",
+          "title": "How the Nvidia scandal exposes Chinese access to US chips",
+          "description": "TOKYO, Japan — Nvidia CEO Jensen Huang acknowledged Thursday that his company’s powerful artificial intelligence chips were being smuggled abroad, as scrutiny grows over how China gains access to top-end US computing hardware. Washington is tightening its export controls on Nvidia’s industry-leading chips, while China develops domestically produced alternatives to power its AI industry. Here […]... Keep on reading: How the Nvidia scandal expos...",
+          "sentiment": -0.127,
+          "eventBase": -0.195,
+          "framingMod": 0.068,
+          "factors": [
+            -25,
+            65,
+            40,
+            30
+          ],
+          "explanation": "Nvidia CEO acknowledges chip smuggling issues, highlighting ongoing US export controls and Chinese access concerns. [Event Base: -0.20 | Editorial Framing: +0.07]",
+          "category": "technology",
+          "imageUrl": "https://cebudailynews.inquirer.net/files/2014/01/cdn1.jpg",
+          "link": "https://cebudailynews.inquirer.net/790916/how-the-nvidia-scandal-exposes-chinese-access-to-us-chips",
+          "pubDate": "Fri, 04 Dec 2026 14:23:17 +0800"
+        },
+        {
+          "sourceId": "smh",
+          "sourceName": "Sydney Morning Herald",
+          "region": "APAC",
+          "title": "Jensen Huang faces Senate grilling over affair with alleged Chinese spy",
+          "description": "Nvidia chief executive Jensen Huang has been grilled by lawmakers over his affair with an alleged Chinese spy.",
+          "sentiment": -0.322,
+          "eventBase": -0.187,
+          "framingMod": -0.135,
+          "factors": [
+            -25,
+            60,
+            35,
+            -30
+          ],
+          "explanation": "Emphasis on the personal 'affair' scandal in the headline shifts the focus toward sensationalized accountability. [Event Base: -0.19 | Editorial Framing: -0.14]",
+          "category": "business",
+          "imageUrl": "https://static.ffx.io/images/$width_800%2C$height_450/t_crop_fill/q_86%2Cf_jpg/aed3d0a9fa49ce4897b1d600f37c716865ee265c",
+          "link": "https://www.smh.com.au/national/jensen-huang-faces-senate-grilling-over-affair-with-alleged-chinese-spy-20261204-p61jrd.html?ref=rss&utm_medium=rss&utm_source=rss_national",
+          "pubDate": "Fri, 04 Dec 2026 16:23:39 +1100"
+        },
+        {
+          "sourceId": "dailymaverick",
+          "sourceName": "Daily Maverick",
+          "region": "AF",
+          "title": "Nvidia CEO faces ridicule and rebuke from both parties over affair scandal",
+          "description": "WASHINGTON, Dec 3 (Reuters) - Republicans and Democrats alike excoriated Nvidia CEO Jensen Huang on Thursday for believing a woman accused by US officials of ties to Chinese intelligence was not seeking to benefit from their affair, and blasted him for jeopardizing US national security.",
+          "sentiment": -0.141,
+          "eventBase": -0.187,
+          "framingMod": 0.046,
+          "factors": [
+            -25,
+            60,
+            35,
+            20
+          ],
+          "explanation": "Bipartisan US lawmakers excoriate Nvidia CEO Jensen Huang over personal conduct and security implications. [Event Base: -0.19 | Editorial Framing: +0.05]",
+          "category": "business",
+          "imageUrl": "https://cdn.dailymaverick.co.za/i/XKIIcajYPMdg5gEu_-_OKr3uUPc=/800x0/smart/filters:strip_exif()/file/attachments/3001/14494396_385056.jpg",
+          "link": "https://www.dailymaverick.co.za/article/2026-12-04-nvidia-ceo-faces-ridicule-and-rebuke-from-both-parties-over-affair-scandal/",
+          "pubDate": "Fri, 04 Dec 2026 04:34:29 GMT"
         },
         {
           "sourceId": "eleconomista",
@@ -2922,6 +3149,90 @@
           "pubDate": "Thu, 03 Dec 2026 22:23:49 -0600"
         },
         {
+          "sourceId": "rte",
+          "sourceName": "RTÉ News",
+          "region": "EU",
+          "title": "Nvidia CEO faces ridicule, rebuke over affair scandal",
+          "description": "US politicians excoriated Nvidia CEO Jensen Huang for believing a woman accused by US officials of ties to Chinese intelligence was not seeking to benefit from their affair, and criticised him for jeopardising ⁠US national security.",
+          "sentiment": -0.129,
+          "eventBase": -0.187,
+          "framingMod": 0.058,
+          "factors": [
+            -25,
+            60,
+            35,
+            25
+          ],
+          "explanation": "Lawmakers criticize Nvidia's leadership over personal conduct and potential national security risks. [Event Base: -0.19 | Editorial Framing: +0.06]",
+          "category": "business",
+          "imageUrl": "https://www.rte.ie/images/00257346-800.jpg",
+          "link": "https://www.rte.ie/news/world/2026/1204/1601660-nvidia-jensen-huang/",
+          "pubDate": "Fri, 04 Dec 2026 01:11:07 +0000"
+        },
+        {
+          "sourceId": "ft",
+          "sourceName": "Financial Times",
+          "region": "UK",
+          "title": "Six crucial moments from Nvidia chief Huang’s Senate testimony",
+          "description": "Lawmakers interrogate the tech executive over his romantic relationships and their national security implications",
+          "sentiment": -0.218,
+          "eventBase": -0.15,
+          "framingMod": -0.068,
+          "factors": [
+            -20,
+            60,
+            35,
+            -15
+          ],
+          "explanation": "Analysis highlights key moments from Nvidia chief Jensen Huang's contentious congressional grilling. [Event Base: -0.15 | Editorial Framing: -0.07]",
+          "category": "business",
+          "imageUrl": null,
+          "link": "https://www.ft.com/content/1a0de6c1-1796-4b4a-b803-87d56a705c49?syn-25a6b1a6=1",
+          "pubDate": "Fri, 04 Dec 2026 01:02:35 GMT"
+        },
+        {
+          "sourceId": "mercopress",
+          "sourceName": "MercoPress",
+          "region": "LATAM",
+          "title": "Jensen Huang tells Senate computers containing Nvidia chips are being smuggled into China",
+          "description": "Nvidia chief executive Jensen Huang acknowledged under oath for the first time on Thursday that computers containing the company's chips are being smuggled into China, at a tense Senate Banking Committee hearing that questioned his credibility.",
+          "sentiment": -0.112,
+          "eventBase": -0.112,
+          "framingMod": 0,
+          "factors": [
+            -15,
+            60,
+            35,
+            0
+          ],
+          "explanation": "Nvidia's chief executive acknowledges under oath that computers containing advanced chips are being smuggled into China. [Event Base: -0.11 | Editorial Framing: +0.00]",
+          "category": "business",
+          "imageUrl": "https://en.mercopress.com/data/cache/noticias/112319/100x80/jensen.jpg",
+          "link": "https://en.mercopress.com/2026/12/03/jensen-huang-tells-senate-computers-containing-nvidia-chips-are-being-smuggled-into-china?utm_source=feed&utm_medium=rss&utm_content=main&utm_campaign=rss",
+          "pubDate": "Thu, 03 Dec 2026 23:56:00 GMT"
+        },
+        {
+          "sourceId": "pbs",
+          "sourceName": "PBS NewsHour",
+          "region": "NA",
+          "title": "Nvidia CEO grilled over chip smuggling, alleged spy ties and national security",
+          "description": "In a combative hearing on Capitol Hill, lawmakers doggedly questioned Nvidia CEO Jensen Huang, accusing him of lying about his knowledge of chip smuggling to China and his affair with an alleged spy. The first public congressional appearance for Huang left Democrats and Republicans suspicious of his testimony and underscored the stakes for American national security. Lisa Desjardins reports.",
+          "sentiment": -0.18,
+          "eventBase": -0.112,
+          "framingMod": -0.068,
+          "factors": [
+            -15,
+            60,
+            35,
+            -15
+          ],
+          "explanation": "Lawmakers grill Nvidia CEO Jensen Huang over chip smuggling allegations and national security ties. [Event Base: -0.11 | Editorial Framing: -0.07]",
+          "category": "business",
+          "imageUrl": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/hotseat-1024x683.jpg",
+          "link": "https://www.pbs.org/newshour/show/nvidia-ceo-grilled-over-chip-smuggling-alleged-spy-ties-and-national-security",
+          "pubDate": "Thu, 03 Dec 2026 18:55:55 -0500"
+        },
+        {
           "sourceId": "japantimes",
           "sourceName": "The Japan Times",
           "region": "APAC",
@@ -2941,48 +3252,6 @@
           "imageUrl": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/04/577474.JPG",
           "link": "https://www.japantimes.co.jp/news/2026/12/04/world/politics/jensen-congress-hearing/",
           "pubDate": "Fri, 04 Dec 2026 08:43:00 +0900"
-        },
-        {
-          "sourceId": "pbs",
-          "sourceName": "PBS NewsHour",
-          "region": "NA",
-          "title": "3 takeaways from Nvidia CEO Jensen Huang's Senate testimony",
-          "description": "Senators from both sides of the aisle grilled Nvidia CEO Jensen Huang Thursday about his knowledge of the possible diversion of his company's chips to China, the national security implications and his relationship with President Donald Trump.",
-          "sentiment": -0.195,
-          "eventBase": -0.15,
-          "framingMod": -0.045,
-          "factors": [
-            -20,
-            60,
-            35,
-            -10
-          ],
-          "explanation": "A neutral summary of the primary points raised during a high-stakes legislative oversight session. [Event Base: -0.15 | Editorial Framing: -0.04]",
-          "category": "business",
-          "imageUrl": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-03T171257Z_29821469_RC2G0PAEX16T_RTRMADP_3_NVIDIA-CEO-CONGRESS-1024x683.jpg",
-          "link": "https://www.pbs.org/newshour/politics/3-takeaways-from-nvidia-ceo-jensen-huangs-senate-testimony",
-          "pubDate": "Thu, 03 Dec 2026 18:28:51 -0500"
-        },
-        {
-          "sourceId": "fox",
-          "sourceName": "Fox News",
-          "region": "NA",
-          "title": "GOP senator reveals tech giant’s behind-the-scenes lobbying effort before Huang hearing: ‘I did not cooperate’",
-          "description": "Nvidia lobbyists sought senators' questions before CEO Jensen Huang faced the Senate Banking Committee, and Elizabeth Warren called it \"outrageous.\"",
-          "sentiment": -0.105,
-          "eventBase": -0.161,
-          "framingMod": 0.056,
-          "factors": [
-            -25,
-            45,
-            30,
-            30
-          ],
-          "explanation": "Reveals lobbying pressure and political friction ahead of a congressional tech hearing. [Event Base: -0.16 | Editorial Framing: +0.06]",
-          "category": "politics",
-          "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/jim-banks-jensen-huang-senate-hearing-1.jpg?ve=1&tl=1",
-          "link": "https://www.foxnews.com/politics/gop-senator-reveals-tech-giants-behind-the-scenes-lobbying-effort-before-huang-hearing-i-did-not-cooperate",
-          "pubDate": "Thu, 03 Dec 2026 17:52:50 -0500"
         },
         {
           "sourceId": "aljazeera",
@@ -3027,6 +3296,27 @@
           "pubDate": "Thu, 03 Dec 2026 21:31:16 +0000"
         },
         {
+          "sourceId": "oglobo",
+          "sourceName": "O Globo",
+          "region": "LATAM",
+          "title": "Extramarital affair and chip leaks dominate Nvidia CEO testimony before Senate committee",
+          "description": "Nvidia CEO Jensen Huang faced intense questioning from the Senate Banking Committee regarding personal ties and the diversion of advanced AI chips to China.",
+          "sentiment": -0.228,
+          "eventBase": -0.16,
+          "framingMod": -0.068,
+          "factors": [
+            -20,
+            70,
+            40,
+            -15
+          ],
+          "explanation": "Nvidia CEO Jensen Huang faces tough congressional questioning regarding export controls on AI chips and personal connections. [Event Base: -0.16 | Editorial Framing: -0.07]",
+          "category": "business",
+          "imageUrl": "https://s2-oglobo.glbimg.com/99kcv2JtfXn0WOkpw6KSXSkAVo4=/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2026/3/0/CMI1nBQIGwGSho9bqsqg/477528760.jpg",
+          "link": "https://oglobo.globo.com/economia/noticia/2026/12/03/caso-extraconjugal-e-vazamentos-de-chips-dominam-depoimento-do-ceo-da-nvidia-em-comissao-do-senado.ghtml",
+          "pubDate": "Thu, 03 Dec 2026 20:49:39 -0000"
+        },
+        {
           "sourceId": "abcau",
           "sourceName": "ABC News Australia",
           "region": "APAC",
@@ -3048,109 +3338,46 @@
           "pubDate": "Thu, 03 Dec 2026 20:30:00 +0000"
         },
         {
-          "sourceId": "smh",
-          "sourceName": "Sydney Morning Herald",
-          "region": "APAC",
-          "title": "Huang continued affair with suspected Chinese spy after blacklisting her company",
-          "description": "Nvidia chief executive Jensen Huang was repeatedly accused of lying in a combative three-hour grilling by US senators over his infidelity and his company’s compliance with export controls over advanced chips.",
-          "sentiment": -0.1,
-          "eventBase": -0.112,
-          "framingMod": 0.012,
-          "factors": [
-            -15,
-            60,
-            35,
-            5
-          ],
-          "explanation": "Nvidia CEO Jensen Huang faced intense questioning from US senators regarding export controls and personal conduct. [Event Base: -0.11 | Editorial Framing: +0.01]",
-          "category": "business",
-          "imageUrl": "https://static.ffx.io/images/$zoom_0.2023%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_63/t_crop_custom/q_86%2Cf_auto/ed22f46b557e500b748c3c6368cf382ba9ad0d52",
-          "link": "https://www.smh.com.au/world/north-america/huang-continued-affair-with-suspected-chinese-spy-after-blacklisting-her-company-20261204-p61jqe.html?ref=rss&utm_medium=rss&utm_source=rss_world",
-          "pubDate": "Fri, 04 Dec 2026 06:44:35 +1100"
-        },
-        {
-          "sourceId": "nzz",
-          "sourceName": "Neue Zürcher Zeitung",
+          "sourceId": "repubblica",
+          "sourceName": "La Repubblica",
           "region": "EU",
-          "title": "«I did not clearly grasp Nvidia's role in global politics»: Jensen Huang defends himself in harsh Senate interrogation",
-          "description": "Two dozen senators grill the Nvidia CEO during a hearing, holding him responsible for lax enforcement of export restrictions and viewing him as a security risk.",
-          "sentiment": -0.093,
-          "eventBase": -0.112,
-          "framingMod": 0.019,
+          "title": "Nvidia, Huang pressured in Senate admits: 'Chips ended up in China'. And even the Republicans are skeptical",
+          "description": "During a heated Senate hearing, Nvidia CEO Jensen Huang faced intense scrutiny from both parties after admitting his company's technology reached China despite restrictions.",
+          "sentiment": -0.45,
+          "eventBase": -0.27,
+          "framingMod": -0.18,
           "factors": [
-            -15,
-            60,
+            -35,
+            65,
             35,
-            8
+            -40
           ],
-          "explanation": "NZZ covers Jensen Huang's defensive testimony before U.S. senators regarding export controls and geopolitical risk. [Event Base: -0.11 | Editorial Framing: +0.02]",
-          "category": "technology",
-          "imageUrl": "https://img-msp-prod.nzz.ch/2026/12/03/1ae23ef7-4e28-431f-9a15-5c7ff0d384de.jpg?width=200&height=200&fit=bounds&quality=75&auto=webp&crop=2368,2368,x592,y0",
-          "link": "https://www.nzz.ch/international/nvidia-ceo-jensen-huang-harte-befragung-zu-chip-exporten-in-den-senat-ld.10081065",
-          "pubDate": "Thu, 03 Dec 2026 19:17:52 GMT"
-        },
-        {
-          "sourceId": "rte",
-          "sourceName": "RTÉ News",
-          "region": "EU",
-          "title": "Five takeaways from Nvidia chief's US Congress hearing",
-          "description": "Nvidia CEO Jensen Huang faced intense questioning regarding espionage suspicions, advanced chip smuggling, and political ties during a Senate session.",
-          "sentiment": -0.157,
-          "eventBase": -0.112,
-          "framingMod": -0.045,
-          "factors": [
-            -15,
-            60,
-            35,
-            -10
-          ],
-          "explanation": "Summary takeaways from a contentious legislative hearing regarding technology export controls and executive conduct. [Event Base: -0.11 | Editorial Framing: -0.04]",
+          "explanation": "The report highlights the adversarial atmosphere of the hearing and the political skepticism surrounding the CEO's testimony. [Event Base: -0.27 | Editorial Framing: -0.18]",
           "category": "business",
-          "imageUrl": "https://www.rte.ie/images/00254e74-800.jpg",
-          "link": "https://www.rte.ie/news/2026/1203/1601634-nvidia-jensen-huang/",
-          "pubDate": "Thu, 03 Dec 2026 18:51:44 +0000"
+          "imageUrl": "https://www.repstatic.it/content/nazionale/img/2026/12/03/210550060-d65113ca-dcc4-46dc-b1ee-2e6ac8bc0f81.jpg",
+          "link": "https://www.repubblica.it/esteri/2026/12/03/news/nvidia_huang_senato_audizione-425770358/?rss",
+          "pubDate": "Thu, 03 Dec 2026 21:06:01 +0100"
         },
         {
-          "sourceId": "elpaisamerica",
-          "sourceName": "El País América",
+          "sourceId": "clarin",
+          "sourceName": "Clarín",
           "region": "LATAM",
-          "title": "Jensen Huang acknowledges Nvidia chip smuggling to China",
-          "description": "During a harsh Senate hearing, the CEO of the world's largest semiconductor manufacturer stated he was unaware of irregularities, though senators questioned his credibility.",
-          "sentiment": -0.089,
-          "eventBase": -0.112,
-          "framingMod": 0.023,
+          "title": "Tense US Senate hearing: Nvidia CEO grilled over romance with alleged Chinese spy",
+          "description": "Nvidia CEO Jensen Huang faced sharp bipartisan criticism in the US Senate regarding the illicit export of technology to China and allegations of personal ties to a suspected spy.",
+          "sentiment": -0.581,
+          "eventBase": -0.333,
+          "framingMod": -0.248,
           "factors": [
-            -15,
-            60,
-            35,
-            10
+            -40,
+            75,
+            50,
+            -55
           ],
-          "explanation": "EL PAÍS reports on Jensen Huang's Senate testimony acknowledging chip smuggling while facing fierce questioning from lawmakers. [Event Base: -0.11 | Editorial Framing: +0.02]",
-          "category": "technology",
-          "imageUrl": "https://imagenes.elpais.com/resizer/v2/FRWN3E3ATRMZFAZQUF7RZIYRO4.jpg?auth=d07bd1fdad0cfe2b566153730c6e8c52cd8f7c9255346b0b379cf29ff786cb32",
-          "link": "https://elpais.com/us/2026-12-03/jensen-huang-reconoce-que-se-produjo-contrabando-de-chips-de-nvidia-a-china.html",
-          "pubDate": "Thu, 03 Dec 2026 18:49:48 GMT"
-        },
-        {
-          "sourceId": "oglobo",
-          "sourceName": "O Globo",
-          "region": "LATAM",
-          "title": "Nvidia CEO says affair with Alice Huang lasted until roughly early 2026",
-          "description": "Nvidia CEO Jensen Huang revealed new details about the extramarital relationships that led to his 11-day leave from the chipmaker he co-founded, stating his romance with Alice Huang began in late 2024 and ended about a year later.",
-          "sentiment": -0.096,
-          "eventBase": -0.107,
-          "framingMod": 0.011,
-          "factors": [
-            -15,
-            55,
-            30,
-            5
-          ],
-          "explanation": "O Globo reports on details disclosed regarding Jensen Huang's relationship timeline with Alice Huang. [Event Base: -0.11 | Editorial Framing: +0.01]",
-          "category": "technology",
-          "imageUrl": "https://s2-oglobo.glbimg.com/SzcgOKxdnUEchimM-RSj-DDNV3w=/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2026/3/p/1h072oTpugV1TpDElupw/jensen-humag-depoimento-senado.jpg",
-          "link": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/03/ceo-da-nvidia-diz-que-caso-com-alice-huang-durou-ate-aproximadamente-o-inicio-de-2026.ghtml",
-          "pubDate": "Thu, 03 Dec 2026 18:32:33 -0000"
+          "explanation": "The report captures a high-stakes legislative confrontation involving national security, corporate liability, and personal scandal. [Event Base: -0.33 | Editorial Framing: -0.25]",
+          "category": "business",
+          "imageUrl": "https://www.clarin.com/img/2026/12/03/SELmoqVQ5_1200x630__1.jpg",
+          "link": "https://www.clarin.com/mundo/tensa-audiencia-senado-estados-unidos-ceo-nvidia-vapuleado-romance-presunta-espia-china_0_GcqCLrGiWX.html",
+          "pubDate": "Thu, 03 Dec 2026 18:51:14 +0000"
         },
         {
           "sourceId": "latercera",
@@ -3237,25 +3464,25 @@
           "pubDate": "Thu, 03 Dec 2026 21:53:20 +0500"
         },
         {
-          "sourceId": "clarin",
-          "sourceName": "Clarín",
-          "region": "LATAM",
-          "title": "Jensen Huang testifies in public for the first time over Nvidia scandal",
-          "description": "He appears this Thursday before the U.S. Senate Banking Committee in a public hearing. 'We are going to find out who knew what and when they knew it,' a senator warned him before questioning began.",
-          "sentiment": -0.103,
+          "sourceId": "cbc",
+          "sourceName": "CBC News",
+          "region": "NA",
+          "title": "Nvidia's Jensen Huang to testify publicly at U.S. Senate amid spy scandal",
+          "description": "",
+          "sentiment": -0.1,
           "eventBase": -0.112,
-          "framingMod": 0.009,
+          "framingMod": 0.012,
           "factors": [
             -15,
             60,
             35,
-            4
+            5
           ],
-          "explanation": "Clarín reports on Jensen Huang's initial public appearance before the Senate Banking Committee amid ongoing investigations. [Event Base: -0.11 | Editorial Framing: +0.01]",
-          "category": "technology",
-          "imageUrl": "https://www.clarin.com/img/2026/12/03/w6mjsCSVB_1200x630__1.jpg",
-          "link": "https://www.clarin.com/mundo/jensen-huang-declara-primera-vez-publico-escandalo-nvidia_0_BmzIu8ZBFA.html",
-          "pubDate": "Thu, 03 Dec 2026 16:20:52 +0000"
+          "explanation": "Nvidia CEO Jensen Huang prepares to testify publicly before the U.S. Senate amid intensifying congressional scrutiny. [Event Base: -0.11 | Editorial Framing: +0.01]",
+          "category": "business",
+          "imageUrl": "https://i.cbc.ca/ais/d3529349-1e0f-4017-8887-9c06e1c3939e,1796245640635/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C99%2C1920%2C1080%29%3B",
+          "link": "https://www.cbc.ca/news/world/livestory/nvidia-jensen-huang-us-senate-committee-testimony-alice-spy-9.7444733?cmp=rss",
+          "pubDate": "Thu, 03 Dec 2026 09:08:15 EST"
         },
         {
           "sourceId": "lemonde",
@@ -3277,48 +3504,6 @@
           "imageUrl": "https://img.lemde.fr/2026/12/02/459/0/5500/2750/644/322/60/0/c60bd73_ftp-1-i37ac2kt06ra-2026-12-02t174535z-2116668824-rc2szoamoyv0-rtrmadp-3-nvidia-ai.JPG",
           "link": "https://www.lemonde.fr/en/international/article/2026/12/03/us-lawmaker-says-nvidia-chief-explored-job-for-alice-huang_6793878_4.html",
           "pubDate": "Thu, 03 Dec 2026 03:42:06 +0100"
-        },
-        {
-          "sourceId": "guardian",
-          "sourceName": "The Guardian",
-          "region": "UK",
-          "title": "US lawmakers say Nvidia’s top lawyer ‘absolutely’ contradicted Huang in closed-door testimony",
-          "description": "Tim Teter reportedly was forthright with answers that at times differed from Jensen Huang’s testimony a day earlier US lawmakers said Wednesday that Nvidia’s top lawyer, ⁠Tim Teter, was forthright ⁠in ​answering their questions and at some points contradicted his boss Jensen Huang’s answers from a day earlier. Teter appeared in a closed-door hearing about how Nvidia’s coveted ⁠AI chips ended up in China. Brian Mast, a Republican senator from F...",
-          "sentiment": -0.134,
-          "eventBase": -0.111,
-          "framingMod": -0.023,
-          "factors": [
-            -15,
-            60,
-            30,
-            -5
-          ],
-          "explanation": "Lawmakers confirm that Nvidia's top lawyer contradicted the CEO's closed-door testimony on AI chip deliveries to China. [Event Base: -0.11 | Editorial Framing: -0.02]",
-          "category": "technology",
-          "imageUrl": "https://i.guim.co.uk/img/media/f13d0d683105629c255ca0574b4a62a168076efa/247_0_2893_2314/master/2893.jpg?width=700&quality=85&auto=format&fit=max&s=c7936b7e3a04fb8938bc7dd1f7dca635",
-          "link": "https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang",
-          "pubDate": "Thu, 03 Dec 2026 01:38:26 GMT"
-        },
-        {
-          "sourceId": "repubblica",
-          "sourceName": "La Repubblica",
-          "region": "EU",
-          "title": "Nvidia, Huang fails to convince Congress and admits: 'Some chips diverted to China'",
-          "description": "The CEO stated he only discovered later that certain products were on an internal sales ban list. A 12-hour closed-door meeting with House committee members failed to convince lawmakers, with many noting evasive answers.",
-          "sentiment": -0.1,
-          "eventBase": -0.112,
-          "framingMod": 0.012,
-          "factors": [
-            -15,
-            60,
-            35,
-            5
-          ],
-          "explanation": "European coverage of the congressional hearing on Nvidia chip diversion emphasizes lawmakers' dissatisfaction. [Event Base: -0.11 | Editorial Framing: +0.01]",
-          "category": "technology",
-          "imageUrl": "https://www.repstatic.it/content/nazionale/img/2026/12/02/110816571-0ade3cb4-1c05-4945-bfd1-9ad4f3d23257.jpg",
-          "link": "https://www.repubblica.it/esteri/2026/12/02/news/nvidia_huang_non_convince_congresso_usa_chip_dirottati_verso_cina-425765615/?rss",
-          "pubDate": "Wed, 02 Dec 2026 15:33:34 +0100"
         },
         {
           "sourceId": "africanews",
@@ -3363,47 +3548,6 @@
           "pubDate": "2026-12-02T04:14:00.000Z"
         },
         {
-          "sourceId": "scmp",
-          "sourceName": "South China Morning Post",
-          "region": "APAC",
-          "title": "Nvidia’s Jensen Huang warns US chip curbs could strengthen Chinese firm Huawei",
-          "description": "Nvidia CEO Jensen Huang warned that restricting American technology suppliers could strengthen Chinese rivals such as Huawei Technologies, urging Washington not to repeat what he described as its mistakes in the global race for 5G telecommunications infrastructure. The warning, contained in a five-page opening statement prepared for his closed-door congressional interview on Tuesday and sent to the South China Morning Post by Nvidia, shows tha...",
-          "sentiment": -0.157,
-          "eventBase": -0.112,
-          "framingMod": -0.045,
-          "factors": [
-            -15,
-            60,
-            35,
-            -10
-          ],
-          "explanation": "Nvidia CEO Jensen Huang warns Congress that US chip curbs risk strengthening Chinese competitor Huawei. [Event Base: -0.11 | Editorial Framing: -0.04]",
-          "category": "technology",
-          "imageUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/02/d312b491-6225-4b42-b559-57764e855abf_7d513809.jpg?itok=yUT1NvWV&v=1796177453",
-          "link": "https://www.scmp.com/tech/tech-war/article/3376502/nvidias-jensen-huang-warns-us-chip-curbs-could-strengthen-chinese-firm-huawei",
-          "pubDate": "Wed, 02 Dec 2026 02:11:04 +0000"
-        },
-        {
-          "sourceId": "inquirer",
-          "sourceName": "Philippine Daily Inquirer",
-          "region": "APAC",
-          "title": "Nvidia CEO says he never gave secrets to suspected Chinese spy",
-          "description": "WASHINGTON, United States —Nvidia chief Jensen Huang told Congress on Tuesday he did not believe he had given secrets away during an affair with a suspected Chinese spy, in a scandal roiling one of the world’s most valuable companies and raising questions about US national security. Huang — wearing a suit and tie rather than his signature short leather jacket — entered the US Capitol through a scrum of reporters and did not respond to shouted ...",
-          "sentiment": -0.135,
-          "eventBase": -0.112,
-          "framingMod": -0.023,
-          "factors": [
-            -15,
-            60,
-            35,
-            -5
-          ],
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://globalnation.inquirer.net/351029/nvidia-ceo-says-he-never-gave-secrets-to-suspected-chinese-spy",
-          "pubDate": "Wed, 02 Dec 2026 08:24:19 +0800"
-        },
-        {
           "sourceId": "almonitor",
           "sourceName": "Al-Monitor",
           "region": "ME",
@@ -3446,11 +3590,11 @@
           "pubDate": "Tue, 01 Dec 2026 18:40:54 +0000"
         },
         {
-          "sourceId": "mercopress",
-          "sourceName": "MercoPress",
-          "region": "LATAM",
-          "title": "Jensen Huang tells Congress he does not believe he gave sensitive information to alleged Chinese spy",
-          "description": "In a written statement before congressional committees, Nvidia chief executive Jensen Huang denied providing sensitive information during an extramarital relationship with a suspected intelligence asset.",
+          "sourceId": "thenational",
+          "sourceName": "The National",
+          "region": "ME",
+          "title": "Nvidia's Jensen Huang believes he didn't share sensitive information",
+          "description": "During private hearings at the U.S. Capitol, Nvidia CEO Jensen Huang defended himself against allegations that his extramarital affair compromised national security.",
           "sentiment": -0.112,
           "eventBase": -0.112,
           "framingMod": 0,
@@ -3460,11 +3604,11 @@
             35,
             0
           ],
-          "explanation": "Written testimony by Nvidia CEO denying the transfer of sensitive secrets to a suspected Chinese intelligence asset during closed-door hearings. [Event Base: -0.11 | Editorial Framing: +0.00]",
+          "explanation": "Legislative testimony addressing national security implications of executive misconduct. [Event Base: -0.11 | Editorial Framing: +0.00]",
           "category": "technology",
-          "imageUrl": "https://en.mercopress.com/data/cache/noticias/112292/100x80/jensen-huang.jpg",
-          "link": "https://en.mercopress.com/2026/12/01/jensen-huang-tells-congress-he-does-not-believe-he-gave-sensitive-information-to-alleged-chinese-spy?utm_source=feed&utm_medium=rss&utm_content=main&utm_campaign=rss",
-          "pubDate": "Tue, 01 Dec 2026 18:04:00 GMT"
+          "imageUrl": "https://www.thenationalnews.com/resizer/v2/P6RNXIHV2ETIEFBBZNS6TH3SVM.jpg?auth=f84f6d71e458f55a43f780c3bd818521b7b5d85a11d91cc878e6bf77c663b9f6&smart=true&width=4454&height=2969",
+          "link": "https://www.thenationalnews.com/future/technology/2026/12/01/jensen-huang-congressional-hearing-nvidia/",
+          "pubDate": "Tue, 01 Dec 2026 14:47:04 +0000"
         },
         {
           "sourceId": "globalnews",
@@ -3488,27 +3632,6 @@
           "pubDate": "Wed, 25 Nov 2026 17:42:55 +0000"
         },
         {
-          "sourceId": "dailymaverick",
-          "sourceName": "Daily Maverick",
-          "region": "AF",
-          "title": "Watch – Jensen Huang’s Return Puts NVIDIA Back in Focus",
-          "description": "",
-          "sentiment": 0.041,
-          "eventBase": 0.032,
-          "framingMod": 0.009,
-          "factors": [
-            10,
-            65,
-            40,
-            15
-          ],
-          "explanation": "Media coverage centers on Jensen Huang's return as CEO, refocusing market attention on Nvidia's strategic role. [Event Base: +0.03 | Editorial Framing: +0.01]",
-          "category": "business",
-          "imageUrl": "https://cdn.dailymaverick.co.za/i/Q9QD_k-guPQLXe3wp8aG268BGi0=/800x0/smart/filters:strip_exif()/file/attachments/3001/Thumbnail2_516483.png",
-          "link": "https://www.dailymaverick.co.za/video/2026-11-25-watch-jensen-huangs-return-puts-nvidia-back-in-focus/",
-          "pubDate": "Wed, 25 Nov 2026 17:04:02 GMT"
-        },
-        {
           "sourceId": "scrollin",
           "sourceName": "Scroll.in",
           "region": "SA",
@@ -3528,27 +3651,6 @@
           "imageUrl": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/216729-rqjhvqztuw-1795602256.jpg",
           "link": "https://scroll.in/article/1097304/ai-bubble-us-stock-market-among-reasons-why-trump-convinced-nvidia-to-rehire-jensen-huang?utm_source=rss&utm_medium=public",
           "pubDate": "Wed, 25 Nov 2026 16:30:00 +0000"
-        },
-        {
-          "sourceId": "cbc",
-          "sourceName": "CBC News",
-          "region": "NA",
-          "title": "Why did Trump back Jensen Huang's return?",
-          "description": "Jensen Huang is back as the CEO of Nvidia, with the help of Trump, despite a flurry of ongoing investigations. Is he too big to fail?",
-          "sentiment": -0.066,
-          "eventBase": -0.078,
-          "framingMod": 0.012,
-          "factors": [
-            -10,
-            65,
-            40,
-            5
-          ],
-          "explanation": "Examines political backing involved in Nvidia leadership succession amidst regulatory scrutiny. [Event Base: -0.08 | Editorial Framing: +0.01]",
-          "category": "technology",
-          "imageUrl": "https://i.cbc.ca/ais/14025625-e0fa-460e-b426-640daca8db08,1795564453488/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C199%2C3313%2C1863%29%3B",
-          "link": "https://www.cbc.ca/radio/frontburner/why-did-trump-back-jensen-huang-s-return-9.7434921?cmp=rss",
-          "pubDate": "Wed, 25 Nov 2026 06:00:00 EST"
         },
         {
           "sourceId": "focustaiwan",
@@ -3652,887 +3754,6 @@
           "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-jensen-huang-nvidia_7408676.jpg?20261117132741",
           "link": "https://news.sky.com/story/jensen-huang-acknowledges-serious-mistakes-but-says-he-would-be-honoured-to-return-as-nvidia-ceo-13613323",
           "pubDate": "Tue, 17 Nov 2026 16:17:00 +0000"
-        }
-      ]
-    },
-    {
-      "id": "nvidia-ceo-jensen-huang-testifies-before-senate",
-      "story": "Nvidia CEO Jensen Huang Testifies Before Senate",
-      "summary": "Nvidia CEO Jensen Huang faced three hours of fierce bipartisan questioning before the Senate Banking Committee over illicit chip smuggling into China and his undisclosed affair with a senior employee suspected of Chinese intelligence ties. Huang admitted to the relationship while defending Nvidia's commitment to U.S. national security.",
-      "version": 1,
-      "summarySynthesizedSig": "nvidia-ceo-jensen-huang-testifies-before-senate|v1|h2",
-      "lastEvaluatedCoverageMs": 1796380643000,
-      "evaluatedDesyncTokens": [
-        "takeaw",
-        "hear",
-        "faces",
-        "bruis"
-      ],
-      "primaryLocation": {
-        "name": "Rayburn House Office Building, Washington",
-        "region": "District of Columbia, United States",
-        "countryIso": "us",
-        "lat": 38.8867,
-        "lon": -77.0116,
-        "lng": -77.0116,
-        "zoom": 14,
-        "whyHere": "Jensen Huang arrived at and delivered his testimony across marathon congressional committee sessions in Washington."
-      },
-      "briefing": {
-        "whyItMattersLabel": "Why It Matters",
-        "whyItMatters": "The hearing hits Nvidia at its most vulnerable operational choke point: the intersection of executive governance and strict federal export controls on advanced artificial intelligence hardware. Senators used Huang's personal counterintelligence vulnerabilities and black-market chip leaks to question whether commercial AI leadership compromises national security controls. While President Trump publicly defended Huang, congressional pressure creates real risk of tighter export enforcement and mandatory corporate governance overhauls.",
-        "whatsNextLabel": "What's Next",
-        "whatsNext": "The Senate committee is expected to issue formal subpoenas for internal Nvidia compliance logs and executive communications regarding Chinese distribution networks. Federal regulatory agencies will assess whether sales control failures warrant civil penalties or stricter export licensing rules."
-      },
-      "lastDevelopedAt": "2026-12-04T06:24:49.000Z",
-      "developmentNote": "SCMP reports Huawei warning was omitted from prepared remarks; Nvidia says testimony shows national security commitment.",
-      "evolutionHistory": [
-        {
-          "version": 1,
-          "type": "initial",
-          "timestamp": "2026-12-03T18:51:14.000Z",
-          "batchConsolidatedAt": "2026-12-03T21:59:49.135Z",
-          "headline": "Nvidia CEO Jensen Huang Testifies Before Senate",
-          "summary": "Nvidia CEO Jensen Huang faced bipartisan grilling from U.S. senators in Washington, where he admitted to a sexual affair with a senior Nvidia employee—an alleged Chinese spy—and acknowledged that Nvidia AI chips were smuggled into China. President Donald Trump chimed in on Truth Social to praise Huang and push back against Democrats, while chipmakers AMD and Micron gained over 5% on Wall Street.",
-          "outletCount": 17,
-          "note": "Initial cluster formation on the wire"
-        },
-        {
-          "version": 1,
-          "type": "clarification",
-          "timestamp": "2026-12-04T06:24:49.000Z",
-          "batchConsolidatedAt": "2026-12-04T06:35:05.038Z",
-          "headline": "Nvidia CEO Jensen Huang Testifies Before Senate",
-          "summary": "Nvidia CEO Jensen Huang faced three hours of fierce bipartisan questioning before the Senate Banking Committee over illicit chip smuggling into China and his undisclosed affair with a senior employee suspected of Chinese intelligence ties. Huang admitted to the relationship while defending Nvidia's commitment to U.S. national security.",
-          "beforeStory": "Nvidia CEO Jensen Huang Testifies Before Senate",
-          "beforeSummary": "Nvidia CEO Jensen Huang faced bipartisan grilling from U.S. senators in Washington, where he admitted to a sexual affair with a senior Nvidia employee—an alleged Chinese spy—and acknowledged that Nvidia AI chips were smuggled into China. President Donald Trump chimed in on Truth Social to praise Huang and push back against Democrats, while chipmakers AMD and Micron gained over 5% on Wall Street.",
-          "outletCount": 33,
-          "note": "SCMP reports Huawei warning was omitted from prepared remarks; Nvidia says testimony shows national security commitment."
-        }
-      ],
-      "lateralConnections": [
-        {
-          "clusterId": "senators-subpoena-nvidia-board-amid-china-spying-probe",
-          "headline": "Senators Subpoena Nvidia Board Amid China Spying Probe",
-          "howItConnects": "Jensen Huang's public Senate Banking Committee testimony directly follows the classified U.S. briefing and House probe into Alice Huang's alleged espionage and Nvidia's China export dealings."
-        },
-        {
-          "clusterId": "nvidia-reinstates-jensen-huang-amid-doj-subpoenas-and-house-probe",
-          "headline": "Nvidia Reinstates Jensen Huang Amid DOJ Subpoenas and House Probe",
-          "howItConnects": "Huang's Senate hearing over chip smuggling and his affair with an alleged Chinese spy is the latest escalation in the broader congressional and DOJ probe following his reinstatement as Nvidia CEO."
-        }
-      ],
-      "domains": [
-        "technology",
-        "governance",
-        "economy"
-      ],
-      "concepts": [
-        "semiconductors",
-        "national-security",
-        "export-controls",
-        "antitrust"
-      ],
-      "entities": [
-        "Jensen Huang",
-        "Nvidia",
-        "US Senate",
-        "Josh Hawley"
-      ],
-      "temporalKind": "point_event",
-      "eventDate": "2026-12-03",
-      "eventTime": {
-        "startDate": "2026-12-03",
-        "endDate": null,
-        "timeOfDay": null,
-        "precision": "day",
-        "label": "Thursday Dec 3, 2026",
-        "sourceBacked": true,
-        "clarifiedAt": null
-      },
-      "eventTimeLabel": "Thursday Dec 3, 2026",
-      "topic": "business",
-      "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/trump-south-lawn-reporters-white-house-1.jpg?ve=1&tl=1",
-      "averageSentiment": -0.17,
-      "eventBase": -0.131,
-      "significanceScore": -0.42,
-      "factors": [
-        -17,
-        60,
-        35,
-        -17
-      ],
-      "sentimentSpread": 0.59,
-      "outletCount": 36,
-      "regionsCovered": [
-        "NA",
-        "LATAM",
-        "UK",
-        "EU",
-        "ME",
-        "AF",
-        "SA",
-        "APAC",
-        "GLOBAL"
-      ],
-      "firstSeenAt": "2026-11-29T22:21:20.000Z",
-      "latestUpdateAt": "2026-12-04T15:54:12.000Z",
-      "coverage": [
-        {
-          "sourceId": "fox",
-          "sourceName": "Fox News",
-          "region": "NA",
-          "title": "Trump gets in dig at reporter while defending Jensen Huang",
-          "description": "President Donald Trump clashed with a reporter on Friday while defending Nvidia CEO Jensen Huang's testimony to the Senate Banking Committee.",
-          "sentiment": -0.089,
-          "eventBase": -0.112,
-          "framingMod": 0.023,
-          "factors": [
-            -15,
-            60,
-            35,
-            10
-          ],
-          "explanation": "President Trump clashes with a reporter while defending Nvidia CEO Jensen Huang's Senate testimony. [Event Base: -0.11 | Editorial Framing: +0.02]",
-          "category": "politics",
-          "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/trump-south-lawn-reporters-white-house-1.jpg?ve=1&tl=1",
-          "link": "https://www.foxnews.com/politics/trump-gets-dig-reporter-defending-jensen-huang",
-          "pubDate": "Fri, 04 Dec 2026 10:54:12 -0500"
-        },
-        {
-          "sourceId": "cnn",
-          "sourceName": "CNN",
-          "region": "NA",
-          "title": "Trump ‘hasn’t seen anything’ that warrants Huang leaving Nvidia - CNN",
-          "description": "Trump ‘hasn’t seen anything’ that warrants Huang leaving Nvidia CNN",
-          "sentiment": -0.112,
-          "eventBase": -0.112,
-          "framingMod": 0,
-          "factors": [
-            -15,
-            60,
-            35,
-            0
-          ],
-          "explanation": "Trump defends Nvidia CEO Jensen Huang against calls for his departure following congressional testimony. [Event Base: -0.11 | Editorial Framing: +0.00]",
-          "category": "politics",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQlplMHEwN0R0ejFDUUpNLW1COTZzOVFLdDYyLVNoOXE3c0RZOFlVc0QteVJlM293NHNuV0FoQ2thOGFTNk5mZWExRmFzcGVVLTV3ckpxLXBOZmxkY2pJbVpJMERfUXJ3eGo5YlM1ckd1X0hEN3lYZEU1ZWx4SW1ORWpRb1Y3bmRiczVpckFSVUo3THZzUG51aUtxck5zNTlSa2VrdWJBczhOdw?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 15:53:00 GMT"
-        },
-        {
-          "sourceId": "reuters",
-          "sourceName": "Reuters",
-          "region": "GLOBAL",
-          "title": "Under fire in Washington, Nvidia's Huang finds sympathy in China - Reuters",
-          "description": "Under fire in Washington, Nvidia's Huang finds sympathy in China Reuters",
-          "sentiment": -0.135,
-          "eventBase": -0.112,
-          "framingMod": -0.023,
-          "factors": [
-            -15,
-            60,
-            35,
-            -5
-          ],
-          "explanation": "Nvidia CEO Jensen Huang encounters regulatory pressure in Washington while receiving a sympathetic reception in China. [Event Base: -0.11 | Editorial Framing: -0.02]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdlVsLTVmbXJjU2NKYUtWc21MZndoYkxiLWM5MTB6ajIwQzZvWDZrc042bHQ5ZUNMak5hX1VDZFdIR3YzT1pEMlk4S2hKZmp2bko5ekVFUlB6bGNLdDY5WnZoZlFhMF9IVVhoUUJCYlBpM04yNzkwa0tmT3Rhc3RfbDFnaDN1YkpZLUdDUmswRlR2WGdoakRlcDBXamdGd1FFMmhFTVUyNA?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 14:01:37 GMT"
-        },
-        {
-          "sourceId": "nzz",
-          "sourceName": "Neue Zürcher Zeitung",
-          "region": "EU",
-          "title": "COMMENTARY - Twilight of the Gods in Silicon Valley: Jensen Huang Is Barely Tenable",
-          "description": "An opinion commentary argues that contradictory congressional testimony has severely damaged Nvidia co-founder Jensen Huang's credibility and executive standing.",
-          "sentiment": -0.286,
-          "eventBase": -0.128,
-          "framingMod": -0.158,
-          "factors": [
-            -18,
-            55,
-            30,
-            -35
-          ],
-          "explanation": "An analytical commentary criticizes Nvidia's leadership following contentious legislative hearings. [Event Base: -0.13 | Editorial Framing: -0.16]",
-          "category": "technology",
-          "imageUrl": "https://img-msp-prod.nzz.ch/2026/12/04/3f160c0d-0e4f-4274-89b1-d0885b9fb845.jpg?width=200&height=200&fit=bounds&quality=75&auto=webp&crop=1862,1862,x1632,y1075",
-          "link": "https://www.nzz.ch/meinung/goetterdaemmerung-im-silicon-valley-jensen-huang-ist-kaum-noch-tragbar-ld.10082971",
-          "pubDate": "Fri, 04 Dec 2026 13:09:58 GMT"
-        },
-        {
-          "sourceId": "elpaisamerica",
-          "sourceName": "El País América",
-          "region": "LATAM",
-          "title": "Jensen Huang wasn't in love!",
-          "description": "A colorful commentary on Nvidia CEO Jensen Huang enduring harsh questioning and insults during his appearance before US lawmakers regarding a Chinese espionage and chip-smuggling controversy.",
-          "sentiment": -0.073,
-          "eventBase": -0.112,
-          "framingMod": 0.039,
-          "factors": [
-            -15,
-            60,
-            35,
-            35
-          ],
-          "explanation": "El País commentary uses vivid, sarcastic rhetoric to describe Nvidia CEO Jensen Huang's humbling congressional grilling over the espionage and chip smuggling scandal. [Event Base: -0.11 | Editorial Framing: +0.04]",
-          "category": "technology",
-          "imageUrl": "https://imagenes.elpais.com/resizer/v2/SO5BY5TNAVDMNMIGOKWGAV7O4A.jpg?auth=1bcf7d16edb2c5b1d45c530e661e37a41695326ed4e6175aad022c650786eedd",
-          "link": "https://elpais.com/tecnologia/2026-12-04/jensen-huang-no-estaba-enamorado.html",
-          "pubDate": "Fri, 04 Dec 2026 13:06:44 GMT"
-        },
-        {
-          "sourceId": "cnbc",
-          "sourceName": "CNBC News",
-          "region": "NA",
-          "title": "Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next",
-          "description": "The pressure is set to continue, with Commerce Secretary Howard Lutnick due to testify under oath before the Senate Banking Committee on Dec. 17.",
-          "sentiment": -0.073,
-          "eventBase": -0.112,
-          "framingMod": 0.039,
-          "factors": [
-            -15,
-            60,
-            35,
-            25
-          ],
-          "explanation": "Nvidia CEO Jensen Huang faces continued political pressure and congressional scrutiny following a harsh hearing. [Event Base: -0.11 | Editorial Framing: +0.04]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html",
-          "pubDate": "Fri, 04 Dec 2026 12:26:31 GMT"
-        },
-        {
-          "sourceId": "guardian",
-          "sourceName": "The Guardian",
-          "region": "UK",
-          "title": "Jensen Huang Senate hearing exposes Republicans’ growing rift with Trump",
-          "description": "Lawmakers appear to be breaking with Trump’s reign after dozens of Republican candidates lost midterm races Republican lawmakers fiercely grilled Jensen Huang, the Nvidia CEO, during Senate testimony this week, exposing a growing appetite within the party to break with Donald Trump after their midterm defeat. For more than roughly three hours, top Republicans allied with the US president pressed Huang on his affair with a suspected Chinese spy...",
-          "sentiment": -0.077,
-          "eventBase": -0.112,
-          "framingMod": 0.035,
-          "factors": [
-            -15,
-            60,
-            35,
-            15
-          ],
-          "explanation": "Congressional testimony from Nvidia's CEO highlights widening internal policy rifts among Republicans. [Event Base: -0.11 | Editorial Framing: +0.04]",
-          "category": "politics",
-          "imageUrl": "https://i.guim.co.uk/img/media/63fafc538c7f6140d7bf7b5bc6a45e7add9e304d/339_0_3418_2736/master/3418.jpg?width=700&quality=85&auto=format&fit=max&s=414542d853cd9bb9dd6b9b7bf926709f",
-          "link": "https://www.theguardian.com/technology/2026/dec/04/jensen-huang-hearing-republicans-trump",
-          "pubDate": "Fri, 04 Dec 2026 12:08:21 GMT"
-        },
-        {
-          "sourceId": "cna",
-          "sourceName": "CNA",
-          "region": "APAC",
-          "title": "Nvidia's Jensen Huang faces mounting legal, investor risks after bruising US Senate hearing: Experts",
-          "description": "Huang faced fierce questioning before the Senate Banking Committee, with lawmakers pressing him over the alleged diversion of advanced AI chips to China and his extramarital affair with a suspected Chinese spy.",
-          "sentiment": -0.322,
-          "eventBase": -0.187,
-          "framingMod": -0.135,
-          "factors": [
-            -25,
-            60,
-            35,
-            -30
-          ],
-          "explanation": "Legal and reputational risk to a major tech firm leader following contentious congressional scrutiny. [Event Base: -0.19 | Editorial Framing: -0.14]",
-          "category": "business",
-          "imageUrl": "https://dam.mediacorp.sg/image/upload/s--xktX3EwX--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2021-08:cna,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-03T192934Z_4_LYNXMPEMB21L2_RTROPTP_3_NVIDIA-CEO-CONGRESS.JPG?itok=GZMnXh0F",
-          "link": "https://www.channelnewsasia.com/world/nvidia-ceo-jensen-huang-senate-hearing-analysts-reaction-6604731",
-          "pubDate": "Fri, 04 Dec 2026 18:37:23 +0800"
-        },
-        {
-          "sourceId": "nyt",
-          "sourceName": "The New York Times",
-          "region": "NA",
-          "title": "Nvidia’s Future Is One of Unrelenting Scrutiny",
-          "description": "Jensen Huang’s testimony did not satisfy lawmakers, who said they would keep focusing on his company’s role in national security.",
-          "sentiment": -0.111,
-          "eventBase": -0.088,
-          "framingMod": -0.023,
-          "factors": [
-            -12,
-            54,
-            48,
-            -5
-          ],
-          "explanation": "Reports on regulatory pressure and security scrutiny for a major tech firm, suggesting a negative outlook for its corporate autonomy. [Event Base: -0.09 | Editorial Framing: -0.02]",
-          "category": "business",
-          "imageUrl": "https://static01.nyt.com/images/2026/12/03/multimedia/00biz-nvidia-future-1-tcgb/00biz-nvidia-future-1-tcgb-mediumSquareAt3X.jpg",
-          "link": "https://www.nytimes.com/2026/12/04/technology/nvidia-jensen-huang-future.html",
-          "pubDate": "Fri, 04 Dec 2026 10:04:12 +0000"
-        },
-        {
-          "sourceId": "scmp",
-          "sourceName": "South China Morning Post",
-          "region": "APAC",
-          "title": "Jensen Huang grilling, Kim state visit, China economy meeting",
-          "description": "United States senators battered Nvidia chief executive Jensen Huang in three hours of public testimony on Thursday over his relationship with an alleged Chinese spy and security lapses that helped restricted artificial intelligence (AI) chips reach China. Huang told the Senate Banking Committee that he continued an affair with the alleged spy, Alice Huang, even after she came under suspicion for diverting high-end chips to China. He also said ...",
-          "sentiment": -0.157,
-          "eventBase": -0.112,
-          "framingMod": -0.045,
-          "factors": [
-            -15,
-            60,
-            35,
-            -10
-          ],
-          "explanation": "Nvidia chief executive Jensen Huang faces tough US congressional questioning over chip security and relations. [Event Base: -0.11 | Editorial Framing: -0.04]",
-          "category": "business",
-          "imageUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/88dddc6f-03ba-4f67-9091-dc833c317306_28c8f5f1.jpg?itok=BE6VwRpi&v=1796373682",
-          "link": "https://www.scmp.com/plus/tech/tech-war/article/3376860/jensen-huang-grilling-kim-state-visit-china-economy-meeting",
-          "pubDate": "Fri, 04 Dec 2026 09:00:14 +0000"
-        },
-        {
-          "sourceId": "wsj",
-          "sourceName": "Wall Street Journal",
-          "region": "NA",
-          "title": "Five Takeaways From Jensen Huang’s Marathon Interview With Lawmakers - WSJ",
-          "description": "Five Takeaways From Jensen Huang’s Marathon Interview With Lawmakers WSJ",
-          "sentiment": -0.135,
-          "eventBase": -0.112,
-          "framingMod": -0.023,
-          "factors": [
-            -15,
-            60,
-            35,
-            -5
-          ],
-          "explanation": "Summarizing key takeaways from Nvidia CEO Jensen Huang's extensive congressional grilling, reflecting regulatory and political friction over tech power. [Event Base: -0.11 | Editorial Framing: -0.02]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMVNmTTY4Q3NIbk5mVFFuV2FMQlg3N2ZNaHlEMG40X1RBTUQtNTVVMklHZkpRR2Z5SGxSLXQ0SmVjTkw2SEhPWXdVc0NBZ2xrcHJ1a0IyYnBiek5yWjZieWc0RmZYR1hVelVkbklwa1BDZHRBQzg0YzQ0ajVoUnZBN18wSmFnOTdhQTFFdGNHUkhLa00wbldjQWt4ZGhBNkxGQmwyMVJxXzFoWEVFdjdYOVJ3?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 08:13:15 GMT"
-        },
-        {
-          "sourceId": "bbc",
-          "sourceName": "BBC News",
-          "region": "UK",
-          "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
-          "description": "The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns.",
-          "sentiment": -0.157,
-          "eventBase": -0.112,
-          "framingMod": -0.045,
-          "factors": [
-            -15,
-            60,
-            35,
-            -10
-          ],
-          "explanation": "Nvidia's CEO testifies about chip smuggling and security concerns during a rigorous Senate session. [Event Base: -0.11 | Editorial Framing: -0.04]",
-          "category": "business",
-          "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/91a8/live/fa37d260-ef3a-11f1-a094-5fdc692f3e33.jpg",
-          "link": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Fri, 04 Dec 2026 07:16:32 GMT"
-        },
-        {
-          "sourceId": "euronews",
-          "sourceName": "Euronews",
-          "region": "EU",
-          "title": "\"You sold out your country\": Senator confronts Nvidia's Jensen Huang",
-          "description": "Nvidia CEO Jensen Huang faced tough questioning from US senators over the company's links to China, allegations of espionage and the smuggling of advanced AI chips.",
-          "sentiment": -0.36,
-          "eventBase": -0.112,
-          "framingMod": -0.248,
-          "factors": [
-            -15,
-            60,
-            35,
-            -55
-          ],
-          "explanation": "A contentious Senate hearing involving a major tech CEO over national security and trade concerns; framing is highly adversarial. [Event Base: -0.11 | Editorial Framing: -0.25]",
-          "category": "business",
-          "imageUrl": "https://images.euronews.com/articles/stories/10/02/01/95/696x392_cmsv2_797a9a9e-a7dc-5a98-94fd-87ca1b2b8523-10020195.jpg",
-          "link": "https://www.euronews.com/2026/12/04/you-sold-out-your-country-senator-confronts-nvidias-jensen-huang",
-          "pubDate": "Fri, 04 Dec 2026 07:31:36 +0100"
-        },
-        {
-          "sourceId": "bloomberg",
-          "sourceName": "Bloomberg",
-          "region": "GLOBAL",
-          "title": "Nvidia's Huang Faces Tough Questions From US Lawmakers Over China Risks",
-          "description": "\"Bloomberg: The China Show is your definitive source for news and analysis on the world's second-biggest economy. From politics and policy to tech and trends, Yvonne Man and David Ingles give global investors unique insight, delivering in-depth discussions with the newsmakers who matter.\" (Source: Bloomberg)",
-          "sentiment": -0.18,
-          "eventBase": -0.112,
-          "framingMod": -0.068,
-          "factors": [
-            -15,
-            60,
-            35,
-            -15
-          ],
-          "explanation": "Lawmakers grilling tech executives over geopolitical risks related to China highlights regulatory tensions. [Event Base: -0.11 | Editorial Framing: -0.07]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://www.bloomberg.com/news/videos/2026-12-04/the-china-show-12-4-2026-video",
-          "pubDate": "Fri, 04 Dec 2026 06:27:04 GMT"
-        },
-        {
-          "sourceId": "ndtv",
-          "sourceName": "NDTV",
-          "region": "SA",
-          "title": "Nvidia Stock Shrugs Off Jensen Huang Grilling. Why Investors Aren't Selling",
-          "description": "Nvidia shares fell 0.8% on Thursday after Huang testified for three hours before the Senate Banking Committee, leaving them roughly flat on the week.",
-          "sentiment": 0.014,
-          "eventBase": 0.011,
-          "framingMod": 0.003,
-          "factors": [
-            5,
-            60,
-            30,
-            10
-          ],
-          "explanation": "Nvidia shares experienced only a minor dip following CEO Jensen Huang's Senate testimony, showing market resilience. [Event Base: +0.01 | Editorial Framing: +0.00]",
-          "category": "business",
-          "imageUrl": "https://c.ndtvimg.com/2026-12/9f2ca06y3_jensen-huang_625x300_04_December_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720",
-          "link": "https://www.ndtv.com/business-news/nvidia-stock-shrugs-off-jensen-huang-grilling-why-investors-arent-selling-12415959#publisher=newsstand",
-          "pubDate": "Fri, 04 Dec 2026 11:55:18 +0530"
-        },
-        {
-          "sourceId": "inquirer",
-          "sourceName": "Philippine Daily Inquirer",
-          "region": "APAC",
-          "title": "How the Nvidia scandal exposes Chinese access to US chips",
-          "description": "TOKYO, Japan — Nvidia CEO Jensen Huang acknowledged Thursday that his company’s powerful artificial intelligence chips were being smuggled abroad, as scrutiny grows over how China gains access to top-end US computing hardware. Washington is tightening its export controls on Nvidia’s industry-leading chips, while China develops domestically produced alternatives to power its AI industry. Here […]... Keep on reading: How the Nvidia scandal expos...",
-          "sentiment": -0.127,
-          "eventBase": -0.195,
-          "framingMod": 0.068,
-          "factors": [
-            -25,
-            65,
-            40,
-            30
-          ],
-          "explanation": "Nvidia CEO acknowledges chip smuggling issues, highlighting ongoing US export controls and Chinese access concerns. [Event Base: -0.20 | Editorial Framing: +0.07]",
-          "category": "technology",
-          "imageUrl": "https://cebudailynews.inquirer.net/files/2014/01/cdn1.jpg",
-          "link": "https://cebudailynews.inquirer.net/790916/how-the-nvidia-scandal-exposes-chinese-access-to-us-chips",
-          "pubDate": "Fri, 04 Dec 2026 14:23:17 +0800"
-        },
-        {
-          "sourceId": "smh",
-          "sourceName": "Sydney Morning Herald",
-          "region": "APAC",
-          "title": "Jensen Huang faces Senate grilling over affair with alleged Chinese spy",
-          "description": "Nvidia chief executive Jensen Huang has been grilled by lawmakers over his affair with an alleged Chinese spy.",
-          "sentiment": -0.322,
-          "eventBase": -0.187,
-          "framingMod": -0.135,
-          "factors": [
-            -25,
-            60,
-            35,
-            -30
-          ],
-          "explanation": "Emphasis on the personal 'affair' scandal in the headline shifts the focus toward sensationalized accountability. [Event Base: -0.19 | Editorial Framing: -0.14]",
-          "category": "business",
-          "imageUrl": "https://static.ffx.io/images/$width_800%2C$height_450/t_crop_fill/q_86%2Cf_jpg/aed3d0a9fa49ce4897b1d600f37c716865ee265c",
-          "link": "https://www.smh.com.au/national/jensen-huang-faces-senate-grilling-over-affair-with-alleged-chinese-spy-20261204-p61jrd.html?ref=rss&utm_medium=rss&utm_source=rss_national",
-          "pubDate": "Fri, 04 Dec 2026 16:23:39 +1100"
-        },
-        {
-          "sourceId": "dailymaverick",
-          "sourceName": "Daily Maverick",
-          "region": "AF",
-          "title": "Nvidia CEO faces ridicule and rebuke from both parties over affair scandal",
-          "description": "WASHINGTON, Dec 3 (Reuters) - Republicans and Democrats alike excoriated Nvidia CEO Jensen Huang on Thursday for believing a woman accused by US officials of ties to Chinese intelligence was not seeking to benefit from their affair, and blasted him for jeopardizing US national security.",
-          "sentiment": -0.141,
-          "eventBase": -0.187,
-          "framingMod": 0.046,
-          "factors": [
-            -25,
-            60,
-            35,
-            20
-          ],
-          "explanation": "Bipartisan US lawmakers excoriate Nvidia CEO Jensen Huang over personal conduct and security implications. [Event Base: -0.19 | Editorial Framing: +0.05]",
-          "category": "business",
-          "imageUrl": "https://cdn.dailymaverick.co.za/i/XKIIcajYPMdg5gEu_-_OKr3uUPc=/800x0/smart/filters:strip_exif()/file/attachments/3001/14494396_385056.jpg",
-          "link": "https://www.dailymaverick.co.za/article/2026-12-04-nvidia-ceo-faces-ridicule-and-rebuke-from-both-parties-over-affair-scandal/",
-          "pubDate": "Fri, 04 Dec 2026 04:34:29 GMT"
-        },
-        {
-          "sourceId": "rte",
-          "sourceName": "RTÉ News",
-          "region": "EU",
-          "title": "Nvidia CEO faces ridicule, rebuke over affair scandal",
-          "description": "US politicians excoriated Nvidia CEO Jensen Huang for believing a woman accused by US officials of ties to Chinese intelligence was not seeking to benefit from their affair, and criticised him for jeopardising ⁠US national security.",
-          "sentiment": -0.129,
-          "eventBase": -0.187,
-          "framingMod": 0.058,
-          "factors": [
-            -25,
-            60,
-            35,
-            25
-          ],
-          "explanation": "Lawmakers criticize Nvidia's leadership over personal conduct and potential national security risks. [Event Base: -0.19 | Editorial Framing: +0.06]",
-          "category": "business",
-          "imageUrl": "https://www.rte.ie/images/00257346-800.jpg",
-          "link": "https://www.rte.ie/news/world/2026/1204/1601660-nvidia-jensen-huang/",
-          "pubDate": "Fri, 04 Dec 2026 01:11:07 +0000"
-        },
-        {
-          "sourceId": "ft",
-          "sourceName": "Financial Times",
-          "region": "UK",
-          "title": "Six crucial moments from Nvidia chief Huang’s Senate testimony",
-          "description": "Lawmakers interrogate the tech executive over his romantic relationships and their national security implications",
-          "sentiment": -0.218,
-          "eventBase": -0.15,
-          "framingMod": -0.068,
-          "factors": [
-            -20,
-            60,
-            35,
-            -15
-          ],
-          "explanation": "Analysis highlights key moments from Nvidia chief Jensen Huang's contentious congressional grilling. [Event Base: -0.15 | Editorial Framing: -0.07]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://www.ft.com/content/1a0de6c1-1796-4b4a-b803-87d56a705c49?syn-25a6b1a6=1",
-          "pubDate": "Fri, 04 Dec 2026 01:02:35 GMT"
-        },
-        {
-          "sourceId": "mercopress",
-          "sourceName": "MercoPress",
-          "region": "LATAM",
-          "title": "Jensen Huang tells Senate computers containing Nvidia chips are being smuggled into China",
-          "description": "Nvidia chief executive Jensen Huang acknowledged under oath for the first time on Thursday that computers containing the company's chips are being smuggled into China, at a tense Senate Banking Committee hearing that questioned his credibility.",
-          "sentiment": -0.112,
-          "eventBase": -0.112,
-          "framingMod": 0,
-          "factors": [
-            -15,
-            60,
-            35,
-            0
-          ],
-          "explanation": "Nvidia's chief executive acknowledges under oath that computers containing advanced chips are being smuggled into China. [Event Base: -0.11 | Editorial Framing: +0.00]",
-          "category": "business",
-          "imageUrl": "https://en.mercopress.com/data/cache/noticias/112319/100x80/jensen.jpg",
-          "link": "https://en.mercopress.com/2026/12/03/jensen-huang-tells-senate-computers-containing-nvidia-chips-are-being-smuggled-into-china?utm_source=feed&utm_medium=rss&utm_content=main&utm_campaign=rss",
-          "pubDate": "Thu, 03 Dec 2026 23:56:00 GMT"
-        },
-        {
-          "sourceId": "pbs",
-          "sourceName": "PBS NewsHour",
-          "region": "NA",
-          "title": "Nvidia CEO grilled over chip smuggling, alleged spy ties and national security",
-          "description": "In a combative hearing on Capitol Hill, lawmakers doggedly questioned Nvidia CEO Jensen Huang, accusing him of lying about his knowledge of chip smuggling to China and his affair with an alleged spy. The first public congressional appearance for Huang left Democrats and Republicans suspicious of his testimony and underscored the stakes for American national security. Lisa Desjardins reports.",
-          "sentiment": -0.18,
-          "eventBase": -0.112,
-          "framingMod": -0.068,
-          "factors": [
-            -15,
-            60,
-            35,
-            -15
-          ],
-          "explanation": "Lawmakers grill Nvidia CEO Jensen Huang over chip smuggling allegations and national security ties. [Event Base: -0.11 | Editorial Framing: -0.07]",
-          "category": "business",
-          "imageUrl": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/hotseat-1024x683.jpg",
-          "link": "https://www.pbs.org/newshour/show/nvidia-ceo-grilled-over-chip-smuggling-alleged-spy-ties-and-national-security",
-          "pubDate": "Thu, 03 Dec 2026 18:55:55 -0500"
-        },
-        {
-          "sourceId": "ap",
-          "sourceName": "Associated Press",
-          "region": "GLOBAL",
-          "title": "Takeaways from a combative Senate hearing for Nvidia CEO Jensen Huang - AP News",
-          "description": "Takeaways from a combative Senate hearing for Nvidia CEO Jensen Huang AP News",
-          "sentiment": -0.1,
-          "eventBase": -0.112,
-          "framingMod": 0.012,
-          "factors": [
-            -15,
-            60,
-            35,
-            5
-          ],
-          "explanation": "Summary of a contentious congressional appearance by technology executive Jensen Huang. [Event Base: -0.11 | Editorial Framing: +0.01]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNkNGbHZURU50THJJWkVqM1ZNNUI3c1dGMGFTdEtsSndTSmh5NzgtNlR4LXNBVXlnZWc0Rlpwcko5QkVsaU81MVhLQ1ZNbWdjcXlubDMzdlVVdjdCQmtCU3k4NF9OWkZkTmVIeG02elFBRTZIUEdRSHdreU8zSWlONEhqdHR1d2tmOU8ycEZqTGk?oc=5",
-          "pubDate": "Thu, 03 Dec 2026 21:01:35 GMT"
-        },
-        {
-          "sourceId": "oglobo",
-          "sourceName": "O Globo",
-          "region": "LATAM",
-          "title": "Extramarital affair and chip leaks dominate Nvidia CEO testimony before Senate committee",
-          "description": "Nvidia CEO Jensen Huang faced intense questioning from the Senate Banking Committee regarding personal ties and the diversion of advanced AI chips to China.",
-          "sentiment": -0.228,
-          "eventBase": -0.16,
-          "framingMod": -0.068,
-          "factors": [
-            -20,
-            70,
-            40,
-            -15
-          ],
-          "explanation": "Nvidia CEO Jensen Huang faces tough congressional questioning regarding export controls on AI chips and personal connections. [Event Base: -0.16 | Editorial Framing: -0.07]",
-          "category": "business",
-          "imageUrl": "https://s2-oglobo.glbimg.com/99kcv2JtfXn0WOkpw6KSXSkAVo4=/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2026/3/0/CMI1nBQIGwGSho9bqsqg/477528760.jpg",
-          "link": "https://oglobo.globo.com/economia/noticia/2026/12/03/caso-extraconjugal-e-vazamentos-de-chips-dominam-depoimento-do-ceo-da-nvidia-em-comissao-do-senado.ghtml",
-          "pubDate": "Thu, 03 Dec 2026 20:49:39 -0000"
-        },
-        {
-          "sourceId": "eleconomista",
-          "sourceName": "El Economista",
-          "region": "LATAM",
-          "title": "Trump Presses to End US Congressional Investigation Into Jensen Huang",
-          "description": "Nvidia's CEO spent hours testifying about his relationship with Alice Huang, contacts with Donald Trump, and company revenues.",
-          "sentiment": -0.157,
-          "eventBase": -0.112,
-          "framingMod": -0.045,
-          "factors": [
-            -15,
-            60,
-            35,
-            -10
-          ],
-          "explanation": "Details political pressure surrounding congressional scrutiny of the Nvidia CEO. [Event Base: -0.11 | Editorial Framing: -0.04]",
-          "category": "business",
-          "imageUrl": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/files/fp/uploads/2026/11/26/6b08e8863c1df.r_d.934-87-0.jpeg",
-          "link": "https://www.eleconomista.com.mx/internacionales/trump-presiona-acabar-investigacion-congreso-eu-sobre-jensen-huang-20261203-847184.html",
-          "pubDate": "Thu, 03 Dec 2026 14:48:06 -0600"
-        },
-        {
-          "sourceId": "aljazeera",
-          "sourceName": "Al Jazeera",
-          "region": "ME",
-          "title": "Nvidia CEO Jensen Huang testifies before US Senate: Key takeaways",
-          "description": "Huang acknowledges chip smuggling in grilling over affair with alleged Chinese espionage, Trump’s intervention.",
-          "sentiment": -0.157,
-          "eventBase": -0.112,
-          "framingMod": -0.045,
-          "factors": [
-            -15,
-            60,
-            35,
-            -10
-          ],
-          "explanation": "A summary of the Senate hearing on Nvidia's technology export scandals. [Event Base: -0.11 | Editorial Framing: -0.04]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways?traffic_source=rss",
-          "pubDate": "Thu, 03 Dec 2026 20:45:35 +0000"
-        },
-        {
-          "sourceId": "repubblica",
-          "sourceName": "La Repubblica",
-          "region": "EU",
-          "title": "Nvidia, Huang pressured in Senate admits: 'Chips ended up in China'. And even the Republicans are skeptical",
-          "description": "During a heated Senate hearing, Nvidia CEO Jensen Huang faced intense scrutiny from both parties after admitting his company's technology reached China despite restrictions.",
-          "sentiment": -0.45,
-          "eventBase": -0.27,
-          "framingMod": -0.18,
-          "factors": [
-            -35,
-            65,
-            35,
-            -40
-          ],
-          "explanation": "The report highlights the adversarial atmosphere of the hearing and the political skepticism surrounding the CEO's testimony. [Event Base: -0.27 | Editorial Framing: -0.18]",
-          "category": "business",
-          "imageUrl": "https://www.repstatic.it/content/nazionale/img/2026/12/03/210550060-d65113ca-dcc4-46dc-b1ee-2e6ac8bc0f81.jpg",
-          "link": "https://www.repubblica.it/esteri/2026/12/03/news/nvidia_huang_senato_audizione-425770358/?rss",
-          "pubDate": "Thu, 03 Dec 2026 21:06:01 +0100"
-        },
-        {
-          "sourceId": "abcau",
-          "sourceName": "ABC News Australia",
-          "region": "APAC",
-          "title": "Nvidia CEO grilled publicly for first time over alleged spy lover",
-          "description": "From the suspected smuggling of AI chips, to whether he noticed any \"red flags\" about a suspected Chinese spy, here is what Jensen Huang was questioned about.",
-          "sentiment": -0.135,
-          "eventBase": -0.112,
-          "framingMod": -0.023,
-          "factors": [
-            -15,
-            60,
-            35,
-            -5
-          ],
-          "explanation": "Nvidia CEO Jensen Huang faces public congressional grilling regarding chip smuggling allegations and security vetting protocols. [Event Base: -0.11 | Editorial Framing: -0.02]",
-          "category": "business",
-          "imageUrl": "https://live-production.wcms.abc-cdn.net.au/b6b2f646829ee53a58e6dd0bcf9bdb8a?impolicy=wcms_crop_resize&cropH=2106&cropW=3744&xPos=0&yPos=129&width=862&height=485",
-          "link": "https://www.abc.net.au/news/2026-12-04/jensen-huang-testimony-key-takeaways/107460002",
-          "pubDate": "Thu, 03 Dec 2026 20:02:09 +0000"
-        },
-        {
-          "sourceId": "clarin",
-          "sourceName": "Clarín",
-          "region": "LATAM",
-          "title": "Tense US Senate hearing: Nvidia CEO grilled over romance with alleged Chinese spy",
-          "description": "Nvidia CEO Jensen Huang faced sharp bipartisan criticism in the US Senate regarding the illicit export of technology to China and allegations of personal ties to a suspected spy.",
-          "sentiment": -0.581,
-          "eventBase": -0.333,
-          "framingMod": -0.248,
-          "factors": [
-            -40,
-            75,
-            50,
-            -55
-          ],
-          "explanation": "The report captures a high-stakes legislative confrontation involving national security, corporate liability, and personal scandal. [Event Base: -0.33 | Editorial Framing: -0.25]",
-          "category": "business",
-          "imageUrl": "https://www.clarin.com/img/2026/12/03/SELmoqVQ5_1200x630__1.jpg",
-          "link": "https://www.clarin.com/mundo/tensa-audiencia-senado-estados-unidos-ceo-nvidia-vapuleado-romance-presunta-espia-china_0_GcqCLrGiWX.html",
-          "pubDate": "Thu, 03 Dec 2026 18:51:14 +0000"
-        },
-        {
-          "sourceId": "france24",
-          "sourceName": "France 24",
-          "region": "EU",
-          "title": "REPLAY: Nvidia CEO Jensen Huang testifies before US Congress",
-          "description": "Nvidia chief executive Jensen Huang faced his first public questioning on Thursday over his affair with a suspected Chinese spy and alleged chip smuggling to China, with the Republican chairman of the US Senate Banking Committee warning him not to take part in a cover-up. Watch our replay.",
-          "sentiment": -0.1,
-          "eventBase": -0.112,
-          "framingMod": 0.012,
-          "factors": [
-            -15,
-            60,
-            35,
-            5
-          ],
-          "explanation": "France 24 offers replay coverage of the Senate Banking Committee hearing warning Jensen Huang against cover-ups. [Event Base: -0.11 | Editorial Framing: +0.01]",
-          "category": "technology",
-          "imageUrl": "https://s.france24.com/media/display/85b86814-ef3a-11f1-89b0-abf6b28f8633/w:1024/p:16x9/EN-20261203-160220-171548-CS.jpg",
-          "link": "https://www.france24.com/en/video/20261203-replay-nvidia-ceo-jensen-huang-testifies-before-us-congress",
-          "pubDate": "Thu, 03 Dec 2026 17:07:25 GMT"
-        },
-        {
-          "sourceId": "elpais",
-          "sourceName": "El País",
-          "region": "EU",
-          "title": "Huang tells Senate he will tighten Nvidia controls to prevent chip smuggling to China",
-          "description": "The CEO, embroiled in the scandal surrounding his relationship with an alleged Chinese spy, testifies before Congress on Thursday for the second time this week",
-          "sentiment": -0.105,
-          "eventBase": -0.112,
-          "framingMod": 0.007,
-          "factors": [
-            -15,
-            60,
-            35,
-            3
-          ],
-          "explanation": "EL PAÍS reports on Huang committing to Congress to tighten internal company controls against unauthorized chip shipments. [Event Base: -0.11 | Editorial Framing: +0.01]",
-          "category": "technology",
-          "imageUrl": "https://images.english.elpais.com/resizer/v2/ZWP2GAYLOZJJ3CWLBWFL5J7A7U.jpg?auth=cd035ed10c40c39e333d862608eda1deedf9ed478cfb6ab514ec1518967b83ec",
-          "link": "https://english.elpais.com/usa/2026-12-03/huang-to-tell-senate-he-will-tighten-nvidia-controls-to-prevent-chip-smuggling-to-china.html",
-          "pubDate": "Thu, 03 Dec 2026 14:26:32 GMT"
-        },
-        {
-          "sourceId": "cbc",
-          "sourceName": "CBC News",
-          "region": "NA",
-          "title": "Nvidia's Jensen Huang to testify publicly at U.S. Senate amid spy scandal",
-          "description": "",
-          "sentiment": -0.1,
-          "eventBase": -0.112,
-          "framingMod": 0.012,
-          "factors": [
-            -15,
-            60,
-            35,
-            5
-          ],
-          "explanation": "Nvidia CEO Jensen Huang prepares to testify publicly before the U.S. Senate amid intensifying congressional scrutiny. [Event Base: -0.11 | Editorial Framing: +0.01]",
-          "category": "business",
-          "imageUrl": "https://i.cbc.ca/ais/d3529349-1e0f-4017-8887-9c06e1c3939e,1796245640635/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C99%2C1920%2C1080%29%3B",
-          "link": "https://www.cbc.ca/news/world/livestory/nvidia-jensen-huang-us-senate-committee-testimony-alice-spy-9.7444733?cmp=rss",
-          "pubDate": "Thu, 03 Dec 2026 09:08:15 EST"
-        },
-        {
-          "sourceId": "timesofisrael",
-          "sourceName": "The Times of Israel",
-          "region": "ME",
-          "title": "Jensen Huang to testify publicly before Senate committee as Nvidia scrutiny deepens",
-          "description": "Reinstated Nvidia CEO set to face grilling on Thursday, two days after his closed-door session before House panel left members of Congress frustrated",
-          "sentiment": -0.089,
-          "eventBase": -0.112,
-          "framingMod": 0.023,
-          "factors": [
-            -15,
-            60,
-            35,
-            10
-          ],
-          "explanation": "Deepening scrutiny on Capitol Hill as Nvidia's reinstated CEO prepares for public testimony. [Event Base: -0.11 | Editorial Framing: +0.02]",
-          "category": "technology",
-          "imageUrl": "https://static-cdn.toi-media.com/www/uploads/2026/12/AFP__20261201__D96U4T3__v2__HighRes__JensenHuangAppearsBeforeCongressForClosedDoorsH-1024x640.jpg",
-          "link": "https://www.timesofisrael.com/jensen-huang-to-testify-publicly-before-senate-committee-as-nvidia-scrutiny-deepens/",
-          "pubDate": "Thu, 03 Dec 2026 08:07:08 +0000"
-        },
-        {
-          "sourceId": "lemonde",
-          "sourceName": "Le Monde",
-          "region": "EU",
-          "title": "Nvidia CEO Jensen Huang gives unconvincing testimony to Congress behind closed doors",
-          "description": "Reinstated on November 23 under pressure from Donald Trump, the head and founder of the microprocessor giant was questioned at length by two House committees on Tuesday.",
-          "sentiment": -0.216,
-          "eventBase": -0.148,
-          "framingMod": -0.068,
-          "factors": [
-            -20,
-            60,
-            30,
-            -15
-          ],
-          "explanation": "Nvidia CEO Jensen Huang delivers unconvincing testimony behind closed doors to U.S. House committees. [Event Base: -0.15 | Editorial Framing: -0.07]",
-          "category": "technology",
-          "imageUrl": "https://img.lemde.fr/2026/12/01/0/0/5893/2946/644/322/60/0/0fb1527_upload-1-3jpmcnijeiio-sipa-sipausa30590528-000002.jpg",
-          "link": "https://www.lemonde.fr/en/international/article/2026/12/02/nvidia-ceo-jensen-huang-gives-unconvincing-testimony-to-congress-behind-closed-doors_6793822_4.html",
-          "pubDate": "Wed, 02 Dec 2026 12:52:54 +0100"
-        },
-        {
-          "sourceId": "thenational",
-          "sourceName": "The National",
-          "region": "ME",
-          "title": "Nvidia's Jensen Huang believes he didn't share sensitive information",
-          "description": "During private hearings at the U.S. Capitol, Nvidia CEO Jensen Huang defended himself against allegations that his extramarital affair compromised national security.",
-          "sentiment": -0.112,
-          "eventBase": -0.112,
-          "framingMod": 0,
-          "factors": [
-            -15,
-            60,
-            35,
-            0
-          ],
-          "explanation": "Legislative testimony addressing national security implications of executive misconduct. [Event Base: -0.11 | Editorial Framing: +0.00]",
-          "category": "technology",
-          "imageUrl": "https://www.thenationalnews.com/resizer/v2/P6RNXIHV2ETIEFBBZNS6TH3SVM.jpg?auth=f84f6d71e458f55a43f780c3bd818521b7b5d85a11d91cc878e6bf77c663b9f6&smart=true&width=4454&height=2969",
-          "link": "https://www.thenationalnews.com/future/technology/2026/12/01/jensen-huang-congressional-hearing-nvidia/",
-          "pubDate": "Tue, 01 Dec 2026 14:47:04 +0000"
-        },
-        {
-          "sourceId": "npr",
-          "sourceName": "NPR News",
-          "region": "NA",
-          "title": "Nvidia CEO Jensen Huang's week on Capitol Hill kicks off with closed-door hearing",
-          "description": "The newly reinstated Nvidia CEO is set to testify to House and Senate committees this week, setting up a likely lengthy series of investigations into how the company's top AI chips ended up in China.",
-          "sentiment": -0.083,
-          "eventBase": -0.06,
-          "framingMod": -0.023,
-          "factors": [
-            -10,
-            40,
-            30,
-            -5
-          ],
-          "explanation": "Nvidia CEO Jensen Huang begins a series of closed-door congressional hearings regarding AI chip exports to China. [Event Base: -0.06 | Editorial Framing: -0.02]",
-          "category": "technology",
-          "imageUrl": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5902x3966+0+0/resize/5902x3966!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F25%2F66%2F0351a804483885f736a5852264d0%2Fgettyimages-2301328017.jpg",
-          "link": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
-          "pubDate": "Tue, 01 Dec 2026 05:00:00 -0500"
         }
       ]
     },
@@ -5794,6 +5015,13 @@
           "beforeSummary": "After coalition talks between Gadi Eisenkot and Benjamin Netanyahu collapsed on November 29 over a proposed strike on Iran, Eisenkot's bloc finalized deals holding 48 of 120 Knesset seats ahead of a December 6 deadline. As Eisenkot lines up key cabinet posts, Israeli MPs broke from ally Naftali Bennett to enter coalition talks with Eisenkot, while Bennett ruled out joining any government dependent on the Arab Joint List.",
           "outletCount": 39,
           "note": "All six other B'Yachad MPs revolt against Bennett to negotiate independently with Eisenkot."
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "gadi-eisenkot-nears-formation-of-new-israeli-government",
+          "headline": "Gadi Eisenkot Nears Formation of New Israeli Government",
+          "howItConnects": "S73 directly follows S48 as Gadi Eisenkot finalizes his Change and Reform coalition without Naftali Bennett ahead of the Sunday deadline."
         }
       ],
       "domains": [
@@ -10310,6 +9538,11 @@
           "clusterId": "el-ni-o-floods-hit-ecuador-and-peru-killing-34",
           "headline": "El Niño Floods Hit Ecuador and Peru, Killing 34",
           "howItConnects": "Intensifying Pacific El Niño weather patterns drove destructive coastal inundations and fatal flooding simultaneously across California and western South America."
+        },
+        {
+          "clusterId": "magnitude-5-0-earthquake-strikes-los-angeles",
+          "headline": "Magnitude 5.0 Earthquake Strikes Los Angeles",
+          "howItConnects": "Southern California emergency services faced compounding strain from record atmospheric river flooding paired with a magnitude 5.0 earthquake."
         }
       ],
       "domains": [
@@ -11104,6 +10337,11 @@
           "clusterId": "bitcoin-plunges-amid-cryptography-and-market-pressures",
           "headline": "Bitcoin Plunges Amid Cryptography and Market Pressures",
           "howItConnects": "The joint post-quantum encryption warning from the NSA and major tech companies triggered a sharp selloff that sent Bitcoin to a 34-month low."
+        },
+        {
+          "clusterId": "canadian-government-detects-ai-assisted-cyberattack",
+          "headline": "Canadian Government Detects AI-Assisted Cyberattack",
+          "howItConnects": "Novel AI-assisted cyber intrusions breaching state export platforms reinforced allied warnings to rapidly deploy post-quantum cryptographic defenses."
         }
       ],
       "domains": [
@@ -11931,6 +11169,11 @@
           "clusterId": "idf-kills-terrorists-working-at-msf-clinic-in-gaza",
           "headline": "IDF Kills Terrorists Working at MSF Clinic in Gaza",
           "howItConnects": "Fatal strikes on medical and humanitarian installations accelerated plans for an external international force to oversee Gaza stability."
+        },
+        {
+          "clusterId": "gaza-floods-kill-child-and-damage-22-500-tents",
+          "headline": "Gaza Floods Kill Child and Damage 22,500 Tents",
+          "howItConnects": "Planned deployment of the international stabilization force faced immediate logistical obstacles due to devastating winter flooding in southern Gaza."
         }
       ],
       "domains": [
@@ -12628,6 +11871,13 @@
           "beforeSummary": "Torrential winter storms swept through the Gaza Strip, flooding at least 20,000 displacement tents in camps like Deir al-Balah and inundating makeshift shelters and hospitals with rainwater and raw sewage.",
           "outletCount": 13,
           "note": "Five-year-old boy drowns in southern Gaza as flood-damaged tent count rises to 22,500."
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "israel-approves-gaza-international-stabilization-force-pilot",
+          "headline": "Israel Approves Gaza International Stabilization Force Pilot",
+          "howItConnects": "Planned deployment of the international stabilization force faced immediate logistical obstacles due to devastating winter flooding in southern Gaza."
         }
       ],
       "domains": [
@@ -14133,11 +13383,6 @@
           "clusterId": "nvidia-halts-southeast-asia-shipments-amid-us-blacklists",
           "headline": "Nvidia Halts Southeast Asia Shipments Amid US Blacklists",
           "howItConnects": "U.S. intelligence and congressional scrutiny over alleged China spying involving Nvidia executives directly intersects with Nvidia's halt of AI server shipments to Southeast Asia amid U.S. blacklists."
-        },
-        {
-          "clusterId": "nvidia-ceo-jensen-huang-testifies-before-senate",
-          "headline": "Nvidia CEO Jensen Huang Testifies Before Senate",
-          "howItConnects": "Jensen Huang's public Senate Banking Committee testimony directly follows the classified U.S. briefing and House probe into Alice Huang's alleged espionage and Nvidia's China export dealings."
         }
       ],
       "domains": [
@@ -14769,7 +14014,7 @@
       },
       "eventTimeLabel": "Thu Dec 3 evening",
       "topic": "world",
-      "imageUrl": "https://www.repstatic.it/content/nazionale/img/2026/12/04/092945442-bba8dac2-641b-4c12-98e5-0a8c9f4af332.jpg",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d797/live/d1c5b040-efbc-11f1-a716-1bf9cf1a0445.jpg",
       "averageSentiment": -0.38,
       "eventBase": -0.343,
       "significanceScore": -0.63,
@@ -14794,6 +14039,27 @@
       "firstSeenAt": "2026-12-04T06:23:00.000Z",
       "latestUpdateAt": "2026-12-04T15:41:38.000Z",
       "coverage": [
+        {
+          "sourceId": "bbc",
+          "sourceName": "BBC News",
+          "region": "UK",
+          "title": "Five killed in explosion at Russian nuclear centre, officials say",
+          "description": "A key research facility in the closed town of Sarov has reported an accident, but local officials say there is no cause for concern.",
+          "sentiment": -0.386,
+          "eventBase": -0.341,
+          "framingMod": -0.045,
+          "factors": [
+            -45,
+            60,
+            40,
+            -10
+          ],
+          "explanation": "An incident at a Russian nuclear research center results in five reported deaths, though authorities claim no external hazard. [Event Base: -0.34 | Editorial Framing: -0.04]",
+          "category": "world",
+          "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d797/live/d1c5b040-efbc-11f1-a716-1bf9cf1a0445.jpg",
+          "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Fri, 04 Dec 2026 15:41:38 GMT"
+        },
         {
           "sourceId": "ap",
           "sourceName": "Associated Press",
@@ -14919,27 +14185,6 @@
           "imageUrl": "https://i.guim.co.uk/img/media/8af18a1211c1e28872163b467da5d17ff125ba4c/519_0_4371_3497/master/4371.jpg?width=700&quality=85&auto=format&fit=max&s=d435acaa06d224e16c0f73e8e3bd7459",
           "link": "https://www.theguardian.com/world/2026/dec/04/russian-nuclear-research-centre-serious-incident",
           "pubDate": "Fri, 04 Dec 2026 13:27:38 GMT"
-        },
-        {
-          "sourceId": "bbc",
-          "sourceName": "BBC News",
-          "region": "UK",
-          "title": "Five killed in explosion at Russian nuclear centre, officials say",
-          "description": "A key research facility in the closed town of Sarov has reported an accident, but local officials say there is no cause for concern.",
-          "sentiment": -0.386,
-          "eventBase": -0.341,
-          "framingMod": -0.045,
-          "factors": [
-            -45,
-            60,
-            40,
-            -10
-          ],
-          "explanation": "An incident at a Russian nuclear research center results in five reported deaths, though authorities claim no external hazard. [Event Base: -0.34 | Editorial Framing: -0.04]",
-          "category": "world",
-          "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d797/live/d1c5b040-efbc-11f1-a716-1bf9cf1a0445.jpg",
-          "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Fri, 04 Dec 2026 15:41:38 GMT"
         },
         {
           "sourceId": "elpaisamerica",
@@ -16602,16 +15847,16 @@
           "title": "Trump estudiará el proyecto de ley sobre Epstein, que aún no ha llegado a su despacho",
           "description": "El presidente de Estados Unidos, Donald Trump, afirmó este viernes que estudiará la medida aprobada por el Congreso para obligar a la divulgación de más documentos relacionados con el fallecido delincuente sexual condenado Jeffrey Epstein, aunque aún no ha llegado a su despacho.",
           "sentiment": 0,
-          "category": "politics",
-          "imageUrl": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/12/12/693c5aec26209.jpeg",
-          "link": "https://www.eleconomista.com.mx/internacionales/trump-estudiara-proyecto-ley-sobre-epstein-aun-llegado-despacho-20261204-847347.html",
-          "pubDate": "Fri, 04 Dec 2026 09:39:02 -0600",
           "factors": [
             0,
             66,
             38,
             7
-          ]
+          ],
+          "category": "politics",
+          "imageUrl": "https://imagenes.eleconomista.com.mx/files/og_thumbnail/uploads/2025/12/12/693c5aec26209.jpeg",
+          "link": "https://www.eleconomista.com.mx/internacionales/trump-estudiara-proyecto-ley-sobre-epstein-aun-llegado-despacho-20261204-847347.html",
+          "pubDate": "Fri, 04 Dec 2026 09:39:02 -0600"
         },
         {
           "sourceId": "guardian",
@@ -17347,6 +16592,13 @@
           "beforeSummary": "The U.S. Army successfully executed a controlled open-air detonation of 68 barrels containing five tons of deteriorating lead azide at the Iowa Army Ammunition Plant in Middletown, eliminating a spontaneous explosion risk. The EPA reported no rise in lead levels in Iowa drinking water, though most of the 1,616 collected samples remain untested.",
           "outletCount": 30,
           "note": "Independent University of Iowa scientists find no toxic lead plume or contamination after blast"
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "us-house-advances-energy-permitting-and-data-center-bill",
+          "headline": "US House Advances Energy Permitting and Data Center Bill",
+          "howItConnects": "Federal statutory expediting of infrastructure reviews coincides with heightened scrutiny over environmental assessments and hazardous military waste detonations."
         }
       ],
       "domains": [
@@ -21924,6 +21176,27 @@
           "pubDate": "Fri, 04 Dec 2026 13:56:13 GMT"
         },
         {
+          "sourceId": "ap",
+          "sourceName": "Associated Press",
+          "region": "GLOBAL",
+          "title": "Russia summons UK and French ambassadors over alleged Macron-Burnham transcript branded as fake - AP News",
+          "description": "Russia summons UK and French ambassadors over alleged Macron-Burnham transcript branded fake AP News",
+          "sentiment": -0.351,
+          "eventBase": -0.283,
+          "framingMod": -0.068,
+          "factors": [
+            -35,
+            70,
+            45,
+            -15
+          ],
+          "explanation": "Diplomatic escalation involving foreign ambassador summons over disputed political transcripts. [Event Base: -0.28 | Editorial Framing: -0.07]",
+          "category": "politics",
+          "imageUrl": null,
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRklSaFY4UmkyZ0NyY0kwdC1XNURmX3p1YzJGWVo3eVQzNHBHMjJQSkszel9SdGpkd0VYTHdsZWZIc2NwY1YzNHlEZXdZQlJRYkJLaUpiclRCc0IxVWp1dXNVTTRYbmZyZDRfWWJlMk9IWG1pdGNvTWpveEVXYVB5bFE5Qm9uOFhVU05kQk1weGtxbTdObTNKUkpySDNHcEg0U28yMnd0bkN2MkVsN1ZGMQ?oc=5",
+          "pubDate": "Fri, 04 Dec 2026 13:52:00 GMT"
+        },
+        {
           "sourceId": "pravdaua",
           "sourceName": "Ukrainska Pravda",
           "region": "EU",
@@ -22069,27 +21342,6 @@
           "imageUrl": "https://i.dawn.com/large/2026/12/041549286813854.webp",
           "link": "https://www.dawn.com/news/2048993/russia-summons-uk-french-envoys-over-alleged-transcript-of-macron-burnham-call",
           "pubDate": "Fri, 04 Dec 2026 15:51:10 +0500"
-        },
-        {
-          "sourceId": "ap",
-          "sourceName": "Associated Press",
-          "region": "GLOBAL",
-          "title": "Russia summons UK and French ambassadors over alleged Macron-Burnham transcript branded as fake - AP News",
-          "description": "Russia summons UK and French ambassadors over alleged Macron-Burnham transcript branded fake AP News",
-          "sentiment": -0.351,
-          "eventBase": -0.283,
-          "framingMod": -0.068,
-          "factors": [
-            -35,
-            70,
-            45,
-            -15
-          ],
-          "explanation": "Diplomatic escalation involving foreign ambassador summons over disputed political transcripts. [Event Base: -0.28 | Editorial Framing: -0.07]",
-          "category": "politics",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRklSaFY4UmkyZ0NyY0kwdC1XNURmX3p1YzJGWVo3eVQzNHBHMjJQSkszel9SdGpkd0VYTHdsZWZIc2NwY1YzNHlEZXdZQlJRYkJLaUpiclRCc0IxVWp1dXNVTTRYbmZyZDRfWWJlMk9IWG1pdGNvTWpveEVXYVB5bFE5Qm9uOFhVU05kQk1weGtxbTdObTNKUkpySDNHcEg0U28yMnd0bkN2MkVsN1ZGMQ?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 13:52:00 GMT"
         },
         {
           "sourceId": "almonitor",
@@ -22361,6 +21613,11 @@
           "clusterId": "tech-giants-issue-post-quantum-encryption-warning",
           "headline": "Tech Giants Issue Post-Quantum Encryption Warning",
           "howItConnects": "The joint post-quantum encryption warning from the NSA and major tech companies triggered a sharp selloff that sent Bitcoin to a 34-month low."
+        },
+        {
+          "clusterId": "anthropic-ai-identifies-encryption-vulnerabilities",
+          "headline": "Anthropic AI Identifies Encryption Vulnerabilities",
+          "howItConnects": "Anthropic's revelation of mathematical vulnerabilities in cryptographic algorithms catalyzed market panic and a steep plunge in Bitcoin's valuation."
         }
       ],
       "domains": [
@@ -22415,6 +21672,27 @@
       "firstSeenAt": "2026-11-20T18:41:32.000Z",
       "latestUpdateAt": "2026-12-04T15:24:00.000Z",
       "coverage": [
+        {
+          "sourceId": "ap",
+          "sourceName": "Associated Press",
+          "region": "GLOBAL",
+          "title": "Nvidia and other AI stocks drag down Wall Street, even as most US stocks rise - AP News",
+          "description": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low AP News",
+          "sentiment": -0.113,
+          "eventBase": -0.068,
+          "framingMod": -0.045,
+          "factors": [
+            -10,
+            55,
+            20,
+            -10
+          ],
+          "explanation": "Nvidia and AI-related tech stocks pull Wall Street lower despite broader market gains. [Event Base: -0.07 | Editorial Framing: -0.04]",
+          "category": "business",
+          "imageUrl": null,
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNODdSRUpPYzQ1SGF1T01UVU8xaUVkYXFka1RfSUdnelBpYWFnVEhxOEo2c3dNRjdkaUlvY1AyclM2Wms3dE5jQlZJaTQzTzgwQndJQS1JME9YQzdTVk5iQUpBQXdmdmRJZWFfSEhPM0hWeVJZYkFpeGtHZkhMWnlmczBJeUR0YTFVeWpVMV9nN2tPUFBRY2g0?oc=5",
+          "pubDate": "Fri, 04 Dec 2026 15:24:00 GMT"
+        },
         {
           "sourceId": "ft",
           "sourceName": "Financial Times",
@@ -22477,27 +21755,6 @@
           "imageUrl": null,
           "link": "https://www.bloomberg.com/news/newsletters/2026-12-04/crypto-is-melting-down-in-the-face-of-an-existential-threat",
           "pubDate": "Fri, 04 Dec 2026 11:16:09 GMT"
-        },
-        {
-          "sourceId": "ap",
-          "sourceName": "Associated Press",
-          "region": "GLOBAL",
-          "title": "Nvidia and other AI stocks drag down Wall Street, even as most US stocks rise - AP News",
-          "description": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low AP News",
-          "sentiment": -0.113,
-          "eventBase": -0.068,
-          "framingMod": -0.045,
-          "factors": [
-            -10,
-            55,
-            20,
-            -10
-          ],
-          "explanation": "Nvidia and AI-related tech stocks pull Wall Street lower despite broader market gains. [Event Base: -0.07 | Editorial Framing: -0.04]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNODdSRUpPYzQ1SGF1T01UVU8xaUVkYXFka1RfSUdnelBpYWFnVEhxOEo2c3dNRjdkaUlvY1AyclM2Wms3dE5jQlZJaTQzTzgwQndJQS1JME9YQzdTVk5iQUpBQXdmdmRJZWFfSEhPM0hWeVJZYkFpeGtHZkhMWnlmczBJeUR0YTFVeWpVMV9nN2tPUFBRY2g0?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 15:24:00 GMT"
         },
         {
           "sourceId": "bbc",
@@ -25104,6 +24361,13 @@
           "note": "Congress passes BAAJA permitting bill; Trump set to sign, promising $1.5 trillion in energy investment."
         }
       ],
+      "lateralConnections": [
+        {
+          "clusterId": "us-army-detonates-iowa-lead-azide-stockpile",
+          "headline": "US Army Detonates Iowa Lead Azide Stockpile",
+          "howItConnects": "Federal statutory expediting of infrastructure reviews coincides with heightened scrutiny over environmental assessments and hazardous military waste detonations."
+        }
+      ],
       "domains": [
         "infrastructure",
         "governance"
@@ -27556,6 +26820,11 @@
           "clusterId": "us-bombs-iranian-minelaying-vessel-as-hormuz-tensions-escalate",
           "headline": "US Bombs Iranian Minelaying Vessel as Hormuz Tensions Escalate",
           "howItConnects": "U.S. military strikes on an Iranian minelaying vessel in the Strait of Hormuz are driving global crude oil prices back above $90 per barrel."
+        },
+        {
+          "clusterId": "pakistan-deploys-troops-to-saudi-arabia-after-trilateral-talks",
+          "headline": "Pakistan Deploys Troops to Saudi Arabia After Trilateral Talks",
+          "howItConnects": "Lethal Houthi strikes hitting Saudi Aramco refineries contributed to crude oil prices surging back toward $95 a barrel."
         }
       ],
       "domains": [
@@ -29267,6 +28536,13 @@
           "beforeSummary": "The US Trade Representative unveiled proposed Section 301 tariffs on China—including an added 20% levy bringing total duties to about 40%—and 14 other trading partners, proposing up to 25% on India (capped at 17% if a trade deal is reached), 20% on Vietnam, 18% on Bangladesh, Cambodia, and Thailand, up to 15% on South Korea, and 10% on Brazilian aircraft and sugar while postponing a decision on Mexico and sparing Norway. India formally rejected U.S. allegations of manufacturing overcapacity, Brazil's Lula administration condemned the levies as unacceptable, China denounced them as political manipulation, the EU urged a 15% cap, and Embraer shares fell.",
           "outletCount": 34,
           "note": "Taiwan faces up to 15% proposed US tariffs; Brazilian VP Alckmin calls aircraft levies 'absurd'."
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "lula-appoints-luiz-carlos-trabuco-as-finance-minister",
+          "headline": "Lula Appoints Luiz Carlos Trabuco as Finance Minister",
+          "howItConnects": "U.S. tariff threats against Brazilian aircraft and sugar pressured Lula's incoming finance minister to stabilize fiscal policy."
         }
       ],
       "domains": [
@@ -31130,6 +30406,11 @@
           "clusterId": "tech-giants-issue-post-quantum-encryption-warning",
           "headline": "Tech Giants Issue Post-Quantum Encryption Warning",
           "howItConnects": "S72 represents the immediate coalition industry and government policy reaction to Anthropic's post-quantum encryption vulnerability findings reported."
+        },
+        {
+          "clusterId": "bitcoin-plunges-amid-cryptography-and-market-pressures",
+          "headline": "Bitcoin Plunges Amid Cryptography and Market Pressures",
+          "howItConnects": "Anthropic's revelation of mathematical vulnerabilities in cryptographic algorithms catalyzed market panic and a steep plunge in Bitcoin's valuation."
         }
       ],
       "domains": [
@@ -33337,6 +32618,11 @@
           "clusterId": "uk-pensions-department-services-disrupted-by-cyber-incident",
           "headline": "UK Pensions Department Services Disrupted by Cyber Incident",
           "howItConnects": "Both incidents showcase coordinated AI-enabled cyber intrusions compromising critical Western public service infrastructure and prompting transatlantic government warnings."
+        },
+        {
+          "clusterId": "tech-giants-issue-post-quantum-encryption-warning",
+          "headline": "Tech Giants Issue Post-Quantum Encryption Warning",
+          "howItConnects": "Novel AI-assisted cyber intrusions breaching state export platforms reinforced allied warnings to rapidly deploy post-quantum cryptographic defenses."
         }
       ],
       "domains": [
@@ -38112,6 +37398,13 @@
           "note": "Russian Drones Strike Ukraine Power Grid and Substations Around Kyiv — Russian military forces launched over 70 attack drones targeting power substations and energy infrastructure across the Kyiv and Dnipro regions."
         }
       ],
+      "lateralConnections": [
+        {
+          "clusterId": "opec-set-to-maintain-oil-output-quotas",
+          "headline": "OPEC+ Set to Maintain Oil Output Quotas",
+          "howItConnects": "Destructive Ukrainian strikes on Russian domestic refineries complicated Moscow's refined product exports amid broader OPEC+ crude production quotas."
+        }
+      ],
       "domains": [
         "conflict",
         "infrastructure"
@@ -38539,6 +37832,11 @@
           "clusterId": "gigabyte-investigates-restricted-nvidia-chips-found-in-shanghai",
           "headline": "Gigabyte Investigates Restricted Nvidia Chips Found in Shanghai",
           "howItConnects": "Nvidia's halt on Southeast Asian server shipments follows U.S. blacklists and investigations like Gigabyte's trace of restricted Nvidia chips found in Shanghai to a Malaysian customer."
+        },
+        {
+          "clusterId": "white-house-discusses-howard-lutnick-s-future-amid-ai-chip-scrutiny",
+          "headline": "White House Discusses Howard Lutnick's Future Amid AI Chip Scrutiny",
+          "howItConnects": "Congressional scrutiny over semiconductor export enforcement forced Nvidia to freeze server deliveries across Southeast Asian transshipment hubs."
         }
       ],
       "domains": [
@@ -41300,6 +40598,11 @@
           "clusterId": "un-investigation-accuses-israel-of-lebanon-war-crimes",
           "headline": "UN Investigation Accuses Israel of Lebanon War Crimes",
           "howItConnects": "Internal Lebanese instability and clashes over Hezbollah disarmament unfolded alongside UN investigations into reciprocal war crimes between Israel and Hezbollah."
+        },
+        {
+          "clusterId": "france-holds-extradited-assad-aide-bassam-al-hassan-for-war-crimes",
+          "headline": "France Holds Extradited Assad Aide Bassam al-Hassan for War Crimes",
+          "howItConnects": "Lebanese security and judicial actions cracking down on regional militant networks sparked violent domestic backlash from Hezbollah."
         }
       ],
       "domains": [
@@ -41755,27 +41058,6 @@
           "pubDate": "Fri, 04 Dec 2026 15:53:06 GMT"
         },
         {
-          "sourceId": "aljazeera",
-          "sourceName": "Al Jazeera",
-          "region": "ME",
-          "title": "US job market shrinks as economy loses 6,000 jobs",
-          "description": "Unemployment rate holds at 4 percent, but job market struggles with slower than expected growth.",
-          "sentiment": -0.124,
-          "eventBase": -0.124,
-          "framingMod": 0,
-          "factors": [
-            -15,
-            75,
-            45,
-            0
-          ],
-          "explanation": "US job growth contracts as the economy loses 6,000 jobs, though unemployment holds at 4 percent. [Event Base: -0.12 | Editorial Framing: +0.00]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://www.aljazeera.com/economy/2026/12/4/us-job-market-shrinks-as-economy-loses-6000-jobs?traffic_source=rss",
-          "pubDate": "Fri, 04 Dec 2026 15:30:01 +0000"
-        },
-        {
           "sourceId": "cnbc",
           "sourceName": "CNBC News",
           "region": "NA",
@@ -41795,6 +41077,48 @@
           "imageUrl": null,
           "link": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
           "pubDate": "Fri, 04 Dec 2026 15:52:20 GMT"
+        },
+        {
+          "sourceId": "ap",
+          "sourceName": "Associated Press",
+          "region": "GLOBAL",
+          "title": "US loses 6,000 jobs but unemployment falls as retirements, immigration crackdown reshape job market - AP News",
+          "description": "",
+          "sentiment": -0.124,
+          "eventBase": -0.124,
+          "framingMod": 0,
+          "factors": [
+            -15,
+            75,
+            45,
+            0
+          ],
+          "explanation": "The US job market sheds 6,000 jobs while the unemployment rate dips amid demographic shifts and immigration enforcement. [Event Base: -0.12 | Editorial Framing: +0.00]",
+          "category": "business",
+          "imageUrl": null,
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQVFJfU2JkaDFtV1VCdnFSNjdKTDYya2VhNzRWN1VWYUdoNGpZYVJ2Vmcwc08wNDFrQWl5MFdPQlQ0b0NKNHNLdjQ2ZTRHdGIzbkp1a0Mycl9OT1dvdElOTVUtWV9WYlF6RVU1dkJ4d09IaU4zNnpXUnp4WVF3T09VSW5oSEZuN3d2Y19UdXphUml4dVpqMXBxdmVyMFN4T1NjWXJwY2k5UGtPZjRqbTdxRGdQckpMMkdY?oc=5",
+          "pubDate": "Fri, 04 Dec 2026 15:46:00 GMT"
+        },
+        {
+          "sourceId": "aljazeera",
+          "sourceName": "Al Jazeera",
+          "region": "ME",
+          "title": "US job market shrinks as economy loses 6,000 jobs",
+          "description": "Unemployment rate holds at 4 percent, but job market struggles with slower than expected growth.",
+          "sentiment": -0.124,
+          "eventBase": -0.124,
+          "framingMod": 0,
+          "factors": [
+            -15,
+            75,
+            45,
+            0
+          ],
+          "explanation": "US job growth contracts as the economy loses 6,000 jobs, though unemployment holds at 4 percent. [Event Base: -0.12 | Editorial Framing: +0.00]",
+          "category": "business",
+          "imageUrl": null,
+          "link": "https://www.aljazeera.com/economy/2026/12/4/us-job-market-shrinks-as-economy-loses-6000-jobs?traffic_source=rss",
+          "pubDate": "Fri, 04 Dec 2026 15:30:01 +0000"
         },
         {
           "sourceId": "pbs",
@@ -41900,27 +41224,6 @@
           "imageUrl": null,
           "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQ3hzTFUtb2JCeGtKM05nWVd6WmxReTRfM2o3MTMycE9GX3JfYWdLekhJa0FnMjJnOEc2dElnc1QxYmlkVVNMbGFiOE5Eb3BodER6MjRwSS1wb2tkUFdISVNKMC1Gb0dDLUVfbXowTDFkTVdFXzBFdGRCUTJHSjZLd1A0V29Ia05qYXA4Q2VoOGg2ZG8xeE4taVpVMmc?oc=5",
           "pubDate": "Fri, 04 Dec 2026 14:20:00 GMT"
-        },
-        {
-          "sourceId": "ap",
-          "sourceName": "Associated Press",
-          "region": "GLOBAL",
-          "title": "US loses 6,000 jobs but unemployment falls as retirements, immigration crackdown reshape job market - AP News",
-          "description": "",
-          "sentiment": -0.124,
-          "eventBase": -0.124,
-          "framingMod": 0,
-          "factors": [
-            -15,
-            75,
-            45,
-            0
-          ],
-          "explanation": "The US job market sheds 6,000 jobs while the unemployment rate dips amid demographic shifts and immigration enforcement. [Event Base: -0.12 | Editorial Framing: +0.00]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQVFJfU2JkaDFtV1VCdnFSNjdKTDYya2VhNzRWN1VWYUdoNGpZYVJ2Vmcwc08wNDFrQWl5MFdPQlQ0b0NKNHNLdjQ2ZTRHdGIzbkp1a0Mycl9OT1dvdElOTVUtWV9WYlF6RVU1dkJ4d09IaU4zNnpXUnp4WVF3T09VSW5oSEZuN3d2Y19UdXphUml4dVpqMXBxdmVyMFN4T1NjWXJwY2k5UGtPZjRqbTdxRGdQckpMMkdY?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 15:46:00 GMT"
         },
         {
           "sourceId": "eleconomista",
@@ -43397,6 +42700,13 @@
           "note": "Eisenkot's bloc meets without Bennett to plan next steps; UTJ to consult rabbinical leadership Saturday."
         }
       ],
+      "lateralConnections": [
+        {
+          "clusterId": "eisenkot-rules-out-unity-deal-after-netanyahu-talks",
+          "headline": "Eisenkot Rules Out Unity Deal After Netanyahu Talks",
+          "howItConnects": "S73 directly follows S48 as Gadi Eisenkot finalizes his Change and Reform coalition without Naftali Bennett ahead of the Sunday deadline."
+        }
+      ],
       "domains": [
         "governance"
       ],
@@ -43799,6 +43109,27 @@
           "pubDate": "Fri, 04 Dec 2026 11:20:17 +0100"
         },
         {
+          "sourceId": "elpaisamerica",
+          "sourceName": "El País América",
+          "region": "LATAM",
+          "title": "Edmundo González Urrutia Returns to Venezuela from Exile in Spain",
+          "description": "María Corina Machado welcomed the former opposition presidential candidate, surrounded by hundreds of supporters",
+          "sentiment": 0.224,
+          "eventBase": 0.18,
+          "framingMod": 0.044,
+          "factors": [
+            25,
+            70,
+            55,
+            20
+          ],
+          "explanation": "Venezuelan opposition leader Edmundo González returns from exile, signaling a major political shift. [Event Base: +0.18 | Editorial Framing: +0.04]",
+          "category": "world",
+          "imageUrl": "https://vdmedia.elpais.com/mcv/elpais/multimedia/20261204/1245992_025908_video_1800.mp4",
+          "link": "https://elpais.com/america/2026-12-04/edmundo-gonzalez-urrutia-vuelve-a-venezuela-desde-su-exilio-en-espana.html",
+          "pubDate": "Fri, 04 Dec 2026 10:15:46 GMT"
+        },
+        {
           "sourceId": "npr",
           "sourceName": "NPR News",
           "region": "NA",
@@ -43986,27 +43317,6 @@
           "imageUrl": "https://www.clarin.com/img/2026/12/04/hmvQXrUlv_1200x630__1.jpg",
           "link": "https://www.clarin.com/mundo/edmundo-gonzalez-urrutia-volvio-venezuela-anos-exilio-recibio-maria-corina-machado_0_HEgEANADO0.html",
           "pubDate": "Fri, 04 Dec 2026 03:32:20 +0000"
-        },
-        {
-          "sourceId": "elpaisamerica",
-          "sourceName": "El País América",
-          "region": "LATAM",
-          "title": "Edmundo González Urrutia Returns to Venezuela from Exile in Spain",
-          "description": "María Corina Machado welcomed the former opposition presidential candidate, surrounded by hundreds of supporters",
-          "sentiment": 0.224,
-          "eventBase": 0.18,
-          "framingMod": 0.044,
-          "factors": [
-            25,
-            70,
-            55,
-            20
-          ],
-          "explanation": "Venezuelan opposition leader Edmundo González returns from exile, signaling a major political shift. [Event Base: +0.18 | Editorial Framing: +0.04]",
-          "category": "world",
-          "imageUrl": "https://vdmedia.elpais.com/mcv/elpais/multimedia/20261204/1245992_025908_video_1800.mp4",
-          "link": "https://elpais.com/america/2026-12-04/edmundo-gonzalez-urrutia-vuelve-a-venezuela-desde-su-exilio-en-espana.html",
-          "pubDate": "Fri, 04 Dec 2026 10:15:46 GMT"
         },
         {
           "sourceId": "aljazeera",
@@ -44698,6 +44008,13 @@
           "beforeSummary": "President Luiz Inácio Lula da Silva has appointed 75-year-old Banco Bradesco Chairman Luiz Carlos Trabuco Cappi as Finance Minister, effective January 5, 2027. The selection of the veteran banker triggered a massive market rally, with the Ibovespa index surging 6% and the real strengthening to R$ 5.51 as transition talks began in Brasília.",
           "outletCount": 10,
           "note": "Treasury head Dario Durigan to share fiscal PEC decisions with Trabuco; both meet Lula at Planalto"
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "us-proposes-new-tariffs-on-china-and-14-nations",
+          "headline": "US Proposes New Tariffs on China and 14 Nations",
+          "howItConnects": "U.S. tariff threats against Brazilian aircraft and sugar pressured Lula's incoming finance minister to stabilize fiscal policy."
         }
       ],
       "domains": [
@@ -46253,6 +45570,13 @@
           "note": "France places Bassam al-Hassan under formal war-crimes investigation following extradition from Lebanon."
         }
       ],
+      "lateralConnections": [
+        {
+          "clusterId": "grenade-attack-injures-lebanese-soldiers-as-hezbollah-calls-day-of-rage",
+          "headline": "Grenade Attack Injures Lebanese Soldiers as Hezbollah Calls 'Day of Rage'",
+          "howItConnects": "Lebanese security and judicial actions cracking down on regional militant networks sparked violent domestic backlash from Hezbollah."
+        }
+      ],
       "domains": [
         "law",
         "conflict"
@@ -47711,6 +47035,13 @@
           "beforeSummary": "An EU naval task force operating under Operation Atalanta boarded an unflagged tanker in the Arabian Sea linked to Russian and Iranian oil transport. The mid-sea inspection marks the EU's first direct physical intervention targeting Moscow's unflagged shadow fleet in international waters.",
           "outletCount": 7,
           "note": "Senior officials from 40 Western nations meet in Paris to expand shadow-fleet boardings"
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "eu-proposes-new-sanctions-package-and-restricts-15-russian-firms",
+          "headline": "EU Proposes New Sanctions Package and Restricts 15 Russian Firms",
+          "howItConnects": "European Union sanction packages blacklisting Russian shadow tankers directly spurred the 40-nation maritime enforcement summit in Paris."
         }
       ],
       "domains": [
@@ -49721,6 +49052,27 @@
           "pubDate": "Fri, 04 Dec 2026 15:30:36 GMT"
         },
         {
+          "sourceId": "ap",
+          "sourceName": "Associated Press",
+          "region": "GLOBAL",
+          "title": "After 134 years, 6 Indigenous people from South America who died in Paris' 'human zoo' head home - AP News",
+          "description": "After 134 years, 6 Indigenous people from South America who died in Paris' 'human zoo' head home AP News",
+          "sentiment": 0.076,
+          "eventBase": 0.059,
+          "framingMod": 0.017,
+          "factors": [
+            20,
+            35,
+            40,
+            20
+          ],
+          "explanation": "AP News wire report covering the repatriation of six Indigenous South Americans from a Paris human zoo exhibit after 134 years. [Event Base: +0.06 | Editorial Framing: +0.02]",
+          "category": "world",
+          "imageUrl": null,
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQSGRYdloxTTBjWEZ4dWVuV2NfRTJRQ3RDdnFUbjNwaW9oLUNUR1ZqdmtRTDdxVFlIYnZDdWJIa041TDI5WUlWN2dUNzkwdlozeXdkN0JZX1RMaF8xekp4THZ5TGhIZUNRR1psQ19kLXViaXY3bHlFaHhjTVhJYTlNSXlWcENFanBEX1d0akVESW0zV2cyNFNGUGh3WkxSUTRXZlpSMEszSDkyaVhDUlViVmlQWk9YakRWbDdxOQ?oc=5",
+          "pubDate": "Fri, 04 Dec 2026 14:29:00 GMT"
+        },
+        {
           "sourceId": "guardian",
           "sourceName": "The Guardian",
           "region": "UK",
@@ -49761,27 +49113,6 @@
           "imageUrl": "https://vdmedia.elpais.com/mcv/elpais/multimedia/20261204/1246067_093259_video_1800.mp4",
           "link": "https://elpais.com/internacional/2026-12-04/francia-devuelve-a-la-guayana-los-restos-de-indigenas-exhibidos-en-zoos-humanos-en-el-siglo-xix.html",
           "pubDate": "Fri, 04 Dec 2026 10:59:46 GMT"
-        },
-        {
-          "sourceId": "ap",
-          "sourceName": "Associated Press",
-          "region": "GLOBAL",
-          "title": "After 134 years, 6 Indigenous people from South America who died in Paris' 'human zoo' head home - AP News",
-          "description": "After 134 years, 6 Indigenous people from South America who died in Paris' 'human zoo' head home AP News",
-          "sentiment": 0.076,
-          "eventBase": 0.059,
-          "framingMod": 0.017,
-          "factors": [
-            20,
-            35,
-            40,
-            20
-          ],
-          "explanation": "AP News wire report covering the repatriation of six Indigenous South Americans from a Paris human zoo exhibit after 134 years. [Event Base: +0.06 | Editorial Framing: +0.02]",
-          "category": "world",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQSGRYdloxTTBjWEZ4dWVuV2NfRTJRQ3RDdnFUbjNwaW9oLUNUR1ZqdmtRTDdxVFlIYnZDdWJIa041TDI5WUlWN2dUNzkwdlozeXdkN0JZX1RMaF8xekp4THZ5TGhIZUNRR1psQ19kLXViaXY3bHlFaHhjTVhJYTlNSXlWcENFanBEX1d0akVESW0zV2cyNFNGUGh3WkxSUTRXZlpSMEszSDkyaVhDUlViVmlQWk9YakRWbDdxOQ?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 14:29:00 GMT"
         },
         {
           "sourceId": "scmp",
@@ -52819,6 +52150,11 @@
           "clusterId": "magnitude-6-8-earthquake-hits-southern-mexico",
           "headline": "Magnitude 6.8 Earthquake Hits Southern Mexico",
           "howItConnects": "Heightened seismic activity along the Pacific rim triggered consecutive significant earthquakes in Southern California and southern Mexico."
+        },
+        {
+          "clusterId": "us-storms-trigger-los-angeles-flood-evacuation-warnings",
+          "headline": "US Storms Trigger Los Angeles Flood Evacuation Warnings",
+          "howItConnects": "Southern California emergency services faced compounding strain from record atmospheric river flooding paired with a magnitude 5.0 earthquake."
         }
       ],
       "domains": [
@@ -56603,6 +55939,11 @@
           "clusterId": "chinese-tech-giants-shift-nvidia-budgets-to-domestic-chips",
           "headline": "Chinese Tech Giants Shift Nvidia Budgets to Domestic Chips",
           "howItConnects": "Congressional scrutiny of Commerce Secretary Howard Lutnick's semiconductor export oversight parallels Chinese tech giants redirecting spending away from Nvidia."
+        },
+        {
+          "clusterId": "nvidia-halts-southeast-asia-shipments-amid-us-blacklists",
+          "headline": "Nvidia Halts Southeast Asia Shipments Amid US Blacklists",
+          "howItConnects": "Congressional scrutiny over semiconductor export enforcement forced Nvidia to freeze server deliveries across Southeast Asian transshipment hubs."
         }
       ],
       "domains": [
@@ -56950,6 +56291,27 @@
       "latestUpdateAt": "2026-12-04T15:30:17.000Z",
       "coverage": [
         {
+          "sourceId": "wsj",
+          "sourceName": "Wall Street Journal",
+          "region": "NA",
+          "title": "Tech Stocks Slide After OpenAI Slowdown - WSJ",
+          "description": "Stock Futures Lower as Tech Jitters Return on OpenAI Revenue Concerns WSJ",
+          "sentiment": -0.133,
+          "eventBase": -0.088,
+          "framingMod": -0.045,
+          "factors": [
+            -15,
+            45,
+            15,
+            -10
+          ],
+          "explanation": "Tech stocks slide following an OpenAI slowdown, demonstrating continued market sensitivity to artificial intelligence sector developments. [Event Base: -0.09 | Editorial Framing: -0.04]",
+          "category": "business",
+          "imageUrl": null,
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdGJEbzFfaXMxQ0czQ1FKUjFMYkdOVVNjUEVEeTZLaW03WVBTZTBscUQ5cVFPVGxOTnBKLVE0OEdqSnZOUXhzUENpTlVwU2F6bUZXeWpXR1VuWDZuMkFteGk0ZWo1WGhBSUhhNHl3V29RLUhSVXV0djdpdWZaUDUxa2VCQ0E3VmhaR2FnZFF3WnR1d1hFNmMyUFB1bmFmVEZ3S0RPN2J2blpwdUdQMjhnXzhJZw?oc=5",
+          "pubDate": "Fri, 04 Dec 2026 15:30:17 GMT"
+        },
+        {
           "sourceId": "ft",
           "sourceName": "Financial Times",
           "region": "UK",
@@ -57011,27 +56373,6 @@
           "imageUrl": null,
           "link": "https://www.bloomberg.com/news/articles/2026-12-04/goldman-sachs-bull-ubs-says-buy-the-stock-now-after-ai-rout",
           "pubDate": "Fri, 04 Dec 2026 14:30:07 GMT"
-        },
-        {
-          "sourceId": "wsj",
-          "sourceName": "Wall Street Journal",
-          "region": "NA",
-          "title": "Tech Stocks Slide After OpenAI Slowdown - WSJ",
-          "description": "Stock Futures Lower as Tech Jitters Return on OpenAI Revenue Concerns WSJ",
-          "sentiment": -0.133,
-          "eventBase": -0.088,
-          "framingMod": -0.045,
-          "factors": [
-            -15,
-            45,
-            15,
-            -10
-          ],
-          "explanation": "Tech stocks slide following an OpenAI slowdown, demonstrating continued market sensitivity to artificial intelligence sector developments. [Event Base: -0.09 | Editorial Framing: -0.04]",
-          "category": "business",
-          "imageUrl": null,
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdGJEbzFfaXMxQ0czQ1FKUjFMYkdOVVNjUEVEeTZLaW03WVBTZTBscUQ5cVFPVGxOTnBKLVE0OEdqSnZOUXhzUENpTlVwU2F6bUZXeWpXR1VuWDZuMkFteGk0ZWo1WGhBSUhhNHl3V29RLUhSVXV0djdpdWZaUDUxa2VCQ0E3VmhaR2FnZFF3WnR1d1hFNmMyUFB1bmFmVEZ3S0RPN2J2blpwdUdQMjhnXzhJZw?oc=5",
-          "pubDate": "Fri, 04 Dec 2026 15:30:17 GMT"
         },
         {
           "sourceId": "guardian",
@@ -64542,7 +63883,7 @@
       ],
       "temporalKind": "point_event",
       "topic": "world",
-      "imageUrl": "https://imagenes.elpais.com/resizer/v2/B7QFIQ3X5RCLRNADXTFIWVSIFU.jpg?auth=eb3dc57669ed93e911bafba7607e3dad2ec8d75b76d8a1722d87a1d661698847",
+      "imageUrl": "https://i.guim.co.uk/img/media/61597e39e6f09236ba090d20f6dea47a877d9301/0_51_792_634/master/792.jpg?width=700&quality=85&auto=format&fit=max&s=a91049d7f358d73176f798a36f473b2d",
       "averageSentiment": -0.61,
       "eventBase": -0.481,
       "significanceScore": -0.784,
@@ -64563,6 +63904,27 @@
       "firstSeenAt": "2026-12-04T12:33:32.000Z",
       "latestUpdateAt": "2026-12-04T15:29:43.000Z",
       "coverage": [
+        {
+          "sourceId": "guardian",
+          "sourceName": "The Guardian",
+          "region": "UK",
+          "title": "Student obsessed with TV’s Dexter jailed for murder of young woman",
+          "description": "Benjamin Day, 20, prepared room with plastic sheeting before inflicting 78 knife wounds on Maria Saceanu, 24 A forensics student who murdered a young Romanian woman after becoming obsessed with Dexter, the US television drama about a serial killer, has been jailed for life with a minimum term of 25 years and eight months. Benjamin Day 20, inflicted 78 knife wounds on Maria Saceanu, 24, who had travelled to the UK in 2021 seeking a better life....",
+          "sentiment": -0.68,
+          "eventBase": -0.522,
+          "framingMod": -0.158,
+          "factors": [
+            -75,
+            45,
+            60,
+            -35
+          ],
+          "explanation": "A British forensics student obsessed with the TV show Dexter has been jailed for life for a brutal murder. [Event Base: -0.52 | Editorial Framing: -0.16]",
+          "category": "world",
+          "imageUrl": "https://i.guim.co.uk/img/media/61597e39e6f09236ba090d20f6dea47a877d9301/0_51_792_634/master/792.jpg?width=700&quality=85&auto=format&fit=max&s=a91049d7f358d73176f798a36f473b2d",
+          "link": "https://www.theguardian.com/uk-news/2026/dec/04/student-jailed-for-at-least-25-years-over-kill-room-of-woman",
+          "pubDate": "Fri, 04 Dec 2026 15:29:43 GMT"
+        },
         {
           "sourceId": "elpaisamerica",
           "sourceName": "El País América",
@@ -64646,27 +64008,6 @@
           "imageUrl": null,
           "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWEZwc0I3MzFtNVhUd2IxU1h3ZHRsR1dvYllhczBNQldjaWJRWmlrQjI0OWgwMUxhMk9PY1h4OXVJajNUaFk5MmxsNkJOX1VJUXlVSldSWUstTmgyMEpoVDdLNzA3anRNWnVkVmpWOFRFVFk4Y2tRTkpMNm0tb0xfSnRmVjB5QXM4RzJsRW93VHNzNDZ2dlIyQjFkeWU2UEtUR3ZEQnZoZ1hZdV9kV2F0c1RmOUFvQUhUT09zY1lYRTdpUmNUOVNyUA?oc=5",
           "pubDate": "Fri, 04 Dec 2026 12:51:44 GMT"
-        },
-        {
-          "sourceId": "guardian",
-          "sourceName": "The Guardian",
-          "region": "UK",
-          "title": "Student obsessed with TV’s Dexter jailed for murder of young woman",
-          "description": "Benjamin Day, 20, prepared room with plastic sheeting before inflicting 78 knife wounds on Maria Saceanu, 24 A forensics student who murdered a young Romanian woman after becoming obsessed with Dexter, the US television drama about a serial killer, has been jailed for life with a minimum term of 25 years and eight months. Benjamin Day 20, inflicted 78 knife wounds on Maria Saceanu, 24, who had travelled to the UK in 2021 seeking a better life....",
-          "sentiment": -0.68,
-          "eventBase": -0.522,
-          "framingMod": -0.158,
-          "factors": [
-            -75,
-            45,
-            60,
-            -35
-          ],
-          "explanation": "A British forensics student obsessed with the TV show Dexter has been jailed for life for a brutal murder. [Event Base: -0.52 | Editorial Framing: -0.16]",
-          "category": "world",
-          "imageUrl": "https://i.guim.co.uk/img/media/61597e39e6f09236ba090d20f6dea47a877d9301/0_51_792_634/master/792.jpg?width=700&quality=85&auto=format&fit=max&s=a91049d7f358d73176f798a36f473b2d",
-          "link": "https://www.theguardian.com/uk-news/2026/dec/04/student-jailed-for-at-least-25-years-over-kill-room-of-woman",
-          "pubDate": "Fri, 04 Dec 2026 15:29:43 GMT"
         }
       ]
     },
@@ -76180,9 +75521,9 @@
       "eventBase": 0.005,
       "significanceScore": 0.184,
       "factors": [
-        5,
-        58,
-        31,
+        4,
+        59,
+        30,
         4
       ],
       "sentimentSpread": 0.07,
@@ -76200,16 +75541,16 @@
           "title": "'Juntos nós seremos fortes. Separados vamos continuar fracos como sempre fomos', diz Lula na Cúpula do Mercosul",
           "description": "Num claro esforço, diante da sua rouquidão, o presidente Lula elevou o tom de voz e bateu na mesa no encerramento do seu discurso na reunião Cúpula do Mercosul, em Montevidéu, ao falar sobre a importância da atuação conjunta dos países da região e sobre o fato de que nenhum líder do Sul Global atuará para ajudar a América do Sul. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.",
           "sentiment": 0,
-          "category": "politics",
-          "imageUrl": "https://s2-oglobo.glbimg.com/7iCdccbplv0CZG6RJnz3dRicC0s=/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2026/R/G/HHdMNvRxqzwM3XzWrJ8w/116892648-brazils-president-luiz-inacio-lula-da-silva-delivers-a-speech-during-the-high-level-s.jpg",
-          "link": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/12/juntos-nos-seremos-fortes-separados-vamos-continuar-fracos-como-sempre-fomos-diz-lula-na-cupula-do-mercosul.ghtml",
-          "pubDate": "Fri, 04 Dec 2026 15:40:47 -0000",
           "factors": [
             0,
             58,
             31,
             4
-          ]
+          ],
+          "category": "politics",
+          "imageUrl": "https://s2-oglobo.glbimg.com/7iCdccbplv0CZG6RJnz3dRicC0s=/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2026/R/G/HHdMNvRxqzwM3XzWrJ8w/116892648-brazils-president-luiz-inacio-lula-da-silva-delivers-a-speech-during-the-high-level-s.jpg",
+          "link": "https://oglobo.globo.com/blogs/miriam-leitao/post/2026/12/juntos-nos-seremos-fortes-separados-vamos-continuar-fracos-como-sempre-fomos-diz-lula-na-cupula-do-mercosul.ghtml",
+          "pubDate": "Fri, 04 Dec 2026 15:40:47 -0000"
         },
         {
           "sourceId": "mercopress",
@@ -81955,6 +81296,13 @@
           "note": "Council of the EU formally imposes stricter dual-use export restrictions on 15 Russian entities."
         }
       ],
+      "lateralConnections": [
+        {
+          "clusterId": "40-nations-convene-in-paris-to-expand-clampdown-on-russian-shadow-fleet",
+          "headline": "40 Nations Convene in Paris to Expand Clampdown on Russian Shadow Fleet",
+          "howItConnects": "European Union sanction packages blacklisting Russian shadow tankers directly spurred the 40-nation maritime enforcement summit in Paris."
+        }
+      ],
       "domains": [
         "economy",
         "governance"
@@ -86454,6 +85802,13 @@
           "beforeSummary": "OPEC+ ministers led by Saudi Arabia and Russia agreed to extend current oil production quotas through the first quarter of 2027 to stabilize markets. The alliance postponed a contentious internal audit of member production capacities as regional conflicts and slowing global demand pushed Brent crude to $95.44 and WTI to $83.08.",
           "outletCount": 10,
           "note": "Iraq considers suspending OPEC membership amid capacity clash; oil prices head for ~20% November decline."
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "russia-extends-jet-fuel-export-ban-amid-ukrainian-refinery-strikes",
+          "headline": "Russia Extends Jet Fuel Export Ban Amid Ukrainian Refinery Strikes",
+          "howItConnects": "Destructive Ukrainian strikes on Russian domestic refineries complicated Moscow's refined product exports amid broader OPEC+ crude production quotas."
         }
       ],
       "domains": [
@@ -133677,127 +133032,6 @@
           "imageUrl": "https://globalnews.ca/wp-content/uploads/2026/11/Air-Canada-bilingual-messages.jpg?quality=65&strip=all&w=720&h=480&crop=1",
           "link": "https://globalnews.ca/news/12171747/air-canada-bilingual-messages/",
           "pubDate": "Mon, 30 Nov 2026 19:45:22 +0000"
-        }
-      ]
-    },
-    {
-      "id": "uk-enforces-strict-social-housing-safety-deadlines-under-awaab-s-law",
-      "story": "UK Enforces Strict Social Housing Safety Deadlines Under Awaab's Law",
-      "summary": "The UK government introduced enforceable regulatory deadlines forcing social housing landlords to fix hazardous damp, severe mold, and extreme temperatures within strict statutory windows. The legal mandates enforce Awaab's Law, enacted following the 2020 death of two-year-old Awaab Ishak from prolonged toxic mold exposure.",
-      "version": 1,
-      "summarySynthesizedSig": "uk-enforces-strict-social-housing-safety-deadlines-under-awaab-s-law|v1|h1",
-      "primaryLocation": {
-        "name": "London",
-        "region": "England, United Kingdom",
-        "countryIso": "gb",
-        "lat": 51.5074,
-        "lon": -0.1278,
-        "lng": -0.1278,
-        "zoom": 9,
-        "whyHere": "The UK government unveiled nationwide social housing regulatory deadlines from London."
-      },
-      "briefing": {
-        "whyItMattersLabel": "Why It Matters",
-        "whyItMatters": "The regulations shift legal leverage directly to social housing tenants by establishing mandatory repair timelines for life-threatening structural defects, stripping housing associations and councils of stall tactics. Local authorities and social landlords face severe balance-sheet pressure, caught between strict legal liability for non-compliance and multi-billion-pound maintenance backlogs in aging housing stock.",
-        "whatsNextLabel": "What's Next",
-        "whatsNext": "The Housing Ombudsman and Regulator of Social Housing will begin formal enforcement of the emergency repair windows. Compliance metrics and potential statutory financial penalties will face their first official review in upcoming regulatory audit reports."
-      },
-      "evolutionHistory": [
-        {
-          "version": 1,
-          "type": "initial",
-          "timestamp": "2026-11-29T22:31:48.000Z",
-          "batchConsolidatedAt": "2026-11-30T06:53:14.842Z",
-          "headline": "UK Enforces Strict Social Housing Safety Deadlines Under Awaab's Law",
-          "summary": "The UK government introduced enforceable regulatory deadlines forcing social housing landlords to fix hazardous damp, severe mold, and extreme temperatures within strict statutory windows. The legal mandates enforce Awaab's Law, enacted following the 2020 death of two-year-old Awaab Ishak from prolonged toxic mold exposure.",
-          "outletCount": 2,
-          "note": "Initial cluster formation on the wire"
-        }
-      ],
-      "domains": [
-        "law",
-        "society"
-      ],
-      "concepts": [
-        "social-housing-standards",
-        "awaabs-law",
-        "tenant-safety"
-      ],
-      "entities": [
-        "Ministry of Housing, Communities and Local Government"
-      ],
-      "temporalKind": "announcement",
-      "eventDate": "2026-11-30",
-      "eventTime": {
-        "startDate": "2026-11-30",
-        "endDate": null,
-        "timeOfDay": null,
-        "precision": "day",
-        "label": "Mon Nov 30, 2026",
-        "sourceBacked": true,
-        "clarifiedAt": null
-      },
-      "eventTimeLabel": "Mon Nov 30, 2026",
-      "topic": "politics",
-      "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-mould-housing_7420264.jpg?20261130044906",
-      "averageSentiment": 0.11,
-      "eventBase": 0.1,
-      "significanceScore": 0.185,
-      "factors": [
-        25,
-        45,
-        50,
-        7
-      ],
-      "sentimentSpread": 0.01,
-      "outletCount": 2,
-      "regionsCovered": [
-        "UK"
-      ],
-      "firstSeenAt": "2026-11-29T22:31:48.000Z",
-      "latestUpdateAt": "2026-11-30T04:26:00.000Z",
-      "coverage": [
-        {
-          "sourceId": "skynews",
-          "sourceName": "Sky News",
-          "region": "UK",
-          "title": "Landlords must tackle 'significant risks' in social housing more quickly under new rules",
-          "description": "Landlords will have to act more quickly to tackle \"significant risks\" in social housing, including excess cold and heat.",
-          "sentiment": 0.109,
-          "eventBase": 0.1,
-          "framingMod": 0.009,
-          "factors": [
-            25,
-            45,
-            50,
-            5
-          ],
-          "explanation": "New regulatory rules require landlords to address significant risks in social housing more rapidly. [Event Base: +0.10 | Editorial Framing: +0.01]",
-          "category": "politics",
-          "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-mould-housing_7420264.jpg?20261130044906",
-          "link": "https://news.sky.com/story/landlords-must-tackle-significant-risks-in-social-housing-more-quickly-under-new-rules-13618231",
-          "pubDate": "Mon, 30 Nov 2026 04:26:00 +0000"
-        },
-        {
-          "sourceId": "bbc",
-          "sourceName": "BBC News",
-          "region": "UK",
-          "title": "New deadlines for landlords on serious social housing risks",
-          "description": "Awaab's Law came into effect in England on 27 October 2025, following the toddler's death in 2020.",
-          "sentiment": 0.117,
-          "eventBase": 0.1,
-          "framingMod": 0.017,
-          "factors": [
-            25,
-            45,
-            50,
-            10
-          ],
-          "explanation": "Awaab's Law takes effect in England, establishing strict new deadlines for landlords to address severe social housing health hazards. [Event Base: +0.10 | Editorial Framing: +0.02]",
-          "category": "politics",
-          "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/255f/live/8cca4d60-ec16-11f1-b11d-3991e70125bb.jpg",
-          "link": "https://www.bbc.co.uk/news/articles/cw33gr3ln1r1o?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Sun, 29 Nov 2026 22:31:48 GMT"
         }
       ]
     },
