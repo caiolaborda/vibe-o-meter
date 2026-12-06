@@ -1,6 +1,6 @@
 {
   "dataset": "vibe-o-meter/clusters-archive",
-  "lastUpdated": "2026-12-06T08:16:14.432Z",
+  "lastUpdated": "2026-12-06T08:40:35.551Z",
   "count": 2500,
   "clusters": [
     {
@@ -139,8 +139,18 @@
         "GLOBAL"
       ],
       "firstSeenAt": "2026-12-04T22:49:55.000Z",
-      "latestUpdateAt": "2026-12-06T08:03:46.000Z",
+      "latestUpdateAt": "2026-12-06T08:24:48.000Z",
       "coverage": [
+        {
+          "sourceId": "smh",
+          "sourceName": "Sydney Morning Herald",
+          "region": "APAC",
+          "title": "Army veteran identified as Australian killed in Pakistan mine attack",
+          "sentiment": -0.467,
+          "category": "world",
+          "link": "https://www.smh.com.au/national/one-australian-killed-others-now-safe-in-pakistan-gold-mine-attack-20261206-p61k3r.html?ref=rss&utm_medium=rss&utm_source=rss_national",
+          "pubDate": "Sun, 06 Dec 2026 19:24:48 +1100"
+        },
         {
           "sourceId": "ft",
           "sourceName": "Financial Times",
@@ -150,16 +160,6 @@
           "category": "world",
           "link": "https://www.ft.com/content/2d32b66d-ec05-412c-a666-484a6e927b98?syn-25a6b1a6=1",
           "pubDate": "Sun, 06 Dec 2026 08:03:46 GMT"
-        },
-        {
-          "sourceId": "smh",
-          "sourceName": "Sydney Morning Herald",
-          "region": "APAC",
-          "title": "Gold mine where Australian was killed was on high alert for months",
-          "sentiment": -0.467,
-          "category": "world",
-          "link": "https://www.smh.com.au/national/one-australian-killed-others-now-safe-in-pakistan-gold-mine-attack-20261206-p61k3r.html?ref=rss&utm_medium=rss&utm_source=rss_national",
-          "pubDate": "Sun, 06 Dec 2026 18:15:48 +1100"
         },
         {
           "sourceId": "latercera",
@@ -454,6 +454,101 @@
       ]
     },
     {
+      "id": "jennifer-hudson-performs-at-vatican-christmas-concert",
+      "story": "Jennifer Hudson Performs at Vatican Christmas Concert",
+      "summary": "EGOT-winning entertainer Jennifer Hudson performed for Pope Leo XIV and thousands of guests at the Paul VI Audience Hall on December 5, 2026. Headlining the annual festive event, Hudson performed Aretha Franklin classics like \"Respect\" for an audience that included invited underprivileged residents from the Rome area.",
+      "version": 1,
+      "summarySynthesizedSig": "jennifer-hudson-performs-at-vatican-christmas-concert|v1|h1",
+      "primaryLocation": {
+        "name": "Paul VI Audience Hall, Vatican City",
+        "region": "Vatican City",
+        "countryIso": "va",
+        "lat": 41.9009,
+        "lon": 12.4536,
+        "lng": 12.4536,
+        "zoom": 15,
+        "whyHere": "The Paul VI Audience Hall was the specific venue where Jennifer Hudson performed the annual Christmas concert for the Pope."
+      },
+      "briefing": {
+        "whyItMattersLabel": "The Context",
+        "whyItMatters": "The annual Vatican Christmas concert serves as a high-profile diplomatic and charitable bridge between the Holy See and global popular culture. By inviting Hudson to perform Soul classics for an audience of Rome’s underprivileged, the Vatican continues its effort to soften its formal image through inclusive, accessible programming that bypasses traditional liturgical music for secular anthems of empowerment and dignity.",
+        "whatsNextLabel": "The Aftermath",
+        "whatsNext": "Following the televised performance, the Vatican is expected to release a transcript of Pope Leo XIV's traditional Christmas address to the artists. The event typically signals the beginning of the Holy See’s peak winter diplomatic season, leading into the Urbi et Orbi blessing on Christmas Day."
+      },
+      "evolutionHistory": [
+        {
+          "version": 1,
+          "type": "initial",
+          "timestamp": "2026-12-05T20:35:00.000Z",
+          "batchConsolidatedAt": "2026-12-05T22:51:43.674Z",
+          "headline": "Jennifer Hudson Performs at Vatican Christmas Concert",
+          "summary": "EGOT-winning entertainer Jennifer Hudson performed for Pope Leo XIV and thousands of guests at the Paul VI Audience Hall on December 5, 2026. Headlining the annual festive event, Hudson performed Aretha Franklin classics like \"Respect\" for an audience that included invited underprivileged residents from the Rome area.",
+          "outletCount": 2,
+          "note": "Initial cluster formation on the wire"
+        }
+      ],
+      "domains": [
+        "culture",
+        "society"
+      ],
+      "concepts": [
+        "christmas-concert",
+        "vatican"
+      ],
+      "entities": [
+        "Jennifer Hudson",
+        "Pope Leo XIV",
+        "Vatican City"
+      ],
+      "temporalKind": "point_event",
+      "eventDate": "2026-12-05",
+      "eventTime": {
+        "startDate": "2026-12-05",
+        "endDate": null,
+        "timeOfDay": null,
+        "precision": "day",
+        "label": "Saturday Dec 5, 2026",
+        "sourceBacked": true,
+        "clarifiedAt": null
+      },
+      "eventTimeLabel": "Saturday Dec 5, 2026",
+      "topic": "entertainment",
+      "imageUrl": "https://globalnation.inquirer.net/files/2026/12/AP26339670582340-620x413.jpg",
+      "averageSentiment": 0.05,
+      "eventBase": 0.041,
+      "significanceScore": 0.125,
+      "sentimentSpread": 0,
+      "outletCount": 2,
+      "regionsCovered": [
+        "APAC",
+        "GLOBAL"
+      ],
+      "firstSeenAt": "2026-12-05T20:35:00.000Z",
+      "latestUpdateAt": "2026-12-06T08:01:00.000Z",
+      "coverage": [
+        {
+          "sourceId": "ap",
+          "sourceName": "Associated Press",
+          "region": "GLOBAL",
+          "title": "Jennifer Hudson wows Vatican at Christmas concert and Pope Leo gets into the act with \"Respect\" - AP News",
+          "sentiment": 0.052,
+          "category": "entertainment",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOelFJZ01OUUFhZy16RGE2bmpvWGgzTkI1M2RhREUtdUFoMXQ4bHB4bDlranFhdmxDMDFDMkNVY0R0eWYybUNSdEZ4RThKaUx3aElTa2xMUWNPN1lqT0RXWHFCRVRlNmRuR3k2V0VNVEVzZFlXZHAwWkVTczNiUU80bVpNYllsdDRwM01rVk1IVFZoM2U1Z3U1U0dONkZpSDFYTTRMdFRUNA?oc=5",
+          "pubDate": "Sun, 06 Dec 2026 08:01:00 GMT"
+        },
+        {
+          "sourceId": "inquirer",
+          "sourceName": "Philippine Daily Inquirer",
+          "region": "APAC",
+          "title": "Jennifer Hudson wows Vatican at Christmas concert",
+          "sentiment": 0.052,
+          "category": "entertainment",
+          "link": "https://globalnation.inquirer.net/351450/jennifer-hudson-wows-vatican-at-christmas-concert",
+          "pubDate": "Sun, 06 Dec 2026 05:47:42 +0800"
+        }
+      ]
+    },
+    {
       "id": "man-arrested-after-fatal-vehicle-assault-in-brisbane-cbd",
       "story": "Man Arrested After Fatal Vehicle Assault in Brisbane CBD",
       "summary": "Queensland Police arrested a driver in critical condition after he fled the scene of a serious domestic assault against a woman he knew in Brisbane's CBD and crashed his vehicle on Margaret Street.",
@@ -623,7 +718,7 @@
       },
       "eventTimeLabel": "Sat Dec 5, 2026",
       "topic": "world",
-      "imageUrl": "https://static.ffx.io/images/$zoom_0.2329%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_13/t_crop_custom/q_86%2Cf_jpg/cdae670652457653ca21b3891112b2036b9f9e31",
+      "imageUrl": "https://i.guim.co.uk/img/media/158ad5bfc078959fcac6ea077900f5580d2f6cc2/22_0_2083_1667/master/2083.jpg?width=700&quality=85&auto=format&fit=max&s=96df7d239a71a5247ab7f5fb2b886069",
       "averageSentiment": -0.29,
       "eventBase": -0.204,
       "significanceScore": -0.515,
@@ -718,6 +813,359 @@
           "category": "world",
           "link": "https://www.abc.net.au/news/2026-12-06/surfer-missing-after-shark-sighting/107466990",
           "pubDate": "Sat, 05 Dec 2026 22:56:05 +0000"
+        }
+      ]
+    },
+    {
+      "id": "nato-foreign-ministers-meet-in-brussels-amid-ukraine-escalation-warnings",
+      "story": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
+      "summary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that Russian hybrid attacks are spreading into alliance territory and Poland accused Moscow of sending saboteurs. While the 32-member bloc failed to reach consensus on intercepting Russian missiles over Ukrainian airspace, NATO Chief Mark Rutte stated allies are working around the clock to deliver Patriot PAC-2 and PAC-3 air defense missiles.",
+      "version": 1,
+      "summarySynthesizedSig": "nato-foreign-ministers-meet-in-brussels-amid-ukraine-escalation-warnings|v1|h4",
+      "primaryLocation": {
+        "name": "NATO Headquarters, Brussels",
+        "region": "Brussels-Capital Region, Belgium",
+        "countryIso": "be",
+        "lat": 50.8797,
+        "lon": 4.4258,
+        "lng": 4.4258,
+        "zoom": 12,
+        "whyHere": "NATO foreign ministers gathered at the alliance headquarters in Brussels for emergency strategic talks."
+      },
+      "briefing": {
+        "whyItMattersLabel": "Why It Matters",
+        "whyItMatters": "The division over air-defense engagement rules exposes structural friction within NATO as frontline eastern members push for direct interception of Russian airborne threats. While Poland demands collective protection against incursions, Washington and Western European powers fear that engaging missiles inside Ukrainian airspace risks direct military escalation with Moscow. Meanwhile, critical shortages of Patriot interceptors constrain the alliance's practical capacity to shield both Ukrainian infrastructure and border regions.",
+        "whatsNextLabel": "What's Next",
+        "whatsNext": "Defense ministers will convene to finalize practical logistics for expedited Patriot PAC-2 and PAC-3 missile deliveries to Kyiv. The primary bottleneck remains whether allies can secure sufficient inventory reserves without compromising their own national defense mandates."
+      },
+      "lastDevelopedAt": "2026-12-02T21:51:57.000Z",
+      "developmentNote": "Poland accuses Russia of sending 'death squads'; Rutte says allies working 'hour to hour' on Patriot missiles",
+      "evolvedFromIds": [
+        "us-state-secretary-marco-rubio-warns-of-ukraine-war-spillover"
+      ],
+      "evolutionHistory": [
+        {
+          "version": 1,
+          "type": "initial",
+          "timestamp": "2026-12-02T07:47:00.000Z",
+          "batchConsolidatedAt": "2026-12-02T09:31:17.524Z",
+          "headline": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
+          "summary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that the Russia-Ukraine war faces growing risks of spreading into alliance territory. The summit featured debate over alliance defense funding, Russian hybrid provocations, and potential U.S. troop adjustments in Europe.",
+          "outletCount": 12,
+          "note": "Initial cluster formation on the wire"
+        },
+        {
+          "version": 1,
+          "type": "clarification",
+          "timestamp": "2026-12-02T18:11:48.000Z",
+          "batchConsolidatedAt": "2026-12-02T18:19:59.345Z",
+          "headline": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
+          "summary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that Russian strikes are 'metastasizing' into alliance territory. While NATO chief Mark Rutte condemned Moscow's campaign of sabotage and hybrid attacks, the alliance failed to reach a consensus on Poland’s proposal to shoot down Russian missiles over Ukrainian airspace.",
+          "beforeStory": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
+          "beforeSummary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that the Russia-Ukraine war faces growing risks of spreading into alliance territory. The summit featured debate over alliance defense funding, Russian hybrid provocations, and potential U.S. troop adjustments in Europe.",
+          "outletCount": 16,
+          "note": "NATO allies lack consensus on Poland's missile shootdown push; Rutte condemns 'reckless' Russia"
+        },
+        {
+          "version": 1,
+          "type": "clarification",
+          "timestamp": "2026-12-02T18:12:48.000Z",
+          "batchConsolidatedAt": "2026-12-02T18:50:57.781Z",
+          "headline": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
+          "summary": "NATO foreign ministers gathered in Brussels as U.S. Secretary of State Marco Rubio warned that Russian hybrid attacks are 'metastasizing' into alliance territory. While NATO chief Mark Rutte condemned Moscow's sabotage campaign, the 32-member bloc failed to reach a consensus on Poland’s proposal to intercept Russian missiles over Ukrainian airspace.",
+          "beforeStory": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
+          "beforeSummary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that Russian strikes are 'metastasizing' into alliance territory. While NATO chief Mark Rutte condemned Moscow's campaign of sabotage and hybrid attacks, the alliance failed to reach a consensus on Poland’s proposal to shoot down Russian missiles over Ukrainian airspace.",
+          "outletCount": 18,
+          "note": "Rubio warns at Brussels meeting that Democratic effort to defund Iran operations endangers U.S. troops"
+        },
+        {
+          "version": 1,
+          "type": "clarification",
+          "timestamp": "2026-12-02T21:51:57.000Z",
+          "batchConsolidatedAt": "2026-12-02T23:34:30.310Z",
+          "headline": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
+          "summary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that Russian hybrid attacks are spreading into alliance territory and Poland accused Moscow of sending saboteurs. While the 32-member bloc failed to reach consensus on intercepting Russian missiles over Ukrainian airspace, NATO Chief Mark Rutte stated allies are working around the clock to deliver Patriot PAC-2 and PAC-3 air defense missiles.",
+          "beforeStory": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
+          "beforeSummary": "NATO foreign ministers gathered in Brussels as U.S. Secretary of State Marco Rubio warned that Russian hybrid attacks are 'metastasizing' into alliance territory. While NATO chief Mark Rutte condemned Moscow's sabotage campaign, the 32-member bloc failed to reach a consensus on Poland’s proposal to intercept Russian missiles over Ukrainian airspace.",
+          "outletCount": 20,
+          "note": "Poland accuses Russia of sending 'death squads'; Rutte says allies working 'hour to hour' on Patriot missiles"
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "volodymyr-zelenskyy-meets-top-us-commander-in-kyiv",
+          "headline": "Volodymyr Zelenskyy Meets Top US Commander in Kyiv",
+          "howItConnects": "NATO foreign ministers meeting in Brussels amid Ukraine escalation warnings connects to President Volodymyr Zelenskyy meeting top U.S. commander Alexus Grynkewich in Kyiv over security guarantees."
+        },
+        {
+          "clusterId": "jared-kushner-reports-progress-in-ukraine-peace-talks",
+          "headline": "Jared Kushner Reports Progress in Ukraine Peace Talks",
+          "howItConnects": "U.S. envoy Jared Kushner's upbeat Senate briefing on Ukraine peace talks contrasts with Secretary of State Marco Rubio's warning at the NATO foreign ministers summit in Brussels about the war's spillover risks."
+        },
+        {
+          "clusterId": "russian-strikes-hit-central-kyiv-damaging-german-embassy-and-killing-17",
+          "headline": "Russian Strikes Hit Central Kyiv, Damaging German Embassy and Killing 17",
+          "howItConnects": "Lethal Russian strikes damaging the German embassy in Kyiv directly prompted urgent NATO ministerial deliberations over border air defense intercepts."
+        },
+        {
+          "clusterId": "estonia-prepares-border-closure-with-russia",
+          "headline": "Estonia Prepares Border Closure With Russia",
+          "howItConnects": "Estonia's complete border closure over Russian hybrid sabotage fed directly into NATO ministerial warnings concerning Russian incursions into alliance territory."
+        }
+      ],
+      "domains": [
+        "conflict",
+        "governance"
+      ],
+      "concepts": [
+        "nato",
+        "ukraine-war",
+        "diplomacy"
+      ],
+      "entities": [
+        "Marco Rubio",
+        "NATO"
+      ],
+      "temporalKind": "developing_arc",
+      "eventDate": "2026-12-02",
+      "eventTime": {
+        "startDate": "2026-12-02",
+        "endDate": null,
+        "timeOfDay": null,
+        "precision": "day",
+        "label": "Dec 2, 2026",
+        "sourceBacked": true,
+        "clarifiedAt": null
+      },
+      "eventTimeLabel": "Dec 2, 2026",
+      "topic": "world",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79a5/live/689335c0-ee6d-11f1-b90e-97940d1d4fba.jpg",
+      "averageSentiment": -0.35,
+      "eventBase": -0.318,
+      "significanceScore": -0.6,
+      "sentimentSpread": 0.42,
+      "outletCount": 21,
+      "regionsCovered": [
+        "NA",
+        "LATAM",
+        "UK",
+        "EU",
+        "ME",
+        "APAC",
+        "GLOBAL"
+      ],
+      "firstSeenAt": "2026-12-02T07:34:10.000Z",
+      "latestUpdateAt": "2026-12-06T07:27:15.000Z",
+      "coverage": [
+        {
+          "sourceId": "wsj",
+          "sourceName": "Wall Street Journal",
+          "region": "NA",
+          "title": "NATO Split on Countering Russian Hybrid Attacks as War Creeps Toward Its Borders - WSJ",
+          "sentiment": -0.273,
+          "category": "world",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaHRYd0hWc3FwdkQyRzBUX0xJUTdpaDNfSHRaWGc4MERWVS1fXzJoTzFuc0tQSGpjaUExcF82Mk1jRHdVcW1tQlAtZjFqNHN6Y3FWZnZKclNMNlhvUE5NbU5GRDJDZlFuSGZNY0JieUVpNEM0bUNDUGZzVFduYlMxbUk1cXlaWllhX0NQb2pwQXIzTEZaRzhWS0Nob21VZVJCYXpJakg0YklRSnRaOGhNckF4SWRTaV9CTnBDaDVUSQ?oc=5",
+          "pubDate": "Sun, 06 Dec 2026 07:27:15 GMT"
+        },
+        {
+          "sourceId": "bbc",
+          "sourceName": "BBC News",
+          "region": "UK",
+          "title": "Rubio warns Ukraine war risks spreading into other countries",
+          "sentiment": -0.438,
+          "category": "world",
+          "link": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Wed, 02 Dec 2026 23:41:16 GMT"
+        },
+        {
+          "sourceId": "latercera",
+          "sourceName": "La Tercera",
+          "region": "LATAM",
+          "title": "U.S. warns of possible extension of Ukraine war to Europe as border countries fortify frontiers",
+          "sentiment": -0.298,
+          "category": "world",
+          "link": "https://www.latercera.com/mundo/noticia/eeuu-alerta-ante-posible-extension-de-la-guerra-de-ucrania-a-europa-mientras-paises-fronterizos-con-rusia-blindan-fronteras/",
+          "pubDate": "Wed, 02 Dec 2026 23:30:51 +0000"
+        },
+        {
+          "sourceId": "fox",
+          "sourceName": "Fox News",
+          "region": "NA",
+          "title": "Russia ‘death squad’ claims put NATO allies on alert as Rubio sounds alarm over Ukraine war",
+          "sentiment": -0.135,
+          "category": "world",
+          "link": "https://www.foxnews.com/world/russian-death-squad-claims-put-nato-allies-high-alert-rubio-issues-stark-warning",
+          "pubDate": "Wed, 02 Dec 2026 16:51:57 -0500"
+        },
+        {
+          "sourceId": "aljazeera",
+          "sourceName": "Al Jazeera",
+          "region": "ME",
+          "title": "Rubio: Russia-Ukraine war could spread across the globe",
+          "sentiment": -0.307,
+          "category": "world",
+          "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/rubio-russia-ukraine-war-could-spread-across-the-globe?traffic_source=rss",
+          "pubDate": "Wed, 02 Dec 2026 20:37:33 +0000"
+        },
+        {
+          "sourceId": "nzz",
+          "sourceName": "Neue Zürcher Zeitung",
+          "region": "EU",
+          "title": "US Secretary of State Rubio warns against 'metastasis' of war – but considers Polish interceptions over Ukraine harmless",
+          "sentiment": -0.246,
+          "category": "world",
+          "link": "https://www.nzz.ch/international/us-aussenminister-rubio-warnt-vor-metastasierung-des-krieges-polnische-abschuesse-ueber-der-ukraine-erachtet-er-aber-als-unbedenklich-ld.10080717",
+          "pubDate": "Wed, 02 Dec 2026 20:06:58 GMT"
+        },
+        {
+          "sourceId": "pravdaua",
+          "sourceName": "Ukrainska Pravda",
+          "region": "EU",
+          "title": "\"Basically from hour to hour\": Rutte on NATO's work to supply missiles for Ukraine's Patriots",
+          "sentiment": -0.32,
+          "category": "world",
+          "link": "https://www.pravda.com.ua/eng/news/2026/12/02/8065728/",
+          "pubDate": "Wed, 02 Dec 2026 20:09:00 +0200"
+        },
+        {
+          "sourceId": "reuters",
+          "sourceName": "Reuters",
+          "region": "GLOBAL",
+          "title": "Rubio warns of Russia-Ukraine war spillover with 'unimaginable' dangers - Reuters",
+          "sentiment": -0.416,
+          "category": "world",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSm1pZktKV1lNMDBzcTdRNFBvLW1IVnNsaEE0V1BQb3lad00xeGRsQS00Nl8zT212NFRHLXFBcW5hSzJiUGJmemFGbU52ZDZPWmNTcmRZMEdBamlWdXJHU1pYN3FuRS0yWEsxaUduR3l6MmZxZlV0SS1YNDlxd0dyY253cDN5eHY3S1FNMS1WVFdQLTF4M0x6dDdnSkIzNEN6NTMzdzdDalBNVDNpaTJNNnBxemZDUQ?oc=5",
+          "pubDate": "Wed, 02 Dec 2026 17:37:28 GMT"
+        },
+        {
+          "sourceId": "ap",
+          "sourceName": "Associated Press",
+          "region": "GLOBAL",
+          "title": "Rubio warns against widening the Ukraine war as Poland seeks missile shootdowns at NATO - AP News",
+          "sentiment": -0.253,
+          "category": "politics",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOFM0NExsd29HS0dpaGpjNFFGN242T3lIZDZnb3RJVy1zMEhfcExKMG9HNHlNRm4tUmhybUtXeW5LOERnZlVVOGp0UUZVUjcxRHlqMUNlTzMxaTZ5ZWVOTVFRTlAxTWxSSXk5LVg5ZnRuM1BZNWpKV2I5VHRXOHNleFAwOGNobkZfb01qR2tlanp2cHBUT2YtZUVHYzVRSU9wOVVYTlNrdU4xdw?oc=5",
+          "pubDate": "Wed, 02 Dec 2026 17:11:00 GMT"
+        },
+        {
+          "sourceId": "elpaisamerica",
+          "sourceName": "El País América",
+          "region": "LATAM",
+          "title": "Marco Rubio warns of the possibility that the war in Ukraine could spread to other countries",
+          "sentiment": -0.419,
+          "category": "world",
+          "link": "https://elpais.com/internacional/2026-12-02/marco-rubio-alerta-de-la-posibilidad-de-que-la-guerra-en-ucrania-se-extienda-a-otros-paises.html",
+          "pubDate": "Wed, 02 Dec 2026 16:51:19 GMT"
+        },
+        {
+          "sourceId": "dw",
+          "sourceName": "DW News",
+          "region": "EU",
+          "title": "NATO: 'No consensus' on shooting down Russian missiles over Ukraine",
+          "sentiment": -0.25,
+          "category": "world",
+          "link": "https://www.dw.com/en/nato-no-consensus-on-shooting-down-russian-missiles-over-ukraine/live-80113178?maca=en-rss-en-all-1573-rdf",
+          "pubDate": "2026-12-02T16:49:00.000Z"
+        },
+        {
+          "sourceId": "abcau",
+          "sourceName": "ABC News Australia",
+          "region": "APAC",
+          "title": "Rubio warns Ukraine war risks spreading beyond its borders",
+          "sentiment": -0.438,
+          "category": "world",
+          "link": "https://www.abc.net.au/news/2026-12-03/rubio-ukraine-war-spreadng/107454582",
+          "pubDate": "Wed, 02 Dec 2026 15:55:06 +0000"
+        },
+        {
+          "sourceId": "clarin",
+          "sourceName": "Clarín",
+          "region": "LATAM",
+          "title": "Marco Rubio's Warning to Europe: The War in Ukraine Could Spread to NATO Members With 'Almost Unimaginable' Dangers",
+          "sentiment": -0.513,
+          "category": "world",
+          "link": "https://www.clarin.com/mundo/advertencia-marco-rubio-europa-guerra-ucrania-puede-extenderse-miembros-otan-peligros-inimaginables_0_A3Nhjyy4xZ.html",
+          "pubDate": "Wed, 02 Dec 2026 15:24:47 +0000"
+        },
+        {
+          "sourceId": "cnn",
+          "sourceName": "CNN",
+          "region": "NA",
+          "title": "Rubio warns of ‘unimaginable’ dangers of Ukraine war spreading - CNN",
+          "sentiment": -0.438,
+          "category": "world",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSGFhVkRaYWtaeS00MlAzUkd6bHRGb0YtMnNsakFZdzdRUWVGSURTOEFCMmVtQ2pLQThzSXc3XzJXZmUyY28zbUpTTGY1bHNlVDRfYkFUR3hwbWhNeVI5OG5YWUhCWENQOGZVMTFZQ3NYeDJRR2FYVVl4NlFud0xvRW42YnQ?oc=5",
+          "pubDate": "Wed, 02 Dec 2026 14:58:13 GMT"
+        },
+        {
+          "sourceId": "france24",
+          "sourceName": "France 24",
+          "region": "EU",
+          "title": "'No consensus' at NATO talks on Poland shooting down missiles over Ukraine",
+          "sentiment": -0.21,
+          "category": "world",
+          "link": "https://www.france24.com/en/europe/20261202-rubio-warns-ukraine-war-could-spread-beyond-borders-as-poland-seeks-missile-shootdowns-at-nato",
+          "pubDate": "Wed, 02 Dec 2026 14:37:04 GMT"
+        },
+        {
+          "sourceId": "lemonde",
+          "sourceName": "Le Monde",
+          "region": "EU",
+          "title": "Rubio warns of growing threat of Ukraine war expanding",
+          "sentiment": -0.407,
+          "category": "world",
+          "link": "https://www.lemonde.fr/en/international/article/2026/12/02/rubio-warns-of-growing-threat-of-ukraine-war-expanding_6793858_4.html",
+          "pubDate": "Wed, 02 Dec 2026 14:24:17 +0100"
+        },
+        {
+          "sourceId": "cna",
+          "sourceName": "CNA",
+          "region": "APAC",
+          "title": "Rubio warns of growing threat of Russia-Ukraine war spilling over",
+          "sentiment": -0.429,
+          "category": "world",
+          "link": "https://www.channelnewsasia.com/world/rubio-warn-russia-ukraine-war-widen-risks-6599431",
+          "pubDate": "Wed, 02 Dec 2026 20:46:03 +0800"
+        },
+        {
+          "sourceId": "guardian",
+          "sourceName": "The Guardian",
+          "region": "UK",
+          "title": "Risk of Ukraine war spreading to other countries has grown in an alarming way, Rubio says – Europe live",
+          "sentiment": -0.474,
+          "category": "world",
+          "link": "https://www.theguardian.com/world/live/2026/dec/02/nato-mark-rutte-russia-ukraine-us-marc-rubio-france-latvia-poland-europe-latest-updates",
+          "pubDate": "Wed, 02 Dec 2026 10:58:13 GMT"
+        },
+        {
+          "sourceId": "inquirer",
+          "sourceName": "Philippine Daily Inquirer",
+          "region": "APAC",
+          "title": "Rubio warns of growing threat of Ukraine war spilling over",
+          "sentiment": -0.276,
+          "category": "world",
+          "link": "https://globalnation.inquirer.net/351113/rubio-warns-of-growing-threat-of-ukraine-war-spilling-over",
+          "pubDate": "Wed, 02 Dec 2026 18:08:23 +0800"
+        },
+        {
+          "sourceId": "ft",
+          "sourceName": "Financial Times",
+          "region": "UK",
+          "title": "Ukraine war risks ‘metastasising’ into other countries, warns Rubio",
+          "sentiment": -0.551,
+          "category": "world",
+          "link": "https://www.ft.com/content/4c3ddf51-abd8-440d-b9c8-ca0c83740cd3?syn-25a6b1a6=1",
+          "pubDate": "Wed, 02 Dec 2026 09:55:52 GMT"
+        },
+        {
+          "sourceId": "rte",
+          "sourceName": "RTÉ News",
+          "region": "EU",
+          "title": "Rubio to meet with NATO allies in Brussels",
+          "sentiment": -0.21,
+          "category": "world",
+          "link": "https://www.rte.ie/news/2026/1202/1601406-nato-alliance-meeting-brussels/",
+          "pubDate": "Wed, 02 Dec 2026 08:34:09 +0000"
         }
       ]
     },
@@ -3763,6 +4211,182 @@
           "category": "business",
           "link": "https://www.japantimes.co.jp/business/2026/12/04/markets/wall-street-market-never-sleeps/",
           "pubDate": "Fri, 04 Dec 2026 10:32:00 +0900"
+        }
+      ]
+    },
+    {
+      "id": "iran-reports-explosions-and-fires-on-five-tankers-in-strait-of-hormuz",
+      "story": "Iran Reports Explosions and Fires on Five Tankers in Strait of Hormuz",
+      "summary": "Iran’s IRGC reported that five crude oil tankers caught fire after projectile strikes in the Strait of Hormuz on Saturday, with additional reports of three more vessels hit nearby. The escalation prompted an emergency meeting between Iranian and Saudi diplomats in Doha as the U.S. maintains military control of the waterway while denying a formal blockade.",
+      "version": 1,
+      "summarySynthesizedSig": "iran-reports-explosions-and-fires-on-five-tankers-in-strait-of-hormuz|v1|h2",
+      "primaryLocation": {
+        "name": "Strait of Hormuz",
+        "region": "Hormozgan, Iran",
+        "countryIso": "ir",
+        "lat": 26.56,
+        "lon": 56.25,
+        "lng": 56.25,
+        "zoom": 8,
+        "whyHere": "The world's most critical oil chokepoint and the site of the reported multi-vessel projectile attacks."
+      },
+      "briefing": {
+        "whyItMattersLabel": "Why It Matters",
+        "whyItMatters": "The primary lever is the physical closure of the world’s most critical oil chokepoint, through which 20% of global petroleum passes. While Iran uses these strikes to exert leverage over the U.S.-Israeli coalition, the meeting with Saudi Arabia in Doha suggests a desperate attempt to manage the collateral damage to regional economies that are currently trapped between Iranian maritime aggression and U.S. naval counter-measures.",
+        "whatsNextLabel": "What's Next",
+        "whatsNext": "Market analysts are monitoring the 'risk premium' on oil prices, which will likely spike if the IRGC maintains this level of kinetic activity. The next diplomatic threshold is whether the Doha talks result in a joint regional security corridor or if maritime skirmishes intensify."
+      },
+      "lastDevelopedAt": "2026-12-06T01:59:45.000Z",
+      "developmentNote": "Iranian and Saudi foreign ministers meet in Doha; US denies blockade; La Tercera reports three more tankers struck.",
+      "evolutionHistory": [
+        {
+          "version": 1,
+          "type": "initial",
+          "timestamp": "2026-12-05T12:00:11.000Z",
+          "batchConsolidatedAt": "2026-12-06T00:06:19.168Z",
+          "headline": "Iran Reports Explosions and Fires on Five Tankers in Strait of Hormuz",
+          "summary": "Iran's Islamic Revolutionary Guard Corps reported that five crude oil tankers caught fire after being struck by projectiles in the Strait of Hormuz, escalating regional maritime combat and further disrupting global oil shipping traffic.",
+          "outletCount": 6,
+          "note": "Initial cluster formation on the wire"
+        },
+        {
+          "version": 1,
+          "type": "clarification",
+          "timestamp": "2026-12-06T01:59:45.000Z",
+          "batchConsolidatedAt": "2026-12-06T04:09:01.920Z",
+          "headline": "Iran Reports Explosions and Fires on Five Tankers in Strait of Hormuz",
+          "summary": "Iran’s IRGC reported that five crude oil tankers caught fire after projectile strikes in the Strait of Hormuz on Saturday, with additional reports of three more vessels hit nearby. The escalation prompted an emergency meeting between Iranian and Saudi diplomats in Doha as the U.S. maintains military control of the waterway while denying a formal blockade.",
+          "beforeStory": "Iran Reports Explosions and Fires on Five Tankers in Strait of Hormuz",
+          "beforeSummary": "Iran's Islamic Revolutionary Guard Corps reported that five crude oil tankers caught fire after being struck by projectiles in the Strait of Hormuz, escalating regional maritime combat and further disrupting global oil shipping traffic.",
+          "outletCount": 7,
+          "note": "Iranian and Saudi foreign ministers meet in Doha; US denies blockade; La Tercera reports three more tankers struck."
+        }
+      ],
+      "lateralConnections": [
+        {
+          "clusterId": "us-bombs-iranian-minelaying-vessel-as-hormuz-tensions-escalate",
+          "headline": "US Bombs Iranian Minelaying Vessel as Hormuz Tensions Escalate",
+          "howItConnects": "Iran's report of five crude tankers catching fire in the Strait of Hormuz reflects ongoing maritime escalation following U.S. strikes on an Iranian minelaying vessel."
+        },
+        {
+          "clusterId": "oil-rebounds-above-90-as-strait-of-hormuz-attacks-escalate",
+          "headline": "Oil Rebounds Above $90 as Strait of Hormuz Attacks Escalate",
+          "howItConnects": "Iran's report of explosions and fires on five oil tankers in the Strait of Hormuz compounds the maritime disruptions driving global crude prices above $90 per barrel."
+        }
+      ],
+      "domains": [
+        "conflict",
+        "economy",
+        "infrastructure"
+      ],
+      "concepts": [
+        "strait-of-hormuz",
+        "tanker-attacks",
+        "oil-prices",
+        "maritime-security"
+      ],
+      "entities": [
+        "IRGC",
+        "Strait of Hormuz"
+      ],
+      "temporalKind": "developing_arc",
+      "eventDate": "2026-12-05",
+      "eventTime": {
+        "startDate": "2026-12-05",
+        "endDate": null,
+        "timeOfDay": null,
+        "precision": "day",
+        "label": "Sat Dec 5, 2026",
+        "sourceBacked": true,
+        "clarifiedAt": null
+      },
+      "eventTimeLabel": "Sat Dec 5, 2026",
+      "topic": "world",
+      "imageUrl": "https://static-cdn.toi-media.com/www/uploads/2026/12/AP26337589460780-e1796519681160-1024x640.jpg",
+      "averageSentiment": -0.26,
+      "eventBase": -0.25,
+      "significanceScore": -0.471,
+      "sentimentSpread": 0.34,
+      "outletCount": 7,
+      "regionsCovered": [
+        "LATAM",
+        "EU",
+        "ME",
+        "APAC",
+        "GLOBAL"
+      ],
+      "firstSeenAt": "2026-12-05T12:00:11.000Z",
+      "latestUpdateAt": "2026-12-06T04:45:26.000Z",
+      "coverage": [
+        {
+          "sourceId": "ap",
+          "sourceName": "Associated Press",
+          "region": "GLOBAL",
+          "title": "Strait of Hormuz - AP News",
+          "sentiment": -0.174,
+          "category": "world",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBlVXpqWmtzbXMtZ2s4UUNsVEZvUnNvUFNoRWNVei1nVkhsZGtmVDd3ajJTaUJoYmRsbHZDM1hoaGlVV25VVDNsTDdhOW9aVUdV?oc=5",
+          "pubDate": "Sun, 06 Dec 2026 04:45:26 GMT"
+        },
+        {
+          "sourceId": "timesofisrael",
+          "sourceName": "The Times of Israel",
+          "region": "ME",
+          "title": "Iran claims 5 oil tankers exploded trying to cross Hormuz as Araghchi meets Saudi FM",
+          "sentiment": -0.328,
+          "category": "world",
+          "link": "https://www.timesofisrael.com/iran-claims-5-oil-tankers-exploded-trying-to-cross-hormuz-as-araghchi-meets-saudi-fm/",
+          "pubDate": "Sun, 06 Dec 2026 01:59:45 +0000"
+        },
+        {
+          "sourceId": "aljazeera",
+          "sourceName": "Al Jazeera",
+          "region": "ME",
+          "title": "Iran war live: IRGC says 5 tankers on fire; Hezbollah protests in Beirut",
+          "sentiment": -0.412,
+          "category": "world",
+          "link": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+          "pubDate": "Sun, 06 Dec 2026 00:00:00 +0000"
+        },
+        {
+          "sourceId": "eleconomista",
+          "sourceName": "El Economista",
+          "region": "LATAM",
+          "title": "Iran reports explosions on five oil tankers in the Strait of Hormuz",
+          "sentiment": -0.264,
+          "category": "world",
+          "link": "https://www.eleconomista.com.mx/internacionales/iran-informa-explosiones-cinco-petroleros-ormuz-20261205-847499.html",
+          "pubDate": "Sat, 05 Dec 2026 16:48:57 -0600"
+        },
+        {
+          "sourceId": "dw",
+          "sourceName": "DW News",
+          "region": "EU",
+          "title": "Iran says 5 tankers 'struck by explosions' in Strait of Hormuz",
+          "sentiment": -0.342,
+          "category": "world",
+          "link": "https://www.dw.com/en/iran-says-5-tankers-struck-by-explosions-in-strait-of-hormuz/a-80151330?maca=en-rss-en-all-1573-rdf",
+          "pubDate": "2026-12-05T22:20:00.000Z"
+        },
+        {
+          "sourceId": "latercera",
+          "sourceName": "La Tercera",
+          "region": "LATAM",
+          "title": "Three tankers hit by projectiles near the Strait of Hormuz",
+          "sentiment": -0.234,
+          "category": "world",
+          "link": "https://www.latercera.com/mundo/noticia/tres-barcos-cisterna-son-alcanzados-por-proyectiles-cerca-del-estrecho-de-ormuz/",
+          "pubDate": "Sat, 05 Dec 2026 16:06:13 +0000"
+        },
+        {
+          "sourceId": "scmp",
+          "sourceName": "South China Morning Post",
+          "region": "APAC",
+          "title": "A Chinese captain’s guide for cargo ships navigating the Strait of Hormuz",
+          "sentiment": -0.072,
+          "category": "business",
+          "link": "https://www.scmp.com/news/china/science/article/3376835/chinese-captains-guide-cargo-ships-navigating-strait-hormuz",
+          "pubDate": "Sat, 05 Dec 2026 12:00:11 +0000"
         }
       ]
     },
@@ -7777,182 +8401,6 @@
           "category": "technology",
           "link": "https://www.abc.net.au/news/2026-12-01/anthropic-found-way-to-crack-encryption-that-protects-internet/107446598",
           "pubDate": "Tue, 01 Dec 2026 03:01:05 +0000"
-        }
-      ]
-    },
-    {
-      "id": "iran-reports-explosions-and-fires-on-five-tankers-in-strait-of-hormuz",
-      "story": "Iran Reports Explosions and Fires on Five Tankers in Strait of Hormuz",
-      "summary": "Iran’s IRGC reported that five crude oil tankers caught fire after projectile strikes in the Strait of Hormuz on Saturday, with additional reports of three more vessels hit nearby. The escalation prompted an emergency meeting between Iranian and Saudi diplomats in Doha as the U.S. maintains military control of the waterway while denying a formal blockade.",
-      "version": 1,
-      "summarySynthesizedSig": "iran-reports-explosions-and-fires-on-five-tankers-in-strait-of-hormuz|v1|h2",
-      "primaryLocation": {
-        "name": "Strait of Hormuz",
-        "region": "Hormozgan, Iran",
-        "countryIso": "ir",
-        "lat": 26.56,
-        "lon": 56.25,
-        "lng": 56.25,
-        "zoom": 8,
-        "whyHere": "The world's most critical oil chokepoint and the site of the reported multi-vessel projectile attacks."
-      },
-      "briefing": {
-        "whyItMattersLabel": "Why It Matters",
-        "whyItMatters": "The primary lever is the physical closure of the world’s most critical oil chokepoint, through which 20% of global petroleum passes. While Iran uses these strikes to exert leverage over the U.S.-Israeli coalition, the meeting with Saudi Arabia in Doha suggests a desperate attempt to manage the collateral damage to regional economies that are currently trapped between Iranian maritime aggression and U.S. naval counter-measures.",
-        "whatsNextLabel": "What's Next",
-        "whatsNext": "Market analysts are monitoring the 'risk premium' on oil prices, which will likely spike if the IRGC maintains this level of kinetic activity. The next diplomatic threshold is whether the Doha talks result in a joint regional security corridor or if maritime skirmishes intensify."
-      },
-      "lastDevelopedAt": "2026-12-06T01:59:45.000Z",
-      "developmentNote": "Iranian and Saudi foreign ministers meet in Doha; US denies blockade; La Tercera reports three more tankers struck.",
-      "evolutionHistory": [
-        {
-          "version": 1,
-          "type": "initial",
-          "timestamp": "2026-12-05T12:00:11.000Z",
-          "batchConsolidatedAt": "2026-12-06T00:06:19.168Z",
-          "headline": "Iran Reports Explosions and Fires on Five Tankers in Strait of Hormuz",
-          "summary": "Iran's Islamic Revolutionary Guard Corps reported that five crude oil tankers caught fire after being struck by projectiles in the Strait of Hormuz, escalating regional maritime combat and further disrupting global oil shipping traffic.",
-          "outletCount": 6,
-          "note": "Initial cluster formation on the wire"
-        },
-        {
-          "version": 1,
-          "type": "clarification",
-          "timestamp": "2026-12-06T01:59:45.000Z",
-          "batchConsolidatedAt": "2026-12-06T04:09:01.920Z",
-          "headline": "Iran Reports Explosions and Fires on Five Tankers in Strait of Hormuz",
-          "summary": "Iran’s IRGC reported that five crude oil tankers caught fire after projectile strikes in the Strait of Hormuz on Saturday, with additional reports of three more vessels hit nearby. The escalation prompted an emergency meeting between Iranian and Saudi diplomats in Doha as the U.S. maintains military control of the waterway while denying a formal blockade.",
-          "beforeStory": "Iran Reports Explosions and Fires on Five Tankers in Strait of Hormuz",
-          "beforeSummary": "Iran's Islamic Revolutionary Guard Corps reported that five crude oil tankers caught fire after being struck by projectiles in the Strait of Hormuz, escalating regional maritime combat and further disrupting global oil shipping traffic.",
-          "outletCount": 7,
-          "note": "Iranian and Saudi foreign ministers meet in Doha; US denies blockade; La Tercera reports three more tankers struck."
-        }
-      ],
-      "lateralConnections": [
-        {
-          "clusterId": "us-bombs-iranian-minelaying-vessel-as-hormuz-tensions-escalate",
-          "headline": "US Bombs Iranian Minelaying Vessel as Hormuz Tensions Escalate",
-          "howItConnects": "Iran's report of five crude tankers catching fire in the Strait of Hormuz reflects ongoing maritime escalation following U.S. strikes on an Iranian minelaying vessel."
-        },
-        {
-          "clusterId": "oil-rebounds-above-90-as-strait-of-hormuz-attacks-escalate",
-          "headline": "Oil Rebounds Above $90 as Strait of Hormuz Attacks Escalate",
-          "howItConnects": "Iran's report of explosions and fires on five oil tankers in the Strait of Hormuz compounds the maritime disruptions driving global crude prices above $90 per barrel."
-        }
-      ],
-      "domains": [
-        "conflict",
-        "economy",
-        "infrastructure"
-      ],
-      "concepts": [
-        "strait-of-hormuz",
-        "tanker-attacks",
-        "oil-prices",
-        "maritime-security"
-      ],
-      "entities": [
-        "IRGC",
-        "Strait of Hormuz"
-      ],
-      "temporalKind": "developing_arc",
-      "eventDate": "2026-12-05",
-      "eventTime": {
-        "startDate": "2026-12-05",
-        "endDate": null,
-        "timeOfDay": null,
-        "precision": "day",
-        "label": "Sat Dec 5, 2026",
-        "sourceBacked": true,
-        "clarifiedAt": null
-      },
-      "eventTimeLabel": "Sat Dec 5, 2026",
-      "topic": "world",
-      "imageUrl": "https://static-cdn.toi-media.com/www/uploads/2026/12/AP26337589460780-e1796519681160-1024x640.jpg",
-      "averageSentiment": -0.26,
-      "eventBase": -0.25,
-      "significanceScore": -0.471,
-      "sentimentSpread": 0.34,
-      "outletCount": 7,
-      "regionsCovered": [
-        "LATAM",
-        "EU",
-        "ME",
-        "APAC",
-        "GLOBAL"
-      ],
-      "firstSeenAt": "2026-12-05T12:00:11.000Z",
-      "latestUpdateAt": "2026-12-06T01:59:45.000Z",
-      "coverage": [
-        {
-          "sourceId": "timesofisrael",
-          "sourceName": "The Times of Israel",
-          "region": "ME",
-          "title": "Iran claims 5 oil tankers exploded trying to cross Hormuz as Araghchi meets Saudi FM",
-          "sentiment": -0.328,
-          "category": "world",
-          "link": "https://www.timesofisrael.com/iran-claims-5-oil-tankers-exploded-trying-to-cross-hormuz-as-araghchi-meets-saudi-fm/",
-          "pubDate": "Sun, 06 Dec 2026 01:59:45 +0000"
-        },
-        {
-          "sourceId": "aljazeera",
-          "sourceName": "Al Jazeera",
-          "region": "ME",
-          "title": "Iran war live: IRGC says 5 tankers on fire; Hezbollah protests in Beirut",
-          "sentiment": -0.412,
-          "category": "world",
-          "link": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
-          "pubDate": "Sun, 06 Dec 2026 00:00:00 +0000"
-        },
-        {
-          "sourceId": "ap",
-          "sourceName": "Associated Press",
-          "region": "GLOBAL",
-          "title": "Strait of Hormuz - AP News",
-          "sentiment": -0.174,
-          "category": "world",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBlVXpqWmtzbXMtZ2s4UUNsVEZvUnNvUFNoRWNVei1nVkhsZGtmVDd3ajJTaUJoYmRsbHZDM1hoaGlVV25VVDNsTDdhOW9aVUdV?oc=5",
-          "pubDate": "Sat, 05 Dec 2026 23:28:43 GMT"
-        },
-        {
-          "sourceId": "eleconomista",
-          "sourceName": "El Economista",
-          "region": "LATAM",
-          "title": "Iran reports explosions on five oil tankers in the Strait of Hormuz",
-          "sentiment": -0.264,
-          "category": "world",
-          "link": "https://www.eleconomista.com.mx/internacionales/iran-informa-explosiones-cinco-petroleros-ormuz-20261205-847499.html",
-          "pubDate": "Sat, 05 Dec 2026 16:48:57 -0600"
-        },
-        {
-          "sourceId": "dw",
-          "sourceName": "DW News",
-          "region": "EU",
-          "title": "Iran says 5 tankers 'struck by explosions' in Strait of Hormuz",
-          "sentiment": -0.342,
-          "category": "world",
-          "link": "https://www.dw.com/en/iran-says-5-tankers-struck-by-explosions-in-strait-of-hormuz/a-80151330?maca=en-rss-en-all-1573-rdf",
-          "pubDate": "2026-12-05T22:20:00.000Z"
-        },
-        {
-          "sourceId": "latercera",
-          "sourceName": "La Tercera",
-          "region": "LATAM",
-          "title": "Three tankers hit by projectiles near the Strait of Hormuz",
-          "sentiment": -0.234,
-          "category": "world",
-          "link": "https://www.latercera.com/mundo/noticia/tres-barcos-cisterna-son-alcanzados-por-proyectiles-cerca-del-estrecho-de-ormuz/",
-          "pubDate": "Sat, 05 Dec 2026 16:06:13 +0000"
-        },
-        {
-          "sourceId": "scmp",
-          "sourceName": "South China Morning Post",
-          "region": "APAC",
-          "title": "A Chinese captain’s guide for cargo ships navigating the Strait of Hormuz",
-          "sentiment": -0.072,
-          "category": "business",
-          "link": "https://www.scmp.com/news/china/science/article/3376835/chinese-captains-guide-cargo-ships-navigating-strait-hormuz",
-          "pubDate": "Sat, 05 Dec 2026 12:00:11 +0000"
         }
       ]
     },
@@ -12745,359 +13193,6 @@
       ]
     },
     {
-      "id": "nato-foreign-ministers-meet-in-brussels-amid-ukraine-escalation-warnings",
-      "story": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
-      "summary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that Russian hybrid attacks are spreading into alliance territory and Poland accused Moscow of sending saboteurs. While the 32-member bloc failed to reach consensus on intercepting Russian missiles over Ukrainian airspace, NATO Chief Mark Rutte stated allies are working around the clock to deliver Patriot PAC-2 and PAC-3 air defense missiles.",
-      "version": 1,
-      "summarySynthesizedSig": "nato-foreign-ministers-meet-in-brussels-amid-ukraine-escalation-warnings|v1|h4",
-      "primaryLocation": {
-        "name": "NATO Headquarters, Brussels",
-        "region": "Brussels-Capital Region, Belgium",
-        "countryIso": "be",
-        "lat": 50.8797,
-        "lon": 4.4258,
-        "lng": 4.4258,
-        "zoom": 12,
-        "whyHere": "NATO foreign ministers gathered at the alliance headquarters in Brussels for emergency strategic talks."
-      },
-      "briefing": {
-        "whyItMattersLabel": "Why It Matters",
-        "whyItMatters": "The division over air-defense engagement rules exposes structural friction within NATO as frontline eastern members push for direct interception of Russian airborne threats. While Poland demands collective protection against incursions, Washington and Western European powers fear that engaging missiles inside Ukrainian airspace risks direct military escalation with Moscow. Meanwhile, critical shortages of Patriot interceptors constrain the alliance's practical capacity to shield both Ukrainian infrastructure and border regions.",
-        "whatsNextLabel": "What's Next",
-        "whatsNext": "Defense ministers will convene to finalize practical logistics for expedited Patriot PAC-2 and PAC-3 missile deliveries to Kyiv. The primary bottleneck remains whether allies can secure sufficient inventory reserves without compromising their own national defense mandates."
-      },
-      "lastDevelopedAt": "2026-12-02T21:51:57.000Z",
-      "developmentNote": "Poland accuses Russia of sending 'death squads'; Rutte says allies working 'hour to hour' on Patriot missiles",
-      "evolvedFromIds": [
-        "us-state-secretary-marco-rubio-warns-of-ukraine-war-spillover"
-      ],
-      "evolutionHistory": [
-        {
-          "version": 1,
-          "type": "initial",
-          "timestamp": "2026-12-02T07:47:00.000Z",
-          "batchConsolidatedAt": "2026-12-02T09:31:17.524Z",
-          "headline": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
-          "summary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that the Russia-Ukraine war faces growing risks of spreading into alliance territory. The summit featured debate over alliance defense funding, Russian hybrid provocations, and potential U.S. troop adjustments in Europe.",
-          "outletCount": 12,
-          "note": "Initial cluster formation on the wire"
-        },
-        {
-          "version": 1,
-          "type": "clarification",
-          "timestamp": "2026-12-02T18:11:48.000Z",
-          "batchConsolidatedAt": "2026-12-02T18:19:59.345Z",
-          "headline": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
-          "summary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that Russian strikes are 'metastasizing' into alliance territory. While NATO chief Mark Rutte condemned Moscow's campaign of sabotage and hybrid attacks, the alliance failed to reach a consensus on Poland’s proposal to shoot down Russian missiles over Ukrainian airspace.",
-          "beforeStory": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
-          "beforeSummary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that the Russia-Ukraine war faces growing risks of spreading into alliance territory. The summit featured debate over alliance defense funding, Russian hybrid provocations, and potential U.S. troop adjustments in Europe.",
-          "outletCount": 16,
-          "note": "NATO allies lack consensus on Poland's missile shootdown push; Rutte condemns 'reckless' Russia"
-        },
-        {
-          "version": 1,
-          "type": "clarification",
-          "timestamp": "2026-12-02T18:12:48.000Z",
-          "batchConsolidatedAt": "2026-12-02T18:50:57.781Z",
-          "headline": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
-          "summary": "NATO foreign ministers gathered in Brussels as U.S. Secretary of State Marco Rubio warned that Russian hybrid attacks are 'metastasizing' into alliance territory. While NATO chief Mark Rutte condemned Moscow's sabotage campaign, the 32-member bloc failed to reach a consensus on Poland’s proposal to intercept Russian missiles over Ukrainian airspace.",
-          "beforeStory": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
-          "beforeSummary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that Russian strikes are 'metastasizing' into alliance territory. While NATO chief Mark Rutte condemned Moscow's campaign of sabotage and hybrid attacks, the alliance failed to reach a consensus on Poland’s proposal to shoot down Russian missiles over Ukrainian airspace.",
-          "outletCount": 18,
-          "note": "Rubio warns at Brussels meeting that Democratic effort to defund Iran operations endangers U.S. troops"
-        },
-        {
-          "version": 1,
-          "type": "clarification",
-          "timestamp": "2026-12-02T21:51:57.000Z",
-          "batchConsolidatedAt": "2026-12-02T23:34:30.310Z",
-          "headline": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
-          "summary": "NATO foreign ministers met in Brussels as U.S. Secretary of State Marco Rubio warned that Russian hybrid attacks are spreading into alliance territory and Poland accused Moscow of sending saboteurs. While the 32-member bloc failed to reach consensus on intercepting Russian missiles over Ukrainian airspace, NATO Chief Mark Rutte stated allies are working around the clock to deliver Patriot PAC-2 and PAC-3 air defense missiles.",
-          "beforeStory": "NATO Foreign Ministers Meet in Brussels Amid Ukraine Escalation Warnings",
-          "beforeSummary": "NATO foreign ministers gathered in Brussels as U.S. Secretary of State Marco Rubio warned that Russian hybrid attacks are 'metastasizing' into alliance territory. While NATO chief Mark Rutte condemned Moscow's sabotage campaign, the 32-member bloc failed to reach a consensus on Poland’s proposal to intercept Russian missiles over Ukrainian airspace.",
-          "outletCount": 20,
-          "note": "Poland accuses Russia of sending 'death squads'; Rutte says allies working 'hour to hour' on Patriot missiles"
-        }
-      ],
-      "lateralConnections": [
-        {
-          "clusterId": "volodymyr-zelenskyy-meets-top-us-commander-in-kyiv",
-          "headline": "Volodymyr Zelenskyy Meets Top US Commander in Kyiv",
-          "howItConnects": "NATO foreign ministers meeting in Brussels amid Ukraine escalation warnings connects to President Volodymyr Zelenskyy meeting top U.S. commander Alexus Grynkewich in Kyiv over security guarantees."
-        },
-        {
-          "clusterId": "jared-kushner-reports-progress-in-ukraine-peace-talks",
-          "headline": "Jared Kushner Reports Progress in Ukraine Peace Talks",
-          "howItConnects": "U.S. envoy Jared Kushner's upbeat Senate briefing on Ukraine peace talks contrasts with Secretary of State Marco Rubio's warning at the NATO foreign ministers summit in Brussels about the war's spillover risks."
-        },
-        {
-          "clusterId": "russian-strikes-hit-central-kyiv-damaging-german-embassy-and-killing-17",
-          "headline": "Russian Strikes Hit Central Kyiv, Damaging German Embassy and Killing 17",
-          "howItConnects": "Lethal Russian strikes damaging the German embassy in Kyiv directly prompted urgent NATO ministerial deliberations over border air defense intercepts."
-        },
-        {
-          "clusterId": "estonia-prepares-border-closure-with-russia",
-          "headline": "Estonia Prepares Border Closure With Russia",
-          "howItConnects": "Estonia's complete border closure over Russian hybrid sabotage fed directly into NATO ministerial warnings concerning Russian incursions into alliance territory."
-        }
-      ],
-      "domains": [
-        "conflict",
-        "governance"
-      ],
-      "concepts": [
-        "nato",
-        "ukraine-war",
-        "diplomacy"
-      ],
-      "entities": [
-        "Marco Rubio",
-        "NATO"
-      ],
-      "temporalKind": "developing_arc",
-      "eventDate": "2026-12-02",
-      "eventTime": {
-        "startDate": "2026-12-02",
-        "endDate": null,
-        "timeOfDay": null,
-        "precision": "day",
-        "label": "Dec 2, 2026",
-        "sourceBacked": true,
-        "clarifiedAt": null
-      },
-      "eventTimeLabel": "Dec 2, 2026",
-      "topic": "world",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79a5/live/689335c0-ee6d-11f1-b90e-97940d1d4fba.jpg",
-      "averageSentiment": -0.35,
-      "eventBase": -0.318,
-      "significanceScore": -0.6,
-      "sentimentSpread": 0.42,
-      "outletCount": 21,
-      "regionsCovered": [
-        "NA",
-        "LATAM",
-        "UK",
-        "EU",
-        "ME",
-        "APAC",
-        "GLOBAL"
-      ],
-      "firstSeenAt": "2026-12-02T07:34:10.000Z",
-      "latestUpdateAt": "2026-12-05T22:22:17.000Z",
-      "coverage": [
-        {
-          "sourceId": "wsj",
-          "sourceName": "Wall Street Journal",
-          "region": "NA",
-          "title": "NATO Split on Countering Russian Hybrid Attacks as War Creeps Toward Its Borders - WSJ",
-          "sentiment": -0.273,
-          "category": "world",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaHRYd0hWc3FwdkQyRzBUX0xJUTdpaDNfSHRaWGc4MERWVS1fXzJoTzFuc0tQSGpjaUExcF82Mk1jRHdVcW1tQlAtZjFqNHN6Y3FWZnZKclNMNlhvUE5NbU5GRDJDZlFuSGZNY0JieUVpNEM0bUNDUGZzVFduYlMxbUk1cXlaWllhX0NQb2pwQXIzTEZaRzhWS0Nob21VZVJCYXpJakg0YklRSnRaOGhNckF4SWRTaV9CTnBDaDVUSQ?oc=5",
-          "pubDate": "Sat, 05 Dec 2026 22:22:17 GMT"
-        },
-        {
-          "sourceId": "bbc",
-          "sourceName": "BBC News",
-          "region": "UK",
-          "title": "Rubio warns Ukraine war risks spreading into other countries",
-          "sentiment": -0.438,
-          "category": "world",
-          "link": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Wed, 02 Dec 2026 23:41:16 GMT"
-        },
-        {
-          "sourceId": "latercera",
-          "sourceName": "La Tercera",
-          "region": "LATAM",
-          "title": "U.S. warns of possible extension of Ukraine war to Europe as border countries fortify frontiers",
-          "sentiment": -0.298,
-          "category": "world",
-          "link": "https://www.latercera.com/mundo/noticia/eeuu-alerta-ante-posible-extension-de-la-guerra-de-ucrania-a-europa-mientras-paises-fronterizos-con-rusia-blindan-fronteras/",
-          "pubDate": "Wed, 02 Dec 2026 23:30:51 +0000"
-        },
-        {
-          "sourceId": "fox",
-          "sourceName": "Fox News",
-          "region": "NA",
-          "title": "Russia ‘death squad’ claims put NATO allies on alert as Rubio sounds alarm over Ukraine war",
-          "sentiment": -0.135,
-          "category": "world",
-          "link": "https://www.foxnews.com/world/russian-death-squad-claims-put-nato-allies-high-alert-rubio-issues-stark-warning",
-          "pubDate": "Wed, 02 Dec 2026 16:51:57 -0500"
-        },
-        {
-          "sourceId": "aljazeera",
-          "sourceName": "Al Jazeera",
-          "region": "ME",
-          "title": "Rubio: Russia-Ukraine war could spread across the globe",
-          "sentiment": -0.307,
-          "category": "world",
-          "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/rubio-russia-ukraine-war-could-spread-across-the-globe?traffic_source=rss",
-          "pubDate": "Wed, 02 Dec 2026 20:37:33 +0000"
-        },
-        {
-          "sourceId": "nzz",
-          "sourceName": "Neue Zürcher Zeitung",
-          "region": "EU",
-          "title": "US Secretary of State Rubio warns against 'metastasis' of war – but considers Polish interceptions over Ukraine harmless",
-          "sentiment": -0.246,
-          "category": "world",
-          "link": "https://www.nzz.ch/international/us-aussenminister-rubio-warnt-vor-metastasierung-des-krieges-polnische-abschuesse-ueber-der-ukraine-erachtet-er-aber-als-unbedenklich-ld.10080717",
-          "pubDate": "Wed, 02 Dec 2026 20:06:58 GMT"
-        },
-        {
-          "sourceId": "pravdaua",
-          "sourceName": "Ukrainska Pravda",
-          "region": "EU",
-          "title": "\"Basically from hour to hour\": Rutte on NATO's work to supply missiles for Ukraine's Patriots",
-          "sentiment": -0.32,
-          "category": "world",
-          "link": "https://www.pravda.com.ua/eng/news/2026/12/02/8065728/",
-          "pubDate": "Wed, 02 Dec 2026 20:09:00 +0200"
-        },
-        {
-          "sourceId": "reuters",
-          "sourceName": "Reuters",
-          "region": "GLOBAL",
-          "title": "Rubio warns of Russia-Ukraine war spillover with 'unimaginable' dangers - Reuters",
-          "sentiment": -0.416,
-          "category": "world",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSm1pZktKV1lNMDBzcTdRNFBvLW1IVnNsaEE0V1BQb3lad00xeGRsQS00Nl8zT212NFRHLXFBcW5hSzJiUGJmemFGbU52ZDZPWmNTcmRZMEdBamlWdXJHU1pYN3FuRS0yWEsxaUduR3l6MmZxZlV0SS1YNDlxd0dyY253cDN5eHY3S1FNMS1WVFdQLTF4M0x6dDdnSkIzNEN6NTMzdzdDalBNVDNpaTJNNnBxemZDUQ?oc=5",
-          "pubDate": "Wed, 02 Dec 2026 17:37:28 GMT"
-        },
-        {
-          "sourceId": "ap",
-          "sourceName": "Associated Press",
-          "region": "GLOBAL",
-          "title": "Rubio warns against widening the Ukraine war as Poland seeks missile shootdowns at NATO - AP News",
-          "sentiment": -0.253,
-          "category": "politics",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOFM0NExsd29HS0dpaGpjNFFGN242T3lIZDZnb3RJVy1zMEhfcExKMG9HNHlNRm4tUmhybUtXeW5LOERnZlVVOGp0UUZVUjcxRHlqMUNlTzMxaTZ5ZWVOTVFRTlAxTWxSSXk5LVg5ZnRuM1BZNWpKV2I5VHRXOHNleFAwOGNobkZfb01qR2tlanp2cHBUT2YtZUVHYzVRSU9wOVVYTlNrdU4xdw?oc=5",
-          "pubDate": "Wed, 02 Dec 2026 17:11:00 GMT"
-        },
-        {
-          "sourceId": "elpaisamerica",
-          "sourceName": "El País América",
-          "region": "LATAM",
-          "title": "Marco Rubio warns of the possibility that the war in Ukraine could spread to other countries",
-          "sentiment": -0.419,
-          "category": "world",
-          "link": "https://elpais.com/internacional/2026-12-02/marco-rubio-alerta-de-la-posibilidad-de-que-la-guerra-en-ucrania-se-extienda-a-otros-paises.html",
-          "pubDate": "Wed, 02 Dec 2026 16:51:19 GMT"
-        },
-        {
-          "sourceId": "dw",
-          "sourceName": "DW News",
-          "region": "EU",
-          "title": "NATO: 'No consensus' on shooting down Russian missiles over Ukraine",
-          "sentiment": -0.25,
-          "category": "world",
-          "link": "https://www.dw.com/en/nato-no-consensus-on-shooting-down-russian-missiles-over-ukraine/live-80113178?maca=en-rss-en-all-1573-rdf",
-          "pubDate": "2026-12-02T16:49:00.000Z"
-        },
-        {
-          "sourceId": "abcau",
-          "sourceName": "ABC News Australia",
-          "region": "APAC",
-          "title": "Rubio warns Ukraine war risks spreading beyond its borders",
-          "sentiment": -0.438,
-          "category": "world",
-          "link": "https://www.abc.net.au/news/2026-12-03/rubio-ukraine-war-spreadng/107454582",
-          "pubDate": "Wed, 02 Dec 2026 15:55:06 +0000"
-        },
-        {
-          "sourceId": "clarin",
-          "sourceName": "Clarín",
-          "region": "LATAM",
-          "title": "Marco Rubio's Warning to Europe: The War in Ukraine Could Spread to NATO Members With 'Almost Unimaginable' Dangers",
-          "sentiment": -0.513,
-          "category": "world",
-          "link": "https://www.clarin.com/mundo/advertencia-marco-rubio-europa-guerra-ucrania-puede-extenderse-miembros-otan-peligros-inimaginables_0_A3Nhjyy4xZ.html",
-          "pubDate": "Wed, 02 Dec 2026 15:24:47 +0000"
-        },
-        {
-          "sourceId": "cnn",
-          "sourceName": "CNN",
-          "region": "NA",
-          "title": "Rubio warns of ‘unimaginable’ dangers of Ukraine war spreading - CNN",
-          "sentiment": -0.438,
-          "category": "world",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSGFhVkRaYWtaeS00MlAzUkd6bHRGb0YtMnNsakFZdzdRUWVGSURTOEFCMmVtQ2pLQThzSXc3XzJXZmUyY28zbUpTTGY1bHNlVDRfYkFUR3hwbWhNeVI5OG5YWUhCWENQOGZVMTFZQ3NYeDJRR2FYVVl4NlFud0xvRW42YnQ?oc=5",
-          "pubDate": "Wed, 02 Dec 2026 14:58:13 GMT"
-        },
-        {
-          "sourceId": "france24",
-          "sourceName": "France 24",
-          "region": "EU",
-          "title": "'No consensus' at NATO talks on Poland shooting down missiles over Ukraine",
-          "sentiment": -0.21,
-          "category": "world",
-          "link": "https://www.france24.com/en/europe/20261202-rubio-warns-ukraine-war-could-spread-beyond-borders-as-poland-seeks-missile-shootdowns-at-nato",
-          "pubDate": "Wed, 02 Dec 2026 14:37:04 GMT"
-        },
-        {
-          "sourceId": "lemonde",
-          "sourceName": "Le Monde",
-          "region": "EU",
-          "title": "Rubio warns of growing threat of Ukraine war expanding",
-          "sentiment": -0.407,
-          "category": "world",
-          "link": "https://www.lemonde.fr/en/international/article/2026/12/02/rubio-warns-of-growing-threat-of-ukraine-war-expanding_6793858_4.html",
-          "pubDate": "Wed, 02 Dec 2026 14:24:17 +0100"
-        },
-        {
-          "sourceId": "cna",
-          "sourceName": "CNA",
-          "region": "APAC",
-          "title": "Rubio warns of growing threat of Russia-Ukraine war spilling over",
-          "sentiment": -0.429,
-          "category": "world",
-          "link": "https://www.channelnewsasia.com/world/rubio-warn-russia-ukraine-war-widen-risks-6599431",
-          "pubDate": "Wed, 02 Dec 2026 20:46:03 +0800"
-        },
-        {
-          "sourceId": "guardian",
-          "sourceName": "The Guardian",
-          "region": "UK",
-          "title": "Risk of Ukraine war spreading to other countries has grown in an alarming way, Rubio says – Europe live",
-          "sentiment": -0.474,
-          "category": "world",
-          "link": "https://www.theguardian.com/world/live/2026/dec/02/nato-mark-rutte-russia-ukraine-us-marc-rubio-france-latvia-poland-europe-latest-updates",
-          "pubDate": "Wed, 02 Dec 2026 10:58:13 GMT"
-        },
-        {
-          "sourceId": "inquirer",
-          "sourceName": "Philippine Daily Inquirer",
-          "region": "APAC",
-          "title": "Rubio warns of growing threat of Ukraine war spilling over",
-          "sentiment": -0.276,
-          "category": "world",
-          "link": "https://globalnation.inquirer.net/351113/rubio-warns-of-growing-threat-of-ukraine-war-spilling-over",
-          "pubDate": "Wed, 02 Dec 2026 18:08:23 +0800"
-        },
-        {
-          "sourceId": "ft",
-          "sourceName": "Financial Times",
-          "region": "UK",
-          "title": "Ukraine war risks ‘metastasising’ into other countries, warns Rubio",
-          "sentiment": -0.551,
-          "category": "world",
-          "link": "https://www.ft.com/content/4c3ddf51-abd8-440d-b9c8-ca0c83740cd3?syn-25a6b1a6=1",
-          "pubDate": "Wed, 02 Dec 2026 09:55:52 GMT"
-        },
-        {
-          "sourceId": "rte",
-          "sourceName": "RTÉ News",
-          "region": "EU",
-          "title": "Rubio to meet with NATO allies in Brussels",
-          "sentiment": -0.21,
-          "category": "world",
-          "link": "https://www.rte.ie/news/2026/1202/1601406-nato-alliance-meeting-brussels/",
-          "pubDate": "Wed, 02 Dec 2026 08:34:09 +0000"
-        }
-      ]
-    },
-    {
       "id": "king-charles-iii-and-queen-camilla-unveil-2026-christmas-card",
       "story": "King Charles III and Queen Camilla Unveil 2026 Christmas Card",
       "summary": "Buckingham Palace released King Charles III and Queen Camilla’s official 2026 Christmas card, featuring a photograph of the royal couple waving from the palace balcony during the Trooping the Colour ceremony.",
@@ -13598,101 +13693,6 @@
           "category": "politics",
           "link": "https://www.smh.com.au/politics/federal/how-the-demographic-wall-crumbled-and-the-libs-became-the-party-of-multicultural-australia-20261206-p61jml.html?ref=rss&utm_medium=rss&utm_source=rss_politics_federal",
           "pubDate": "Sun, 06 Dec 2026 05:00:00 +1100"
-        }
-      ]
-    },
-    {
-      "id": "jennifer-hudson-performs-at-vatican-christmas-concert",
-      "story": "Jennifer Hudson Performs at Vatican Christmas Concert",
-      "summary": "EGOT-winning entertainer Jennifer Hudson performed for Pope Leo XIV and thousands of guests at the Paul VI Audience Hall on December 5, 2026. Headlining the annual festive event, Hudson performed Aretha Franklin classics like \"Respect\" for an audience that included invited underprivileged residents from the Rome area.",
-      "version": 1,
-      "summarySynthesizedSig": "jennifer-hudson-performs-at-vatican-christmas-concert|v1|h1",
-      "primaryLocation": {
-        "name": "Paul VI Audience Hall, Vatican City",
-        "region": "Vatican City",
-        "countryIso": "va",
-        "lat": 41.9009,
-        "lon": 12.4536,
-        "lng": 12.4536,
-        "zoom": 15,
-        "whyHere": "The Paul VI Audience Hall was the specific venue where Jennifer Hudson performed the annual Christmas concert for the Pope."
-      },
-      "briefing": {
-        "whyItMattersLabel": "The Context",
-        "whyItMatters": "The annual Vatican Christmas concert serves as a high-profile diplomatic and charitable bridge between the Holy See and global popular culture. By inviting Hudson to perform Soul classics for an audience of Rome’s underprivileged, the Vatican continues its effort to soften its formal image through inclusive, accessible programming that bypasses traditional liturgical music for secular anthems of empowerment and dignity.",
-        "whatsNextLabel": "The Aftermath",
-        "whatsNext": "Following the televised performance, the Vatican is expected to release a transcript of Pope Leo XIV's traditional Christmas address to the artists. The event typically signals the beginning of the Holy See’s peak winter diplomatic season, leading into the Urbi et Orbi blessing on Christmas Day."
-      },
-      "evolutionHistory": [
-        {
-          "version": 1,
-          "type": "initial",
-          "timestamp": "2026-12-05T20:35:00.000Z",
-          "batchConsolidatedAt": "2026-12-05T22:51:43.674Z",
-          "headline": "Jennifer Hudson Performs at Vatican Christmas Concert",
-          "summary": "EGOT-winning entertainer Jennifer Hudson performed for Pope Leo XIV and thousands of guests at the Paul VI Audience Hall on December 5, 2026. Headlining the annual festive event, Hudson performed Aretha Franklin classics like \"Respect\" for an audience that included invited underprivileged residents from the Rome area.",
-          "outletCount": 2,
-          "note": "Initial cluster formation on the wire"
-        }
-      ],
-      "domains": [
-        "culture",
-        "society"
-      ],
-      "concepts": [
-        "christmas-concert",
-        "vatican"
-      ],
-      "entities": [
-        "Jennifer Hudson",
-        "Pope Leo XIV",
-        "Vatican City"
-      ],
-      "temporalKind": "point_event",
-      "eventDate": "2026-12-05",
-      "eventTime": {
-        "startDate": "2026-12-05",
-        "endDate": null,
-        "timeOfDay": null,
-        "precision": "day",
-        "label": "Saturday Dec 5, 2026",
-        "sourceBacked": true,
-        "clarifiedAt": null
-      },
-      "eventTimeLabel": "Saturday Dec 5, 2026",
-      "topic": "entertainment",
-      "imageUrl": "https://globalnation.inquirer.net/files/2026/12/AP26339670582340-620x413.jpg",
-      "averageSentiment": 0.05,
-      "eventBase": 0.041,
-      "significanceScore": 0.125,
-      "sentimentSpread": 0,
-      "outletCount": 2,
-      "regionsCovered": [
-        "APAC",
-        "GLOBAL"
-      ],
-      "firstSeenAt": "2026-12-05T20:35:00.000Z",
-      "latestUpdateAt": "2026-12-05T21:47:42.000Z",
-      "coverage": [
-        {
-          "sourceId": "inquirer",
-          "sourceName": "Philippine Daily Inquirer",
-          "region": "APAC",
-          "title": "Jennifer Hudson wows Vatican at Christmas concert",
-          "sentiment": 0.052,
-          "category": "entertainment",
-          "link": "https://globalnation.inquirer.net/351450/jennifer-hudson-wows-vatican-at-christmas-concert",
-          "pubDate": "Sun, 06 Dec 2026 05:47:42 +0800"
-        },
-        {
-          "sourceId": "ap",
-          "sourceName": "Associated Press",
-          "region": "GLOBAL",
-          "title": "Jennifer Hudson wows Vatican at Christmas concert with songs popularized by Aretha Franklin - AP News",
-          "sentiment": 0.052,
-          "category": "entertainment",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOelFJZ01OUUFhZy16RGE2bmpvWGgzTkI1M2RhREUtdUFoMXQ4bHB4bDlranFhdmxDMDFDMkNVY0R0eWYybUNSdEZ4RThKaUx3aElTa2xMUWNPN1lqT0RXWHFCRVRlNmRuR3k2V0VNVEVzZFlXZHAwWkVTczNiUU80bVpNYllsdDRwM01rVk1IVFZoM2U1Z3U1U0dONkZpSDFYTTRMdFRUNA?oc=5",
-          "pubDate": "Sat, 05 Dec 2026 20:35:00 GMT"
         }
       ]
     },
@@ -265907,7 +265907,7 @@
         "whatsNextLabel": "What's Next",
         "whatsNext": "Markets will scrutinize upcoming wage negotiation data and the next policy meeting in December for a definitive interest rate hike. The exact trajectory of the yen and incoming national inflation prints will determine whether the central bank moves before year-end."
       },
-      "lastDevelopedAt": "2026-10-30T11:26:23.000Z",
+      "lastDevelopedAt": "2026-10-30T11:27:23.000Z",
       "developmentNote": "Bank of Japan holds interest rates as core Tokyo inflation exceeds 2% target.",
       "evolvedFromIds": [
         "japan-september-core-inflation-surges-to-2-1"
@@ -265916,7 +265916,7 @@
         {
           "version": 1,
           "type": "initial",
-          "timestamp": "2026-10-30T11:25:23.000Z",
+          "timestamp": "2026-10-30T11:26:23.000Z",
           "headline": "Japan September Core Inflation Surges to 2 1",
           "summary": "The Bank of Japan voted 8-1 to keep its benchmark interest rate unchanged while officially declaring its 2% underlying inflation target achieved for the first time since 2013.",
           "outletCount": 6,
@@ -265925,7 +265925,7 @@
         {
           "version": 2,
           "type": "material_shift",
-          "timestamp": "2026-10-30T11:26:23.000Z",
+          "timestamp": "2026-10-30T11:27:23.000Z",
           "headline": "BOJ Holds Benchmark Interest Rates Steady",
           "summary": "The Bank of Japan voted 8-1 to keep its benchmark interest rate unchanged while officially declaring its 2% underlying inflation target achieved for the first time since 2013. The decision followed government data showing Tokyo core consumer inflation rose 2.6% in October, alongside an acceleration in ETF sales to about ¥860 billion ($5.5 billion) a year, intensifying expectations of a rate hike in December.",
           "beforeStory": "Japan September Core Inflation Surges to 2 1",
