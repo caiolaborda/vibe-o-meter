@@ -2,14 +2,14 @@ name: Autonomous News Ingestion (Relay B)
 
 on:
   schedule:
-    # Relay Slot B (:28 and :58) — independent workflow_id slot + 6-pulse chain (T=0m..+150m)
+    # Relay Slot B (:28 and :58) — 18-pulse 8.5h chain + baton handoff
     - cron: '28 * * * *'
     - cron: '58 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
   pages: write
   id-token: write
 
@@ -119,3 +119,251 @@ jobs:
     with:
       pulse_id: pulse-6
     secrets: inherit
+
+  wait-6:
+    name: Interval Wait (180m)
+    needs: pulse-6
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-7:
+    name: Sync Pulse 7 (T+180m)
+    needs: wait-6
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-7
+    secrets: inherit
+
+  wait-7:
+    name: Interval Wait (210m)
+    needs: pulse-7
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-8:
+    name: Sync Pulse 8 (T+210m)
+    needs: wait-7
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-8
+    secrets: inherit
+
+  wait-8:
+    name: Interval Wait (240m)
+    needs: pulse-8
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-9:
+    name: Sync Pulse 9 (T+240m)
+    needs: wait-8
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-9
+    secrets: inherit
+
+  wait-9:
+    name: Interval Wait (270m)
+    needs: pulse-9
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-10:
+    name: Sync Pulse 10 (T+270m)
+    needs: wait-9
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-10
+    secrets: inherit
+
+  wait-10:
+    name: Interval Wait (300m)
+    needs: pulse-10
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-11:
+    name: Sync Pulse 11 (T+300m)
+    needs: wait-10
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-11
+    secrets: inherit
+
+  wait-11:
+    name: Interval Wait (330m)
+    needs: pulse-11
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-12:
+    name: Sync Pulse 12 (T+330m)
+    needs: wait-11
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-12
+    secrets: inherit
+
+  wait-12:
+    name: Interval Wait (360m)
+    needs: pulse-12
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-13:
+    name: Sync Pulse 13 (T+360m)
+    needs: wait-12
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-13
+    secrets: inherit
+
+  wait-13:
+    name: Interval Wait (390m)
+    needs: pulse-13
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-14:
+    name: Sync Pulse 14 (T+390m)
+    needs: wait-13
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-14
+    secrets: inherit
+
+  wait-14:
+    name: Interval Wait (420m)
+    needs: pulse-14
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-15:
+    name: Sync Pulse 15 (T+420m)
+    needs: wait-14
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-15
+    secrets: inherit
+
+  wait-15:
+    name: Interval Wait (450m)
+    needs: pulse-15
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-16:
+    name: Sync Pulse 16 (T+450m)
+    needs: wait-15
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-16
+    secrets: inherit
+
+  wait-16:
+    name: Interval Wait (480m)
+    needs: pulse-16
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-17:
+    name: Sync Pulse 17 (T+480m)
+    needs: wait-16
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-17
+    secrets: inherit
+
+  wait-17:
+    name: Interval Wait (510m)
+    needs: pulse-17
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait 22m before next Pulse (~30m wall-clock cycle including sync + runner queue)
+        run: sleep 1320
+
+  pulse-18:
+    name: Sync Pulse 18 (T+510m)
+    needs: wait-17
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-pulse.yml
+    with:
+      pulse_id: pulse-18
+    secrets: inherit
+
+  relay-handoff:
+    name: Perpetuate Relay Baton
+    needs: pulse-18
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wait 22m then hand baton to news-sync-c.yml if cron has not already stepped in
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 1320
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/news-sync-c.yml/dispatches" \
+            -d '{"ref":"main"}' || true
