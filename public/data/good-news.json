@@ -1,9 +1,9 @@
 {
   "dataset": "vibe-o-meter/good-news",
-  "lastUpdated": "2026-12-07T12:35:27.424Z",
-  "count24h": 50,
-  "count7d": 457,
-  "constructiveClusterCount": 44,
+  "lastUpdated": "2026-12-07T13:15:47.973Z",
+  "count24h": 53,
+  "count7d": 459,
+  "constructiveClusterCount": 45,
   "top5DailyAntidote": [
     {
       "title": "We can now hack cells’ secret control panel to fight disease in a whole new way",
@@ -79,7 +79,7 @@
       "pubDate": "Sat, 05 Dec 2026 17:13:53 GMT",
       "isPast24h": false,
       "isPast48h": true,
-      "antidoteRank": 0.771
+      "antidoteRank": 0.77
     },
     {
       "title": "Diehard desert lichen gene boosts wheat yield by one-third in western China trial",
@@ -106,28 +106,30 @@
       "antidoteRank": 0.714
     },
     {
-      "title": "Nigeria declares end of Ebola outbreak",
-      "description": "The announcement comes 42 days after the evacuation of the country’s only confirmed Ebola patient to Switzerland, with no additional infections recorded. The post Nigeria declares end of Ebola outbreak appeared first on Premium Times Nigeria.",
-      "sentiment": 0.587,
-      "significanceScore": 0.637,
+      "title": "Nigeria is declared free of Ebola virus, WHO confirms",
+      "description": "The Nigerian government declared the country Ebola-free after 42 days had passed, the required monitoring period, without a new case of the disease.",
+      "sentiment": 0.597,
+      "significanceScore": 0.707,
       "factors": [
         65,
-        62,
         75,
-        35
+        70,
+        25
       ],
-      "outletCount": 1,
-      "explanation": "A major public health milestone representing the successful eradication of a deadly virus within a national territory. [Event Base: +0.52 | Editorial Framing: +0.07]",
+      "clusterId": "nigeria-declared-free-of-ebola",
+      "clusterStory": "Nigeria Declared Free of Ebola",
+      "outletCount": 2,
+      "explanation": "Nigeria is officially declared free of Ebola by the WHO after clearing the required 42-day monitoring window without new infections, marking a major public health victory. [Event Base: +0.54 | Editorial Framing: +0.06]",
       "category": "health",
-      "imageUrl": "https://i0.wp.com/media.premiumtimesng.com/wp-content/files/2026/12/image3-2-1-scaled.jpeg?fit=2560%2C1440&amp;ssl=1",
-      "sourceId": "premiumtimes",
-      "sourceName": "Premium Times",
-      "region": "AF",
-      "link": "https://www.premiumtimesng.com/health/health-news/930674-nigeria-declares-end-of-ebola-outbreak.html",
-      "pubDate": "Mon, 07 Dec 2026 10:28:15 +0000",
+      "imageUrl": "https://static.dw.com/image/80159261_6.jpg",
+      "sourceId": "dw",
+      "sourceName": "DW News",
+      "region": "EU",
+      "link": "https://www.dw.com/en/nigeria-is-declared-free-of-ebola-virus-who-confirms/a-80158569?maca=en-rss-en-all-1573-rdf",
+      "pubDate": "2026-12-07T12:50:00.000Z",
       "isPast24h": true,
       "isPast48h": true,
-      "antidoteRank": 0.637
+      "antidoteRank": 0.707
     }
   ],
   "constructiveClusters": [
@@ -656,6 +658,117 @@
           "imageUrl": "https://i.dawn.com/large/2026/12/05174623977292a.webp",
           "link": "https://www.dawn.com/news/2049223/chinas-tianwen-2-collects-samples-on-asteroid-1-billion-km-away",
           "pubDate": "Sat, 05 Dec 2026 17:49:15 +0500"
+        }
+      ]
+    },
+    {
+      "id": "nigeria-declared-free-of-ebola",
+      "story": "Nigeria Declared Free of Ebola",
+      "summary": "The Nigerian government and the World Health Organization officially declared Nigeria free of Ebola after a required 42-day monitoring period elapsed without any new infections. The declaration followed the successful evacuation of the country's single confirmed patient to Switzerland and localized public health monitoring.",
+      "version": 1,
+      "summarySynthesizedSig": "nigeria-declared-free-of-ebola|v1|h1",
+      "primaryLocation": {
+        "name": "Abuja",
+        "region": "Federal Capital Territory, Nigeria",
+        "countryIso": "ng",
+        "lat": 9.0765,
+        "lon": 7.3986,
+        "lng": 7.3986,
+        "zoom": 6,
+        "whyHere": "Abuja is the seat of the Nigerian government, where federal health officials and the WHO issued the official national declaration."
+      },
+      "briefing": {
+        "whyItMattersLabel": "Why It Matters",
+        "whyItMatters": "Crossing the mandatory 42-day threshold—double the virus's 21-day incubation period—allows Nigeria to lift containment restrictions and avoid severe commercial disruptions to its transport and trade infrastructure. The rapid containment showcases how immediate patient isolation and targeted contact tracing can halt viral spillovers before they trigger systemic regional outbreaks. It also protects West Africa's economic engine from catastrophic travel bans and border closures that crippled regional supply chains during previous epidemics.",
+        "whatsNextLabel": "What's Next",
+        "whatsNext": "Nigerian public health agencies will maintain heightened sentinel surveillance at major international airports and border crossings over the coming months. Health authorities are coordinating with regional WHO teams to monitor neighboring West African transit corridors for potential undetected viral reservoirs."
+      },
+      "evolutionHistory": [
+        {
+          "version": 1,
+          "type": "initial",
+          "timestamp": "2026-12-07T10:28:15.000Z",
+          "batchConsolidatedAt": "2026-12-07T13:14:18.643Z",
+          "headline": "Nigeria Declared Free of Ebola",
+          "summary": "The Nigerian government and the World Health Organization officially declared Nigeria free of Ebola after a required 42-day monitoring period elapsed without any new infections. The declaration followed the successful evacuation of the country's single confirmed patient to Switzerland and localized public health monitoring.",
+          "outletCount": 2,
+          "note": "Initial cluster formation on the wire"
+        }
+      ],
+      "domains": [
+        "health"
+      ],
+      "concepts": [
+        "ebola",
+        "public-health",
+        "world-health-organization"
+      ],
+      "entities": [
+        "World Health Organization",
+        "Nigerian Government"
+      ],
+      "temporalKind": "announcement",
+      "topic": "health",
+      "imageUrl": "https://static.dw.com/image/80159261_6.jpg",
+      "averageSentiment": 0.59,
+      "eventBase": 0.528,
+      "significanceScore": 0.665,
+      "factors": [
+        65,
+        71,
+        72,
+        28
+      ],
+      "sentimentSpread": 0.01,
+      "outletCount": 2,
+      "regionsCovered": [
+        "EU",
+        "AF"
+      ],
+      "firstSeenAt": "2026-12-07T10:28:15.000Z",
+      "latestUpdateAt": "2026-12-07T12:50:00.000Z",
+      "coverage": [
+        {
+          "sourceId": "dw",
+          "sourceName": "DW News",
+          "region": "EU",
+          "title": "Nigeria is declared free of Ebola virus, WHO confirms",
+          "description": "The Nigerian government declared the country Ebola-free after 42 days had passed, the required monitoring period, without a new case of the disease.",
+          "sentiment": 0.597,
+          "eventBase": 0.539,
+          "framingMod": 0.058,
+          "factors": [
+            65,
+            75,
+            70,
+            25
+          ],
+          "explanation": "Nigeria is officially declared free of Ebola by the WHO after clearing the required 42-day monitoring window without new infections, marking a major public health victory. [Event Base: +0.54 | Editorial Framing: +0.06]",
+          "category": "health",
+          "imageUrl": "https://static.dw.com/image/80159261_6.jpg",
+          "link": "https://www.dw.com/en/nigeria-is-declared-free-of-ebola-virus-who-confirms/a-80158569?maca=en-rss-en-all-1573-rdf",
+          "pubDate": "2026-12-07T12:50:00.000Z"
+        },
+        {
+          "sourceId": "premiumtimes",
+          "sourceName": "Premium Times",
+          "region": "AF",
+          "title": "Nigeria declares end of Ebola outbreak",
+          "description": "The announcement comes 42 days after the evacuation of the country’s only confirmed Ebola patient to Switzerland, with no additional infections recorded. The post Nigeria declares end of Ebola outbreak appeared first on Premium Times Nigeria.",
+          "sentiment": 0.587,
+          "eventBase": 0.516,
+          "framingMod": 0.071,
+          "factors": [
+            65,
+            62,
+            75,
+            35
+          ],
+          "explanation": "A major public health milestone representing the successful eradication of a deadly virus within a national territory. [Event Base: +0.52 | Editorial Framing: +0.07]",
+          "category": "health",
+          "imageUrl": "https://i0.wp.com/media.premiumtimesng.com/wp-content/files/2026/12/image3-2-1-scaled.jpeg?fit=2560%2C1440&amp;ssl=1",
+          "link": "https://www.premiumtimesng.com/health/health-news/930674-nigeria-declares-end-of-ebola-outbreak.html",
+          "pubDate": "Mon, 07 Dec 2026 10:28:15 +0000"
         }
       ]
     },
@@ -4721,7 +4834,7 @@
         "GLOBAL"
       ],
       "firstSeenAt": "2026-12-03T10:31:08.000Z",
-      "latestUpdateAt": "2026-12-07T10:30:04.000Z",
+      "latestUpdateAt": "2026-12-07T12:52:19.000Z",
       "coverage": [
         {
           "sourceId": "ft",
@@ -4763,7 +4876,7 @@
           "category": "business",
           "imageUrl": null,
           "link": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
-          "pubDate": "Mon, 07 Dec 2026 10:30:01 GMT"
+          "pubDate": "Mon, 07 Dec 2026 12:52:19 GMT"
         },
         {
           "sourceId": "eleconomista",
@@ -8774,25 +8887,27 @@
       "isPast48h": true
     },
     {
-      "title": "Nigeria declares end of Ebola outbreak",
-      "description": "The announcement comes 42 days after the evacuation of the country’s only confirmed Ebola patient to Switzerland, with no additional infections recorded. The post Nigeria declares end of Ebola outbreak appeared first on Premium Times Nigeria.",
-      "sentiment": 0.587,
-      "significanceScore": 0.637,
+      "title": "Nigeria is declared free of Ebola virus, WHO confirms",
+      "description": "The Nigerian government declared the country Ebola-free after 42 days had passed, the required monitoring period, without a new case of the disease.",
+      "sentiment": 0.597,
+      "significanceScore": 0.707,
       "factors": [
         65,
-        62,
         75,
-        35
+        70,
+        25
       ],
-      "outletCount": 1,
-      "explanation": "A major public health milestone representing the successful eradication of a deadly virus within a national territory. [Event Base: +0.52 | Editorial Framing: +0.07]",
+      "clusterId": "nigeria-declared-free-of-ebola",
+      "clusterStory": "Nigeria Declared Free of Ebola",
+      "outletCount": 2,
+      "explanation": "Nigeria is officially declared free of Ebola by the WHO after clearing the required 42-day monitoring window without new infections, marking a major public health victory. [Event Base: +0.54 | Editorial Framing: +0.06]",
       "category": "health",
-      "imageUrl": "https://i0.wp.com/media.premiumtimesng.com/wp-content/files/2026/12/image3-2-1-scaled.jpeg?fit=2560%2C1440&amp;ssl=1",
-      "sourceId": "premiumtimes",
-      "sourceName": "Premium Times",
-      "region": "AF",
-      "link": "https://www.premiumtimesng.com/health/health-news/930674-nigeria-declares-end-of-ebola-outbreak.html",
-      "pubDate": "Mon, 07 Dec 2026 10:28:15 +0000",
+      "imageUrl": "https://static.dw.com/image/80159261_6.jpg",
+      "sourceId": "dw",
+      "sourceName": "DW News",
+      "region": "EU",
+      "link": "https://www.dw.com/en/nigeria-is-declared-free-of-ebola-virus-who-confirms/a-80158569?maca=en-rss-en-all-1573-rdf",
+      "pubDate": "2026-12-07T12:50:00.000Z",
       "isPast24h": true,
       "isPast48h": true
     },
@@ -8816,6 +8931,29 @@
       "region": "LATAM",
       "link": "https://oglobo.globo.com/brasil/noticia/2026/12/07/maior-floresta-marinha-do-mundo-e-descoberta-na-bahia-com-extensao-12-vezes-maior-que-a-da-cidade-do-rio.ghtml",
       "pubDate": "Mon, 07 Dec 2026 06:30:00 -0000",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
+      "title": "Lilly's next-generation obesity drug tops its current best seller in head-to-head trial - Reuters",
+      "description": "Comprehensive up-to-date news coverage, aggregated from sources all over the world by Google News.",
+      "sentiment": 0.568,
+      "significanceScore": 0.618,
+      "factors": [
+        60,
+        78,
+        82,
+        20
+      ],
+      "outletCount": 1,
+      "explanation": "Eli Lilly's next-generation obesity treatment outperforms its previous best-selling drug in a direct clinical trial, marking a major pharmacological advance. [Event Base: +0.52 | Editorial Framing: +0.05]",
+      "category": "health",
+      "imageUrl": null,
+      "sourceId": "reuters",
+      "sourceName": "Reuters",
+      "region": "GLOBAL",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcV9CSFFSR1pnbWc0aHpRWEU3TmpQb214b3JkQVAtMTdiM1R5NkdyeDJmVmFDZWk1Zjg0RVI4dU5tNGRpZERNcVNFTXZnMGJ2S0RUNjVkZ3g0WUlrai1ZRHJ5ZE9YLWhwdDl0RVVnSFBRU0JqNEJ4S29ZcUFHRzV4M0lPeS1ybjFWNFBrNWZhX05pUEZmVW1EZWd2TlBzUVItMGVlYWVXZVVYa0JMaEFJaG1WTFloaGV2R0E2b0ZtTGV3RDQ2bUJoMWpn?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:14:06 GMT",
       "isPast24h": true,
       "isPast48h": true
     },
@@ -9263,6 +9401,29 @@
       "isPast48h": true
     },
     {
+      "title": "Thomas Begay, one of the last Navajo code talkers who sent secret messages during WWII, dies at 101",
+      "description": "Thomas Begay, a member of the legendary group of Navajo code talkers whose unbreakable language helped secure Allied victory in World War II, has passed away at age 101.",
+      "sentiment": 0.2,
+      "significanceScore": 0.25,
+      "factors": [
+        20,
+        75,
+        70,
+        25
+      ],
+      "outletCount": 1,
+      "explanation": "The passing of Thomas Begay, one of the final remaining Navajo code talkers from World War II, marks the fading of a historic generation of servicemen. [Event Base: +0.16 | Editorial Framing: +0.04]",
+      "category": "world",
+      "imageUrl": "https://www.clarin.com/img/2026/12/07/BHHdNy3Lo_1200x630__1.jpg",
+      "sourceId": "clarin",
+      "sourceName": "Clarín",
+      "region": "LATAM",
+      "link": "https://www.clarin.com/mundo/murio-thomas-begay-ultimos-locutores-codigo-navajos-enviaban-mensajes-secretos-ii-guerra-mundial_0_wNwPprFYBD.html",
+      "pubDate": "Mon, 07 Dec 2026 10:24:36 +0000",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "UAE to more than double strategic water reserves by 2028",
       "description": "The UAE plans to more than double its strategic underground water reserves by 2028 as part of efforts to protect supplies and meet increasing demand from a growing population and economy.The country’s reserves of desalinated water are to increase from 5.6 billion gallons to 12 billion gallons, said Suhail Al Mazrouei, Minister of Energy and Infrastructure. Eight desalination plants are also being developed or planned across the Emirates as the...",
       "sentiment": 0.245,
@@ -9334,6 +9495,29 @@
       "isPast48h": true
     },
     {
+      "title": "Turning city waste into electricity: Indonesia's first PSEL incinerator inaugurated",
+      "description": "Indonesia has inaugurated its first waste-to-energy incinerator facility, marking a shift in municipal refuse management and renewable energy generation.",
+      "sentiment": 0.229,
+      "significanceScore": 0.229,
+      "factors": [
+        35,
+        50,
+        65,
+        35
+      ],
+      "outletCount": 1,
+      "explanation": "Indonesia inaugurates its first municipal waste-to-energy incinerator facility, reducing landfill burden and generating renewable power. [Event Base: +0.18 | Editorial Framing: +0.05]",
+      "category": "climate",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/kemenko-pangan-1796646331594_169.jpeg?w=360&q=90",
+      "sourceId": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "region": "APAC",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261207192145-97-1436019/ubah-sampah-kota-jadi-listrik-psel-insinerator-pertama-ri-diresmikan",
+      "pubDate": "Mon, 07 Dec 2026 19:42:45 +0700",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "Baleg: Child Protection Bill Regulates AI up to Child Grooming",
       "description": "The Legislation Body of the DPR RI has included provisions regarding child exploitation and digital crimes within the Child Protection Bill as a response to emerging threats.",
       "sentiment": 0.179,
@@ -9376,29 +9560,6 @@
       "region": "APAC",
       "link": "https://www.abc.net.au/news/2026-12-07/koala-resurgence-in-brisbane-bushland/107461098",
       "pubDate": "Sun, 06 Dec 2026 21:01:19 +0000",
-      "isPast24h": true,
-      "isPast48h": true
-    },
-    {
-      "title": "‘Molecular switch’ helps octopuses preserve memories – study",
-      "description": "Researchers discover that the 8-legged creatures evolved to learn and remember through a very specific molecular process",
-      "sentiment": 0.21,
-      "significanceScore": 0.21,
-      "factors": [
-        35,
-        60,
-        45,
-        20
-      ],
-      "outletCount": 1,
-      "explanation": "Scientific researchers discover a specific biological molecular switch that enables octopuses to preserve and form memories. [Event Base: +0.17 | Editorial Framing: +0.04]",
-      "category": "science",
-      "imageUrl": "https://static-cdn.toi-media.com/www/uploads/2026/12/image001-1024x640.jpg",
-      "sourceId": "timesofisrael",
-      "sourceName": "The Times of Israel",
-      "region": "ME",
-      "link": "https://www.timesofisrael.com/molecular-switch-helps-octopuses-preserve-memories-study/",
-      "pubDate": "Sun, 06 Dec 2026 12:37:54 +0000",
       "isPast24h": true,
       "isPast48h": true
     },
@@ -9817,6 +9978,29 @@
       "isPast48h": true
     },
     {
+      "title": "Wheat heads for a new foreign exchange record: Exports projected to approach $4.7 billion, the highest amount in history",
+      "description": "Argentina's wheat exports are projected to hit a historic record of nearly $4.7 billion, driven by increased production and strong international prices.",
+      "sentiment": 0.15,
+      "significanceScore": 0.15,
+      "factors": [
+        28,
+        55,
+        40,
+        35
+      ],
+      "outletCount": 1,
+      "explanation": "Projections indicate Argentine wheat exports are heading toward historic financial highs due to increased production volumes and strong prices. [Event Base: +0.12 | Editorial Framing: +0.03]",
+      "category": "business",
+      "imageUrl": "https://www.clarin.com/img/2026/11/04/VSjxF8egN_1200x630__1.jpg",
+      "sourceId": "clarin",
+      "sourceName": "Clarín",
+      "region": "LATAM",
+      "link": "https://www.clarin.com/rural/trigo-encamina-nuevo-record-divisas-proyectan-exportaciones-nueva-campana-rozarian-us-4700-millones-monto-alto-historia_0_IwqDuat8xF.html",
+      "pubDate": "Mon, 07 Dec 2026 09:52:37 +0000",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "Telangana's Rs 10 Lakh Crore Investment Aim As Global Summit 2026 Opens",
       "description": "Telangana Global Summit 2026 is expected to bring together around 4,000 companies, global investors, industry leaders and delegates from different sectors.",
       "sentiment": 0.15,
@@ -9961,6 +10145,31 @@
       "isPast48h": true
     },
     {
+      "title": "Nigeria is declared free of Ebola virus, WHO confirms",
+      "description": "The Nigerian government declared the country Ebola-free after 42 days had passed, the required monitoring period, without a new case of the disease.",
+      "sentiment": 0.597,
+      "significanceScore": 0.707,
+      "factors": [
+        65,
+        75,
+        70,
+        25
+      ],
+      "clusterId": "nigeria-declared-free-of-ebola",
+      "clusterStory": "Nigeria Declared Free of Ebola",
+      "outletCount": 2,
+      "explanation": "Nigeria is officially declared free of Ebola by the WHO after clearing the required 42-day monitoring window without new infections, marking a major public health victory. [Event Base: +0.54 | Editorial Framing: +0.06]",
+      "category": "health",
+      "imageUrl": "https://static.dw.com/image/80159261_6.jpg",
+      "sourceId": "dw",
+      "sourceName": "DW News",
+      "region": "EU",
+      "link": "https://www.dw.com/en/nigeria-is-declared-free-of-ebola-virus-who-confirms/a-80158569?maca=en-rss-en-all-1573-rdf",
+      "pubDate": "2026-12-07T12:50:00.000Z",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "Precision timing race: China now has 2 of the world’s 3 working nuclear clocks",
       "description": "China now hosts two of the world's three operational nuclear clocks after a Hefei research team built a device running continuously for over a day.",
       "sentiment": 0.615,
@@ -10007,29 +10216,6 @@
       "pubDate": "Fri, 04 Dec 2026 11:18:44 +0700",
       "isPast24h": false,
       "isPast48h": false
-    },
-    {
-      "title": "Nigeria declares end of Ebola outbreak",
-      "description": "The announcement comes 42 days after the evacuation of the country’s only confirmed Ebola patient to Switzerland, with no additional infections recorded. The post Nigeria declares end of Ebola outbreak appeared first on Premium Times Nigeria.",
-      "sentiment": 0.587,
-      "significanceScore": 0.637,
-      "factors": [
-        65,
-        62,
-        75,
-        35
-      ],
-      "outletCount": 1,
-      "explanation": "A major public health milestone representing the successful eradication of a deadly virus within a national territory. [Event Base: +0.52 | Editorial Framing: +0.07]",
-      "category": "health",
-      "imageUrl": "https://i0.wp.com/media.premiumtimesng.com/wp-content/files/2026/12/image3-2-1-scaled.jpeg?fit=2560%2C1440&amp;ssl=1",
-      "sourceId": "premiumtimes",
-      "sourceName": "Premium Times",
-      "region": "AF",
-      "link": "https://www.premiumtimesng.com/health/health-news/930674-nigeria-declares-end-of-ebola-outbreak.html",
-      "pubDate": "Mon, 07 Dec 2026 10:28:15 +0000",
-      "isPast24h": true,
-      "isPast48h": true
     },
     {
       "title": "Riemann hypothesis proven, claims Anthropic mathematician",
@@ -10149,6 +10335,29 @@
       "isPast48h": false
     },
     {
+      "title": "Lilly's next-generation obesity drug tops its current best seller in head-to-head trial - Reuters",
+      "description": "Comprehensive up-to-date news coverage, aggregated from sources all over the world by Google News.",
+      "sentiment": 0.568,
+      "significanceScore": 0.618,
+      "factors": [
+        60,
+        78,
+        82,
+        20
+      ],
+      "outletCount": 1,
+      "explanation": "Eli Lilly's next-generation obesity treatment outperforms its previous best-selling drug in a direct clinical trial, marking a major pharmacological advance. [Event Base: +0.52 | Editorial Framing: +0.05]",
+      "category": "health",
+      "imageUrl": null,
+      "sourceId": "reuters",
+      "sourceName": "Reuters",
+      "region": "GLOBAL",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcV9CSFFSR1pnbWc0aHpRWEU3TmpQb214b3JkQVAtMTdiM1R5NkdyeDJmVmFDZWk1Zjg0RVI4dU5tNGRpZERNcVNFTXZnMGJ2S0RUNjVkZ3g0WUlrai1ZRHJ5ZE9YLWhwdDl0RVVnSFBRU0JqNEJ4S29ZcUFHRzV4M0lPeS1ybjFWNFBrNWZhX05pUEZmVW1EZWd2TlBzUVItMGVlYWVXZVVYa0JMaEFJaG1WTFloaGV2R0E2b0ZtTGV3RDQ2bUJoMWpn?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:14:06 GMT",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "Maracatu Nação, facing racism, becomes World Heritage",
       "description": "UNESCO has officially recognized Brazil's Maracatu Nação cultural tradition as Intangible Cultural Heritage of Humanity during a committee session in China.",
       "sentiment": 0.559,
@@ -10264,29 +10473,6 @@
       "pubDate": "Sun, 06 Dec 2026 12:00:11 +0000",
       "isPast24h": false,
       "isPast48h": true
-    },
-    {
-      "title": "India’s economy surges despite Iran war",
-      "description": "World’s fastest-growing major economy grew 7.9% year on year in three months to September",
-      "sentiment": 0.502,
-      "significanceScore": 0.552,
-      "factors": [
-        55,
-        85,
-        60,
-        20
-      ],
-      "outletCount": 1,
-      "explanation": "India's economy records strong GDP growth, maintaining status as a major global economic driver despite geopolitical headwinds. [Event Base: +0.45 | Editorial Framing: +0.05]",
-      "category": "business",
-      "imageUrl": null,
-      "sourceId": "ft",
-      "sourceName": "Financial Times",
-      "region": "UK",
-      "link": "https://www.ft.com/content/e8ebe894-7c33-41bb-a350-c6bd987dd714?syn-25a6b1a6=1",
-      "pubDate": "Mon, 30 Nov 2026 12:48:58 GMT",
-      "isPast24h": false,
-      "isPast48h": false
     },
     {
       "title": "How bringing back sea stars could help restore the Pacific's kelp forests",
@@ -14933,29 +15119,6 @@
       "isPast48h": false
     },
     {
-      "title": "India’s GDP grew at 7.9% in July-September quarter, says Centre",
-      "description": "The growth was mainly driven by the manufacturing and construction sectors, stated the Ministry of Statistics and Programme Implementation.",
-      "sentiment": 0.253,
-      "significanceScore": 0.253,
-      "factors": [
-        30,
-        75,
-        50,
-        15
-      ],
-      "outletCount": 1,
-      "explanation": "India records strong 7.9% GDP growth driven by manufacturing and construction sectors. [Event Base: +0.22 | Editorial Framing: +0.04]",
-      "category": "business",
-      "imageUrl": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/212890-mszkrauhts-1775818341.jpg",
-      "sourceId": "scrollin",
-      "sourceName": "Scroll.in",
-      "region": "SA",
-      "link": "https://scroll.in/latest/1097435/indias-gdp-grew-at-7-9-in-july-september-quarter-says-centre?utm_source=rss&utm_medium=public",
-      "pubDate": "Mon, 30 Nov 2026 12:48:23 +0000",
-      "isPast24h": false,
-      "isPast48h": false
-    },
-    {
       "title": "Christine Lagarde named new head of World Economic Forum",
       "description": "The WEF board said it voted unanimously in favour of offering Lagarde the presidency, which she would assume in late March.",
       "sentiment": 0.202,
@@ -15115,6 +15278,29 @@
       "pubDate": "Tue, 01 Dec 2026 15:35:38 +0700",
       "isPast24h": false,
       "isPast48h": false
+    },
+    {
+      "title": "Thomas Begay, one of the last Navajo code talkers who sent secret messages during WWII, dies at 101",
+      "description": "Thomas Begay, a member of the legendary group of Navajo code talkers whose unbreakable language helped secure Allied victory in World War II, has passed away at age 101.",
+      "sentiment": 0.2,
+      "significanceScore": 0.25,
+      "factors": [
+        20,
+        75,
+        70,
+        25
+      ],
+      "outletCount": 1,
+      "explanation": "The passing of Thomas Begay, one of the final remaining Navajo code talkers from World War II, marks the fading of a historic generation of servicemen. [Event Base: +0.16 | Editorial Framing: +0.04]",
+      "category": "world",
+      "imageUrl": "https://www.clarin.com/img/2026/12/07/BHHdNy3Lo_1200x630__1.jpg",
+      "sourceId": "clarin",
+      "sourceName": "Clarín",
+      "region": "LATAM",
+      "link": "https://www.clarin.com/mundo/murio-thomas-begay-ultimos-locutores-codigo-navajos-enviaban-mensajes-secretos-ii-guerra-mundial_0_wNwPprFYBD.html",
+      "pubDate": "Mon, 07 Dec 2026 10:24:36 +0000",
+      "isPast24h": true,
+      "isPast48h": true
     },
     {
       "title": "S. Korea to seek production tax credits, introduce battery leasing to boost EV industry",
@@ -15744,6 +15930,29 @@
       "isPast48h": true
     },
     {
+      "title": "Turning city waste into electricity: Indonesia's first PSEL incinerator inaugurated",
+      "description": "Indonesia has inaugurated its first waste-to-energy incinerator facility, marking a shift in municipal refuse management and renewable energy generation.",
+      "sentiment": 0.229,
+      "significanceScore": 0.229,
+      "factors": [
+        35,
+        50,
+        65,
+        35
+      ],
+      "outletCount": 1,
+      "explanation": "Indonesia inaugurates its first municipal waste-to-energy incinerator facility, reducing landfill burden and generating renewable power. [Event Base: +0.18 | Editorial Framing: +0.05]",
+      "category": "climate",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/kemenko-pangan-1796646331594_169.jpeg?w=360&q=90",
+      "sourceId": "cnnindonesia",
+      "sourceName": "CNN Indonesia",
+      "region": "APAC",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261207192145-97-1436019/ubah-sampah-kota-jadi-listrik-psel-insinerator-pertama-ri-diresmikan",
+      "pubDate": "Mon, 07 Dec 2026 19:42:45 +0700",
+      "isPast24h": true,
+      "isPast48h": true
+    },
+    {
       "title": "Baleg: Child Protection Bill Regulates AI up to Child Grooming",
       "description": "The Legislation Body of the DPR RI has included provisions regarding child exploitation and digital crimes within the Child Protection Bill as a response to emerging threats.",
       "sentiment": 0.179,
@@ -16315,7 +16524,7 @@
       "region": "ME",
       "link": "https://www.timesofisrael.com/molecular-switch-helps-octopuses-preserve-memories-study/",
       "pubDate": "Sun, 06 Dec 2026 12:37:54 +0000",
-      "isPast24h": true,
+      "isPast24h": false,
       "isPast48h": true
     },
     {
@@ -20089,6 +20298,29 @@
       "pubDate": "Wed, 02 Dec 2026 14:30:14 GMT",
       "isPast24h": false,
       "isPast48h": false
+    },
+    {
+      "title": "Wheat heads for a new foreign exchange record: Exports projected to approach $4.7 billion, the highest amount in history",
+      "description": "Argentina's wheat exports are projected to hit a historic record of nearly $4.7 billion, driven by increased production and strong international prices.",
+      "sentiment": 0.15,
+      "significanceScore": 0.15,
+      "factors": [
+        28,
+        55,
+        40,
+        35
+      ],
+      "outletCount": 1,
+      "explanation": "Projections indicate Argentine wheat exports are heading toward historic financial highs due to increased production volumes and strong prices. [Event Base: +0.12 | Editorial Framing: +0.03]",
+      "category": "business",
+      "imageUrl": "https://www.clarin.com/img/2026/11/04/VSjxF8egN_1200x630__1.jpg",
+      "sourceId": "clarin",
+      "sourceName": "Clarín",
+      "region": "LATAM",
+      "link": "https://www.clarin.com/rural/trigo-encamina-nuevo-record-divisas-proyectan-exportaciones-nueva-campana-rozarian-us-4700-millones-monto-alto-historia_0_IwqDuat8xF.html",
+      "pubDate": "Mon, 07 Dec 2026 09:52:37 +0000",
+      "isPast24h": true,
+      "isPast48h": true
     },
     {
       "title": "Telangana's Rs 10 Lakh Crore Investment Aim As Global Summit 2026 Opens",
