@@ -179,11 +179,11 @@ function cleanHeadlineTitle(title) {
 function needsCleanEditorialSummary(desc, title) {
   const rawD = sanitizeText(desc || '').trim();
   // Google News RSS descriptions are bare headline echoes ending with the outlet name (often from an earlier version of a rolling URL)
-  if (/\s+(Bloomberg\.com|Reuters|AP News|Associated Press|WSJ|The Wall Street Journal|CNN|Focus Taiwan|CNA English News|The Times of Israel|Times of Israel)\s*$/i.test(rawD) && !/[.!?]\s+[A-Z]/.test(rawD.replace(/\b(U\.S\.|U\.K\.|U\.N\.|St\.|Mr\.|Ms\.|Dr\.|Inc\.|Corp\.|Ltd\.)/g, ''))) {
+  if (/\s+(Bloomberg\.com|Reuters|AP News|Associated Press|WSJ|The Wall Street Journal|CNN|Focus Taiwan|CNA English News|The Times of Israel|Times of Israel|Daily News Egypt)\s*$/i.test(rawD) && !/[.!?]\s+[A-Z]/.test(rawD.replace(/\b(U\.S\.|U\.K\.|U\.N\.|St\.|Mr\.|Ms\.|Dr\.|Inc\.|Corp\.|Ltd\.)/g, ''))) {
     return true;
   }
   const cleanD = rawD
-    .replace(/\s*[-–—|]?\s*(Bloomberg\.com|Bloomberg|Reuters|AP News|Associated Press|CNN|The Wall Street Journal|WSJ|Focus Taiwan|CNA English News|The Times of Israel|Times of Israel)\s*$/i, '')
+    .replace(/\s*[-–—|]?\s*(Bloomberg\.com|Bloomberg|Reuters|AP News|Associated Press|CNN|The Wall Street Journal|WSJ|Focus Taiwan|CNA English News|The Times of Israel|Times of Israel|Daily News Egypt)\s*$/i, '')
     .trim();
   if (!cleanD || cleanD.length < 35) return true;
   if (/\[Event Base:/i.test(cleanD) || /^Event base\b/i.test(cleanD) || /\bframing\s*\([+-]?\d/i.test(cleanD)) return true;
@@ -617,8 +617,8 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
 
   if (taskType === 'grading') {
     if (freeKeyObj) {
+      // Keep 4-factor grading strictly on Flash-Lite first (prevents cross-model baseline drift & preserves 20-RPD Free Flash quota for clustering/synthesis)
       pushCandidate('gemini-3.5-flash-lite', freeKeyObj);
-      pushCandidate('gemini-3-flash-preview', freeKeyObj);
       pushCandidate('gemini-3.1-flash-lite', freeKeyObj);
     }
     if (paidKeyObj) {
@@ -631,7 +631,7 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
       pushCandidate('gemini-3.8-flash', freeKeyObj);
     }
     if (singleKeyObj) {
-      for (const m of ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite', 'gemini-3.6-flash']) {
+      for (const m of ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash']) {
         pushCandidate(m, singleKeyObj);
       }
     }
@@ -666,8 +666,8 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
       pushCandidate('gemini-3-flash-preview', freeKeyObj);
     }
     if (paidKeyObj) {
-      pushCandidate('gemini-3.6-flash', paidKeyObj);
       pushCandidate('gemini-3.8-flash', paidKeyObj);
+      pushCandidate('gemini-3.6-flash', paidKeyObj);
     }
     if (freeKeyObj) {
       pushCandidate('gemini-3.5-flash-lite', freeKeyObj);
@@ -832,9 +832,10 @@ Return ONLY valid JSON.`;
             let matchedInBatch = 0;
             chunk.forEach((item, idx) => {
               const match = parsed.find(r => r && r.index === idx);
-              // Never fabricate a 0.00 fallback if an item was omitted or truncated
+              // Never fabricate a 0.00 fallback if an item was omitted or truncated; scale min translated title length for genuinely short titles (e.g. "Caín" -> "Cain")
               const requiresTranslation = Boolean(item.lang || NATIVE_LANG_SOURCES.has(item.sourceId));
-              if (!match || typeof match.polarity !== 'number' || !match.explanation || (requiresTranslation && (!match.englishTitle || match.englishTitle.trim().length <= 10))) {
+              const minEnTitleLen = Math.min(11, Math.max(2, String(item.title || '').trim().length - 2));
+              if (!match || typeof match.polarity !== 'number' || !match.explanation || (requiresTranslation && (!match.englishTitle || match.englishTitle.trim().length < minEnTitleLen))) {
                 return;
               }
               matchedInBatch++;
@@ -842,7 +843,7 @@ Return ONLY valid JSON.`;
               const expSuffix = ` [Event Base: ${calc.eventBase >= 0 ? '+' : ''}${calc.eventBase.toFixed(2)} | Editorial Framing: ${calc.framingMod >= 0 ? '+' : ''}${calc.framingMod.toFixed(2)}]`;
               const rawExp = String(match.explanation).replace(/\s*\[Event Base:.*$/, '');
               const cleanSummary = typeof match.summary === 'string' && match.summary.trim().length > 25 ? match.summary.trim() : null;
-              const cleanEnTitle = typeof match.englishTitle === 'string' && match.englishTitle.trim().length > 10 ? match.englishTitle.trim() : null;
+              const cleanEnTitle = typeof match.englishTitle === 'string' && match.englishTitle.trim().length >= minEnTitleLen ? match.englishTitle.trim() : null;
               const cleanEnDesc = typeof match.englishSummary === 'string' && match.englishSummary.trim().length > 20 ? match.englishSummary.trim() : null;
               const cleanLoc = sanitizeArticleLocation(match.loc);
               const effectiveTitle = cleanEnTitle || item.title;
@@ -921,7 +922,7 @@ Return ONLY valid JSON.`;
     }
 
     if (i + BATCH_SIZE < orderedHeadlines.length) {
-      await new Promise(r => setTimeout(r, 800));
+      await new Promise(r => setTimeout(r, tierUsed === 'FREE' ? 1800 : 800));
     }
   }
 
@@ -2120,12 +2121,17 @@ function applyDeterministicHeadlineHygiene(c) {
  */
 function hasHeadlineOpenPreviewVsResolvedOutcome(storyText, summaryAndTitlesText) {
   const s = String(storyText || '');
-  if (!/\b(set\s+to|poised\s+to|expected\s+to|scheduled\s+to|slated\s+to|gears?\s+up(?:\s+to)?|prepares?\s+to|preparing\s+to|braces?\s+for|ahead\s+of\b(?!.*polls?\s+show)|await(?:s|ing)\b|mulls?\b|weighs?\b|considers?\b|considering\b|to\s+rule\s+on|to\s+vote\s+on|to\s+decide\s+on|on\s+the\s+brink\s+of|holds?\s+(?:high-stakes\s+|tight\s+)?(?:referendum|election|runoff|vote))\b/i.test(s)) {
+  const isOpenPreviewOrChamberAdvance =
+    /\b(set\s+to|poised\s+to|expected\s+to|scheduled\s+to|slated\s+to|gears?\s+up(?:\s+to)?|prepares?\s+to|preparing\s+to|braces?\s+for|ahead\s+of\b(?!.*polls?\s+show)|await(?:s|ing)\b|mulls?\b|weighs?\b|considers?\b|considering\b|to\s+rule\s+on|to\s+vote\s+on|to\s+decide\s+on|on\s+the\s+brink\s+of|holds?\s+(?:high-stakes\s+|tight\s+)?(?:referendum|election|runoff|vote))\b/i.test(s) ||
+    (/\b(?:house|senate|congress|parliament|lawmakers|assembly)\s+(?:advances?|passes?|approves?|clears?|sends?)\b/i.test(s) &&
+      /\b(?:bill|act|legislation|measure|package|reform)\b/i.test(s) &&
+      !/\b(?:signed\s+into\s+law|enacted|vetoed)\b/i.test(s));
+  if (!isOpenPreviewOrChamberAdvance) {
     return false;
   }
   const cleaned = String(summaryAndTitlesText || '')
-    .replace(/\b(?:will|would|could|might|may|can|should|expected\s+to|set\s+to|poised\s+to|scheduled\s+to|plans?\s+to|preparing\s+to|intends?\s+to|threatens?\s+to|hopes?\s+to|seeks?\s+to|if\s+[a-z]+\s+)\s+[a-z0-9\s,'"-]{1,65}/gi, ' ');
-  return /\b(issued\s+(?:a|an|its|the)\s+(?:landmark\s+|historic\s+|final\s+|formal\s+|binding\s+|unanimous\s+)?(?:ruling|verdict|judgment|judgement|decision|order)|convicted|acquitted|found\s+(?:[a-z]+\s+){0,4}(?:guilty|liable|responsible)|sentenced|ruled\s+that|determines?\s+that|concludes?\s+that|struck\s+down|upheld|overturned|officially\s+approved|formally\s+approved|voters\s+(?:decisively\s+)?(?:rejected|approved|backed|elected)|successfully\s+launched|lifted\s+off|appointed\s+administrators|entered\s+administration|won\s+the\s+(?:election|runoff|presidency|majority)|elected\s+(?:president|prime\s+minister)|signed\s+into\s+law|ratified|vetoed)\b/i.test(cleaned);
+    .replace(/\b(?:will|would|could|might|may|can|should|expected\s+to|set\s+to|poised\s+to|scheduled\s+to|plans?\s+to|preparing\s+to|intends?\s+to|threatens?\s+to|hopes?\s+to|seeks?\s+to|promised\s+to|promising\s+to|if\s+[a-z]+\s+)\s+[a-z0-9\s,'"-]{1,65}/gi, ' ');
+  return /\b(issued\s+(?:a|an|its|the)\s+(?:landmark\s+|historic\s+|final\s+|formal\s+|binding\s+|unanimous\s+)?(?:ruling|verdict|judgment|judgement|decision|order)|convicted|acquitted|found\s+(?:[a-z]+\s+){0,4}(?:guilty|liable|responsible)|sentenced|ruled\s+that|determines?\s+that|concludes?\s+that|struck\s+down|upheld|overturned|officially\s+approved|formally\s+approved|voters\s+(?:decisively\s+)?(?:rejected|approved|backed|elected)|successfully\s+launched|lifted\s+off|appointed\s+administrators|entered\s+administration|won\s+the\s+(?:election|runoff|presidency|majority)|elected\s+(?:president|prime\s+minister)|sign(?:s|ed)\s+(?:[a-z0-9,'"-]+\s+){0,12}into\s+law|enacted\s+into\s+law|ratified|veto(?:es|ed))\b/i.test(cleaned);
 }
 
 const HEADLINE_ENTITY_EXPANSIONS = {
@@ -2691,7 +2697,8 @@ Return JSON array in format:
           repairJsonArray: true,
           serviceTierMode: resolveSyncServiceTier(keyObj),
           flexTimeoutMs: 55000,
-          timeoutMs: 210000
+          timeoutMs: isFreeTier ? 210000 : 300000,
+          store: !isFreeTier
         });
         if (Array.isArray(parsed) && parsed.length > 0) {
           clusters = parsed;
@@ -4233,7 +4240,7 @@ async function consolidateEvolvingClusters(clusters, apiKey) {
     if (bPend !== aPend) return bPend - aPend;
     return a - b;
   });
-  if (activeOrigIndices.length < 2) return clusters;
+  if (activeOrigIndices.length === 0) return clusters;
   const origToPromptIdx = new Map();
   activeOrigIndices.forEach((origIdx, pIdx) => origToPromptIdx.set(origIdx, pIdx));
 
@@ -4797,7 +4804,14 @@ ${lines}${pairHintBlock}`;
         return NEWS_SOURCES.some(s => leadPrefix.includes(s.name.toLowerCase())) || /\b(outlets?|newsrooms?|agencies|media|press)\b/i.test(leadPrefix);
       })();
       let effectiveUType = uType;
-      if (!c._pendingUpdate?.isPreviewToOutcomeRepair && substantiveNoteStems.length >= 1) {
+      const priorNonAnticipatoryText = priorBaselineText.replace(
+        /\b(?:will|would|expected\s+to|set\s+to|poised\s+to|scheduled\s+to|slated\s+to|plans?\s+to|promis\w*\s+to)\s+sign\b/gi,
+        ' '
+      );
+      const crossesExecutiveEnactment =
+        /\b(?:sign(?:s|ed)\s+(?:[^.;]{0,85}\s+)?into\s+law|enacted\s+into\s+law|veto(?:es|ed))\b/i.test(noteText) &&
+        !/\b(?:sign(?:s|ed)\s+(?:[^.;]{0,85}\s+)?into\s+law|enacted\s+into\s+law|veto(?:es|ed))\b/i.test(priorNonAnticipatoryText);
+      if (!isPreviewResolvedNow && !crossesExecutiveEnactment && substantiveNoteStems.length >= 1) {
         const alreadyInBaseline = substantiveNoteStems.filter(s => priorBaselineStems.has(s)).length;
         const novelStemCount = substantiveNoteStems.length - alreadyInBaseline;
         const overlapRatio = alreadyInBaseline / substantiveNoteStems.length;
@@ -4827,10 +4841,14 @@ ${lines}${pairHintBlock}`;
       const initBaseNums = new Set((initBaseText.match(/\b\d+(?:[.,]\d+)?\b/g) || []).map(n => n.replace(/,/g, '')));
       const candNovelStems = substantiveNoteStems.filter(s => !initBaseStems.has(s));
       const candAllNums = (noteText.match(/\b\d+(?:[.,]\d+)?\b/g) || []).map(n => n.replace(/,/g, '')).filter(n => Number(n) > 1 && !/^(18|19|20)\d{2}$/.test(n));
-      const alreadyRecorded = hist.some(h => {
+      const alreadyRecorded = !crossesExecutiveEnactment && hist.some(h => {
         if (h.timestamp && h.timestamp === ts) return true;
         if (noteText && h.note && h.note.toLowerCase() === noteText.toLowerCase()) return true;
         if (newSummary && h.summary && h.summary.toLowerCase() === newSummary.toLowerCase()) return true;
+        if (isPreviewResolvedNow && h.note && !hasHeadlineOpenPreviewVsResolvedOutcome('set to decide', h.note)) {
+          // Do not treat an earlier unresolved preview history entry as an already-recorded resolved outcome
+          return false;
+        }
         if (substantiveNoteStems.length >= 2 && h.note && h.type !== 'initial') {
           const hStemsArr = extractCoherenceStems(h.note).filter(s => !outletNameStems.has(s));
           const hStems = new Set(hStemsArr);
@@ -6637,6 +6655,8 @@ async function main() {
 
   module.exports = {
     analyzeWithGemini,
+    buildModelTierPlan,
+    needsCleanEditorialSummary,
     computeFourFactorScore,
     getHeadlineTopicTokens,
     cleanHeadlineTitle,

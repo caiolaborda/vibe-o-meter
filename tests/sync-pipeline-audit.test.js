@@ -1,0 +1,400 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const Module = require('node:module');
+const path = require('node:path');
+
+const genaiPkgPath = require.resolve('@google/genai');
+const realGenAiModule = require('@google/genai');
+const { NEWS_SOURCES } = require('../scripts/sources-registry');
+
+test('1. callGeminiInteraction resumes interrupted multi-hop stream from continuation_token (stateful store:true omits input on hop 2)', async () => {
+  const createCalls = [];
+
+  class FakeGoogleGenAI {
+    constructor(opts) {
+      this.opts = opts;
+      this.interactions = {
+        create: async (params, reqOpts) => {
+          createCalls.push({ params, reqOpts });
+          if (createCalls.length === 1) {
+            return (async function* () {
+              yield { event_type: 'step.start' };
+              yield { event_type: 'step.delta', delta: { type: 'text', text: '[{"story":"Cluster A","ids":[0,1]},' } };
+              const err = new realGenAiModule.ContinuationInterruptedError({
+                message: 'interactions.create() timed out after 210000 ms before automatic continuation finished.',
+                cause: new Error('timeout'),
+                partialInteraction: { id: 'hop_1_id', status: 'requires_continuation' },
+                continuationToken: 'tok_resume_hop_2',
+                interactionId: 'hop_1_id',
+                continuationIds: ['hop_1_id']
+              });
+              throw err;
+            })();
+          }
+          return (async function* () {
+            yield { event_type: 'step.delta', delta: { type: 'text', text: '{"story":"Cluster B","ids":[2,3]}]' } };
+            yield {
+              event_type: 'interaction.completed',
+              interaction: {
+                id: 'hop_2_id',
+                status: 'completed',
+                usage: { total_input_tokens: 1200, total_cached_tokens: 900 }
+              }
+            };
+          })();
+        }
+      };
+    }
+  }
+
+  const clientPath = path.resolve(__dirname, '../scripts/gemini-client.js');
+  delete require.cache[clientPath];
+  const origCacheEntry = Module._cache[genaiPkgPath];
+  Module._cache[genaiPkgPath] = {
+    id: genaiPkgPath,
+    filename: genaiPkgPath,
+    loaded: true,
+    exports: {
+      ...realGenAiModule,
+      GoogleGenAI: FakeGoogleGenAI
+    }
+  };
+
+  try {
+    const { callGeminiInteraction } = require(clientPath);
+    const res = await callGeminiInteraction({
+      apiKey: 'fake-paid-key',
+      model: 'gemini-3.8-flash',
+      systemInstruction: 'Cluster dispatches',
+      input: 'LARGE_70K_DISPATCH_INPUT',
+      jsonMode: true,
+      repairJsonArray: true,
+      serviceTierMode: 'standard',
+      timeoutMs: 300000,
+      store: true
+    });
+
+    assert.equal(createCalls.length, 2, 'Expected initial call + 1 continuation resume hop');
+    assert.equal(createCalls[0].params.input, 'LARGE_70K_DISPATCH_INPUT');
+    assert.equal(createCalls[0].params.store, true);
+    assert.equal(
+      Object.prototype.hasOwnProperty.call(createCalls[1].params, 'input'),
+      false,
+      'Stateful hop 2 must omit input so server rebuilds from previous_interaction_id without re-uploading 70K tokens'
+    );
+    assert.equal(createCalls[1].params.previous_interaction_id, 'hop_1_id');
+    assert.equal(createCalls[1].params.continuation_token, 'tok_resume_hop_2');
+    assert.deepEqual(res.parsed, [
+      { story: 'Cluster A', ids: [0, 1] },
+      { story: 'Cluster B', ids: [2, 3] }
+    ]);
+  } finally {
+    if (origCacheEntry) Module._cache[genaiPkgPath] = origCacheEntry;
+    delete require.cache[clientPath];
+  }
+});
+
+test('2. buildModelTierPlan preserves 20-RPD Free Flash quota during grading and prefers 3.8-flash on Paid synthesis', () => {
+  const { buildModelTierPlan } = require('../scripts/sync');
+  const tiers = [
+    { tier: 'FREE', key: 'free_k' },
+    { tier: 'PAID', key: 'paid_k' }
+  ];
+
+  const gradingPlan = buildModelTierPlan(tiers, 'grading');
+  assert.equal(gradingPlan[0].model, 'gemini-3.5-flash-lite');
+  assert.equal(gradingPlan[0].keyObj.tier, 'FREE');
+  assert.equal(gradingPlan[1].model, 'gemini-3.1-flash-lite');
+  assert.equal(gradingPlan[1].keyObj.tier, 'FREE');
+  assert.equal(
+    gradingPlan.some(c => c.model === 'gemini-3-flash-preview'),
+    false,
+    '20-RPD gemini-3-flash-preview must not be burned on bulk article grading'
+  );
+
+  const synthPlan = buildModelTierPlan(tiers, 'editorial_synthesis');
+  const paidCandidates = synthPlan.filter(c => c.keyObj.tier === 'PAID').map(c => c.model);
+  assert.ok(
+    paidCandidates.indexOf('gemini-3.8-flash') < paidCandidates.indexOf('gemini-3.6-flash'),
+    `Expected gemini-3.8-flash [PAID] ahead of gemini-3.6-flash [PAID], got: ${paidCandidates.join(' -> ')}`
+  );
+});
+
+test('3. analyzeWithGemini accepts short non-English titles ("Caín" -> "Cain") while still rejecting lazy truncated translations on normal titles', async () => {
+  const clientPath = path.resolve(__dirname, '../scripts/gemini-client.js');
+  const syncPath = path.resolve(__dirname, '../scripts/sync.js');
+  delete require.cache[syncPath];
+  const realClient = require(clientPath);
+
+  require.cache[clientPath].exports = {
+    ...realClient,
+    callGeminiInteraction: async () => ({
+      parsed: [
+        {
+          index: 0,
+          polarity: -15,
+          reach: 25,
+          permanence: 20,
+          framing: -18,
+          category: 'opinion',
+          explanation: 'Column urges civic calm against political polarization.',
+          englishTitle: 'Cain',
+          englishSummary: 'Opinion column calling for calm against political factionalism.'
+        },
+        {
+          index: 1,
+          polarity: -30,
+          reach: 60,
+          permanence: 45,
+          framing: -10,
+          category: 'business',
+          explanation: 'Fiscal adjustment package targets spending cap.',
+          englishTitle: 'News', // Invalid 4-char truncation for a 62-char headline!
+          englishSummary: 'The government unveiled a comprehensive fiscal adjustment package.'
+        }
+      ]
+    })
+  };
+
+  try {
+    const { analyzeWithGemini } = require(syncPath);
+    const { results } = await analyzeWithGemini(
+      [
+        {
+          sourceId: 'elpaisamerica',
+          lang: 'es',
+          title: 'Caín',
+          description: 'Mucha calma con los cainitas.',
+          link: 'https://elpais.com/america/cain'
+        },
+        {
+          sourceId: 'oglobo',
+          lang: 'pt',
+          title: 'Governo apresenta pacote fiscal com impacto de R$ 100 bilhões',
+          description: 'Medidas incluem limite para crescimento de despesas.',
+          link: 'https://oglobo.globo.com/economia/pacote'
+        }
+      ],
+      [{ tier: 'FREE', key: 'free_k' }]
+    );
+
+    assert.equal(results.length, 1, 'Expected short valid "Cain" to succeed and truncated "News" on long headline to be rejected');
+    assert.equal(results[0].sourceId, 'elpaisamerica');
+    assert.equal(results[0].englishTitle, 'Cain');
+  } finally {
+    require.cache[clientPath].exports = realClient;
+    delete require.cache[syncPath];
+  }
+});
+
+test('4. Legislative chamber-passage -> executive signing into law triggers preview-to-outcome shift and is NOT suppressed as syndication echo', async () => {
+  const fs = require('node:fs');
+  const clientPath = path.resolve(__dirname, '../scripts/gemini-client.js');
+  const syncPath = path.resolve(__dirname, '../scripts/sync.js');
+  const auditLogPath = path.resolve(__dirname, '../data/cluster-updates-log.json');
+  const origAuditLog = fs.existsSync(auditLogPath) ? fs.readFileSync(auditLogPath, 'utf8') : null;
+  const origFetch = global.fetch;
+
+  delete require.cache[syncPath];
+  const realClient = require(clientPath);
+
+  // Prevent Decisions API pre-triage from making external HTTP requests during offline unit test
+  global.fetch = async () => ({
+    ok: false,
+    status: 503,
+    text: async () => 'offline test stub'
+  });
+
+  require.cache[clientPath].exports = {
+    ...realClient,
+    callGeminiInteraction: async ({ input }) => {
+      if (String(input).includes('US House Advances Energy Permitting and Data Center Bill')) {
+        return {
+          parsed: {
+            merges: [],
+            inPlaceDevelopments: [
+              {
+                index: 0,
+                updateType: 'material_shift',
+                story: 'Trump Signs Bipartisan Energy Permitting and Data Center Bill Into Law',
+                developmentNote: 'President Trump signs the bipartisan BAAJA energy permitting reform bill into law.',
+                summary: 'President Donald Trump signed the bipartisan BAAJA energy permitting reform bill into law following Senate and House passage, expediting energy project reviews while requiring AI data center developers to fund power grid upgrades.'
+              }
+            ],
+            lateralConnections: []
+          }
+        };
+      }
+      return { parsed: { merges: [], inPlaceDevelopments: [], lateralConnections: [] } };
+    }
+  };
+
+  try {
+    const {
+      hasHeadlineOpenPreviewVsResolvedOutcome,
+      consolidateEvolvingClusters
+    } = require(syncPath);
+
+    // 4a. Direct predicate checks
+    assert.equal(
+      hasHeadlineOpenPreviewVsResolvedOutcome(
+        'US House Advances Energy Permitting and Data Center Bill',
+        'President Donald Trump signed the bipartisan BAAJA energy permitting reform bill into law on Monday.'
+      ),
+      true,
+      'Chamber-advance headline + non-contiguous "signed ... into law" must resolve as preview -> outcome'
+    );
+    assert.equal(
+      hasHeadlineOpenPreviewVsResolvedOutcome(
+        'US House Advances Energy Permitting and Data Center Bill',
+        'Congress passed the bipartisan BAAJA energy permitting reform bill; President Trump is set to sign the bill into law.'
+      ),
+      false,
+      'Anticipatory "set to sign ... into law" must NOT prematurely trigger resolved outcome'
+    );
+
+    // 4b. Full consolidateEvolvingClusters pass (requires >= 4 clusters) with baseline containing "Trump set to sign" (8/8 stem collision except 3-letter "law")
+    const cluster = {
+      id: 'us-house-advances-energy-permitting-and-data-center-bill',
+      story: 'US House Advances Energy Permitting and Data Center Bill',
+      version: 3,
+      firstSeenAt: '2026-11-20T14:00:00.000Z',
+      lastDevelopedAt: '2026-12-06T18:00:00.000Z',
+      summary: "Following Senate passage on November 20, Congress passed the bipartisan BAAJA energy permitting reform bill, sending it to President Donald Trump's desk with the White House promising up to $1.5 trillion in new energy investment.",
+      developmentNote: 'Congress passes BAAJA permitting bill; Trump set to sign, promising $1.5 trillion in energy investment.',
+      evolutionHistory: [
+        {
+          version: 1,
+          timestamp: '2026-11-20T14:00:00.000Z',
+          headline: 'US Senate Passes Energy Permitting Bill',
+          note: 'Initial coverage',
+          updateType: 'initial'
+        },
+        {
+          version: 3,
+          timestamp: '2026-12-06T18:00:00.000Z',
+          headline: 'US House Advances Energy Permitting and Data Center Bill',
+          note: 'Congress passes BAAJA permitting bill; Trump set to sign, promising $1.5 trillion in energy investment.',
+          updateType: 'material_shift'
+        }
+      ],
+      coverage: [
+        {
+          sourceId: 'reuters',
+          sourceName: 'Reuters',
+          title: 'Trump signs bipartisan BAAJA energy permitting reform bill into law',
+          description: 'President Donald Trump signed the bipartisan energy permitting reform bill into law.',
+          pubDate: '2026-12-07T19:40:00.000Z',
+          link: 'https://reuters.com/energy-bill-signed',
+          sentiment: 0.18
+        },
+        {
+          sourceId: 'ap',
+          sourceName: 'Associated Press',
+          title: 'President Trump signs energy permitting and AI data center grid bill into law',
+          description: 'Trump enacted the BAAJA energy permitting reform measure at the White House.',
+          pubDate: '2026-12-07T19:45:00.000Z',
+          link: 'https://apnews.com/energy-bill-signed',
+          sentiment: 0.16
+        }
+      ],
+      _pendingUpdate: {
+        addedCount: 2,
+        addedOutlets: ['Reuters', 'Associated Press'],
+        addedHeadlines: [
+          'Trump signs bipartisan BAAJA energy permitting reform bill into law',
+          'President Trump signs energy permitting and AI data center grid bill into law'
+        ],
+        newestAddedMs: Date.parse('2026-12-07T19:45:00.000Z')
+      }
+    };
+
+    const makeInertCluster = (n, title, loc) => ({
+      id: `inert-cluster-${n}`,
+      story: title,
+      version: 1,
+      firstSeenAt: '2026-12-07T10:00:00.000Z',
+      summary: `${title} in ${loc}.`,
+      coverage: [
+        { sourceId: 'bbc', title, pubDate: '2026-12-07T10:00:00.000Z', link: `https://bbc.co.uk/${n}`, sentiment: 0.1 },
+        { sourceId: 'dw', title, pubDate: '2026-12-07T10:05:00.000Z', link: `https://dw.com/${n}`, sentiment: 0.1 }
+      ]
+    });
+
+    const updated = await consolidateEvolvingClusters(
+      [
+        cluster,
+        makeInertCluster(1, 'Gaia Space Telescope Releases New Milky Way Map', 'Munich'),
+        makeInertCluster(2, 'Archaeologists Uncover Medieval Town Remains in Estonia', 'Tallinn'),
+        makeInertCluster(3, 'Nigeria Declared Free of Ebola Outbreak by Health Ministry', 'Abuja')
+      ],
+      [{ tier: 'PAID', key: 'paid_k' }]
+    );
+    assert.equal(updated.length, 4);
+    assert.equal(updated[0].version, 4, 'Expected version bump from 3 -> 4 upon executive signing into law');
+    assert.match(updated[0].story, /Signs .* Into Law/i);
+    assert.match(updated[0].developmentNote, /signs .* into law/i);
+
+    // 4c. Subsequent syndication echo of the already-recorded signing must be suppressed (must NOT double-bump 4 -> 5)
+    updated[0]._pendingUpdate = {
+      addedCount: 1,
+      addedOutlets: ['BBC News'],
+      addedHeadlines: ['BBC: Trump signs bipartisan BAAJA energy permitting bill into law'],
+      newestAddedMs: Date.parse('2026-12-07T20:15:00.000Z')
+    };
+    require.cache[clientPath].exports.callGeminiInteraction = async () => ({
+      parsed: {
+        merges: [],
+        inPlaceDevelopments: [
+          {
+            index: 0,
+            updateType: 'material_shift',
+            story: 'Trump Signs Bipartisan Energy Permitting and Data Center Bill Into Law',
+            developmentNote: 'President Trump signs the bipartisan BAAJA energy permitting reform bill into law.',
+            summary: updated[0].summary
+          }
+        ],
+        lateralConnections: []
+      }
+    });
+    const secondPass = await consolidateEvolvingClusters(updated, [{ tier: 'PAID', key: 'paid_k' }]);
+    assert.equal(secondPass[0].version, 4, 'Duplicate post-signing syndication echo must stay at version 4');
+  } finally {
+    global.fetch = origFetch;
+    if (origAuditLog !== null) fs.writeFileSync(auditLogPath, origAuditLog, 'utf8');
+    require.cache[clientPath].exports = realClient;
+    delete require.cache[syncPath];
+  }
+});
+
+test('5. Daily News Egypt has Google News fallbackFeedUrl and strips bare Google News headline echoes', () => {
+  const { needsCleanEditorialSummary } = require('../scripts/sync');
+
+  const dne = NEWS_SOURCES.find(s => s.id === 'dailynewsegypt');
+  assert.ok(dne, 'dailynewsegypt must exist in NEWS_SOURCES');
+  assert.equal(dne.feedUrl, 'https://www.dailynewsegypt.com/feed/');
+  assert.match(dne.fallbackFeedUrl || '', /^https:\/\/news\.google\.com\/rss\/search\?q=site:dailynewsegypt\.com/);
+
+  const rep = NEWS_SOURCES.find(s => s.id === 'repubblica');
+  assert.ok(rep, 'repubblica must remain unchanged');
+  assert.equal(rep.fallbackFeedUrl, undefined);
+
+  assert.equal(
+    needsCleanEditorialSummary(
+      'Egypt signs $4bn green hydrogen agreement in Suez Canal Zone  Daily News Egypt',
+      'Egypt signs $4bn green hydrogen agreement in Suez Canal Zone - Daily News Egypt'
+    ),
+    true,
+    'Bare Google News headline echo ending with Daily News Egypt must be flagged as needing clean summary'
+  );
+  assert.equal(
+    needsCleanEditorialSummary(
+      'Egypt signed a binding $4bn green hydrogen framework agreement with European utilities in Cairo on Monday. Construction in the Suez Canal Economic Zone begins in Q2.',
+      'Egypt signs $4bn green hydrogen agreement in Suez Canal Zone'
+    ),
+    false,
+    'Genuine multi-sentence lead paragraph from primary feed must be preserved intact'
+  );
+});

@@ -471,6 +471,7 @@ const NEWS_SOURCES = [
     countryCode: 'eg',
     flag: '🇪🇬',
     feedUrl: 'https://www.dailynewsegypt.com/feed/',
+    fallbackFeedUrl: 'https://news.google.com/rss/search?q=site:dailynewsegypt.com+when:1d&hl=en-US&gl=US&ceid=US:en',
     excludeFluff: true
   },
   {

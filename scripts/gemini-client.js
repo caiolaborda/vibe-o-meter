@@ -7,7 +7,7 @@
  */
 
 const fs = require('fs');
-const { GoogleGenAI } = require('@google/genai');
+const { GoogleGenAI, ContinuationInterruptedError } = require('@google/genai');
 
 const MIN_THINKING_MAX_OUTPUT_TOKENS = 32768;
 const _flexCongestedByModel = new Map();
@@ -276,43 +276,93 @@ async function callGeminiInteraction({
               signal: abortCtrl.signal,
               ...(budgetMs > 0 ? { timeout: budgetMs } : {})
             };
-            const stream = await client.interactions.create(params, reqOpts);
             let accText = '';
             let completedInteraction = null;
             let workerStarted = false;
+            let lastCompletedHopId = null;
+            let lastHopContinuationToken = null;
 
-            for await (const rawEv of stream) {
-              if (settled) break;
-              const ev = (rawEv && rawEv.data && rawEv.data.event_type) ? rawEv.data : rawEv;
-              if (!ev) continue;
+            const consumeInteractionStream = async (streamObj) => {
+              for await (const rawEv of streamObj) {
+                if (settled) break;
+                const ev = (rawEv && rawEv.data && rawEv.data.event_type) ? rawEv.data : rawEv;
+                if (!ev) continue;
 
-              const evType = ev.event_type || '';
-              if (evType === 'error' || evType === 'interaction.failed' || ev.interaction?.status === 'failed') {
-                const errPayload = ev.error || ev.interaction?.error || ev;
-                const errMsg = typeof errPayload === 'string'
-                  ? errPayload
-                  : (errPayload?.message || JSON.stringify(errPayload));
-                const sseErr = new Error(`Gemini ${tier} error: ${errMsg}`);
-                const rawCode = Number(errPayload?.code || errPayload?.status);
-                sseErr.status = Number.isFinite(rawCode) && rawCode >= 400 ? rawCode : 503;
-                throw sseErr;
-              }
+                const evType = ev.event_type || '';
+                if (evType === 'error' || evType === 'interaction.failed' || ev.interaction?.status === 'failed') {
+                  const errPayload = ev.error || ev.interaction?.error || ev;
+                  const errMsg = typeof errPayload === 'string'
+                    ? errPayload
+                    : (errPayload?.message || JSON.stringify(errPayload));
+                  const sseErr = new Error(`Gemini ${tier} error: ${errMsg}`);
+                  const rawCode = Number(errPayload?.code || errPayload?.status);
+                  sseErr.status = Number(rawCode) >= 400 ? Number(rawCode) : 503;
+                  throw sseErr;
+                }
 
-              if (!workerStarted && (evType === 'step.start' || evType === 'step.delta')) {
-                workerStarted = true;
-                if (queueTimer) {
-                  clearTimeout(queueTimer);
-                  queueTimer = null;
+                if (!workerStarted && (evType === 'step.start' || evType === 'step.delta')) {
+                  workerStarted = true;
+                  if (queueTimer) {
+                    clearTimeout(queueTimer);
+                    queueTimer = null;
+                  }
+                }
+                if (workerStarted) {
+                  resetIdleTimer(safeReject);
+                }
+
+                if (evType === 'step.delta' && ev.delta?.type === 'text' && typeof ev.delta.text === 'string') {
+                  accText += ev.delta.text;
+                } else if (evType === 'interaction.completed') {
+                  completedInteraction = ev.interaction || null;
+                  if (ev.interaction?.id) lastCompletedHopId = ev.interaction.id;
+                  lastHopContinuationToken = ev.interaction?.status === 'requires_continuation'
+                    ? (ev.interaction?.continuation_token || null)
+                    : null;
                 }
               }
-              if (workerStarted) {
-                resetIdleTimer(safeReject);
-              }
+            };
 
-              if (evType === 'step.delta' && ev.delta?.type === 'text' && typeof ev.delta.text === 'string') {
-                accText += ev.delta.text;
-              } else if (evType === 'interaction.completed') {
-                completedInteraction = ev.interaction || null;
+            try {
+              const stream = await client.interactions.create(params, reqOpts);
+              await consumeInteractionStream(stream);
+            } catch (streamErr) {
+              const isInterrupted = (ContinuationInterruptedError && streamErr instanceof ContinuationInterruptedError) ||
+                Boolean(streamErr && streamErr.continuationToken);
+              const resumeToken = (isInterrupted && streamErr.continuationToken) ? streamErr.continuationToken : lastHopContinuationToken;
+              const resumeOwnerId = (isInterrupted && streamErr.interactionId) ? streamErr.interactionId : lastCompletedHopId;
+              if (resumeToken && !settled) {
+                // Extend totalTimer by up to 90s so an already-billed multi-hop continuation finishes instead of discarding hop 1
+                const resumeBudgetMs = 90000;
+                if (totalTimer) {
+                  clearTimeout(totalTimer);
+                  totalTimer = setTimeout(() => {
+                    safeReject(new Error(`Gemini ${tier} continuation resume timed out after ${Math.round(resumeBudgetMs / 1000)}s`));
+                  }, resumeBudgetMs + 500);
+                }
+                const statefulResume = Boolean(store === true && resumeOwnerId);
+                const resumeParams = statefulResume
+                  ? (() => {
+                      const { input: _omittedInput, ...restParams } = params;
+                      return {
+                        ...restParams,
+                        previous_interaction_id: resumeOwnerId,
+                        continuation_token: resumeToken
+                      };
+                    })()
+                  : {
+                      ...params,
+                      continuation_token: resumeToken
+                    };
+                console.log(`[Gemini Continuation] Resuming interrupted ${model} (${tier}) decode from continuation_token (stateful=${statefulResume}, charsSoFar=${accText.length})...`);
+                const resumeStream = await client.interactions.create(resumeParams, {
+                  maxRetries: 0,
+                  signal: abortCtrl.signal,
+                  timeout: resumeBudgetMs
+                });
+                await consumeInteractionStream(resumeStream);
+              } else {
+                throw streamErr;
               }
             }
 
