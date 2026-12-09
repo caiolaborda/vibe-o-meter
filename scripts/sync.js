@@ -607,11 +607,14 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
   const freeKeyObj = rawTiers.find(t => t.tier === 'FREE') || null;
   const paidKeyObj = rawTiers.find(t => t.tier === 'PAID') || null;
   const singleKeyObj = (!freeKeyObj && !paidKeyObj) ? rawTiers[0] : null;
+  // Introductory 50%-off pricing on gemini-3.8-flash ends Jan 1, 2027 (after which 3.8-flash == gemini-4-hydrogen at $0.75/$3.75 Flex)
+  const isPostJan2027Pricing = Date.now() >= Date.UTC(2027, 0, 1);
 
   const plan = [];
   const pushCandidate = (model, keyObj) => {
     if (!keyObj || !keyObj.key) return;
     if (exhaustedModelTiers.has(`${model}:${keyObj.tier}`)) return;
+    if (plan.some(p => p.model === model && p.keyObj.tier === keyObj.tier)) return;
     plan.push({ model, keyObj });
   };
 
@@ -624,62 +627,97 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
     if (paidKeyObj) {
       pushCandidate('gemini-3.5-flash-lite', paidKeyObj);
       pushCandidate('gemini-3.1-flash-lite', paidKeyObj);
-      pushCandidate('gemini-3.6-flash', paidKeyObj);
     }
     if (freeKeyObj) {
-      pushCandidate('gemini-3.6-flash', freeKeyObj);
       pushCandidate('gemini-3.8-flash', freeKeyObj);
+      pushCandidate('gemini-3.6-flash', freeKeyObj);
+    }
+    if (paidKeyObj) {
+      pushCandidate('gemini-3.8-flash', paidKeyObj);
+      pushCandidate('gemini-3.6-flash', paidKeyObj);
     }
     if (singleKeyObj) {
-      for (const m of ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash']) {
+      for (const m of ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash']) {
+        pushCandidate(m, singleKeyObj);
+      }
+    }
+  } else if (taskType === 'clustering_fast') {
+    // Structured cross-outlet dispatch ID grouping (delta-only on existing anchors):
+    // Use Free Flash/Lite first, then ultra-fast 5x-cheaper gemini-3.5-flash-lite Flex ($0.15/$1.25) on Paid overflow
+    if (freeKeyObj) {
+      pushCandidate('gemini-3.8-flash', freeKeyObj);
+      pushCandidate('gemini-3.6-flash', freeKeyObj);
+      pushCandidate('gemini-3-flash-preview', freeKeyObj);
+      pushCandidate('gemini-3.5-flash-lite', freeKeyObj);
+      pushCandidate('gemini-3.1-flash-lite', freeKeyObj);
+    }
+    if (paidKeyObj) {
+      pushCandidate('gemini-3.5-flash-lite', paidKeyObj);
+      pushCandidate('gemini-3.8-flash', paidKeyObj);
+      pushCandidate('gemini-4-hydrogen', paidKeyObj);
+      pushCandidate('gemini-3.6-flash', paidKeyObj);
+    }
+    if (singleKeyObj) {
+      for (const m of ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-hydrogen']) {
         pushCandidate(m, singleKeyObj);
       }
     }
   } else if (taskType === 'editorial_reasoning') {
-    // High-IQ State-Envelope shift/merge judge (1 call/hr on 50%-off Flex + 95%-off static prefix cache)
+    // High-IQ State-Envelope shift/merge judge: try Free-tier gemini-4-hydrogen ($0) FIRST before Paid Flex + 95%-off implicit prefix cache
+    if (freeKeyObj) {
+      pushCandidate('gemini-4-hydrogen', freeKeyObj);
+    }
     if (paidKeyObj) {
       pushCandidate('gemini-4-hydrogen', paidKeyObj);
-      pushCandidate('gemini-3.8-flash', paidKeyObj);
+      if (!isPostJan2027Pricing) {
+        pushCandidate('gemini-3.8-flash', paidKeyObj);
+      }
     }
     if (freeKeyObj) {
+      pushCandidate('gemini-3.8-flash', freeKeyObj);
       pushCandidate('gemini-3.6-flash', freeKeyObj);
       pushCandidate('gemini-3-flash-preview', freeKeyObj);
-      pushCandidate('gemini-3.8-flash', freeKeyObj);
     }
     if (paidKeyObj) {
-      pushCandidate('gemini-3.6-flash', paidKeyObj);
+      pushCandidate('gemini-3.8-flash', paidKeyObj);
       pushCandidate('gemini-3.5-flash-lite', paidKeyObj);
+      pushCandidate('gemini-3.6-flash', paidKeyObj);
     }
     if (freeKeyObj) {
       pushCandidate('gemini-3.5-flash-lite', freeKeyObj);
       pushCandidate('gemini-3.1-flash-lite', freeKeyObj);
     }
     if (singleKeyObj) {
-      for (const m of ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite']) {
+      for (const m of ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']) {
         pushCandidate(m, singleKeyObj);
       }
     }
   } else {
-    // 'editorial_synthesis' / 'editorial': clustering & multi-outlet dossier/location synthesis
+    // 'editorial_synthesis' / 'editorial': multi-outlet dossier, Why It Matters / What's Next & pinpoint location synthesis
     if (freeKeyObj) {
+      pushCandidate('gemini-4-hydrogen', freeKeyObj);
+      pushCandidate('gemini-3.8-flash', freeKeyObj);
       pushCandidate('gemini-3.6-flash', freeKeyObj);
       pushCandidate('gemini-3-flash-preview', freeKeyObj);
     }
     if (paidKeyObj) {
-      pushCandidate('gemini-3.8-flash', paidKeyObj);
+      if (isPostJan2027Pricing) {
+        // Post-Jan 1, 2027: gemini-4-hydrogen Flex == gemini-3.8-flash Flex ($0.75/$3.75)
+        pushCandidate('gemini-4-hydrogen', paidKeyObj);
+        pushCandidate('gemini-3.8-flash', paidKeyObj);
+      } else {
+        pushCandidate('gemini-3.8-flash', paidKeyObj);
+        pushCandidate('gemini-4-hydrogen', paidKeyObj);
+      }
+      pushCandidate('gemini-3.5-flash-lite', paidKeyObj);
       pushCandidate('gemini-3.6-flash', paidKeyObj);
     }
     if (freeKeyObj) {
       pushCandidate('gemini-3.5-flash-lite', freeKeyObj);
       pushCandidate('gemini-3.1-flash-lite', freeKeyObj);
-      pushCandidate('gemini-3.8-flash', freeKeyObj);
-    }
-    if (paidKeyObj) {
-      pushCandidate('gemini-3.5-flash-lite', paidKeyObj);
-      pushCandidate('gemini-4-hydrogen', paidKeyObj);
     }
     if (singleKeyObj) {
-      for (const m of ['gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen']) {
+      for (const m of ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']) {
         pushCandidate(m, singleKeyObj);
       }
     }
@@ -2653,12 +2691,19 @@ Rules:
   • "entities": 1 to 4 exact proper names of key people, organizations, or venues in the cluster.
   • "temporalKind": one of "point_event" (match, crash, ruling, single strike), "developing_arc" (multi-day crisis/negotiation), "announcement" (study/report/policy release), or "upcoming" (scheduled event).
   • "eventTime": null UNLESS the dispatches explicitly state when the underlying real-world event occurred relative to [pub: ...] (e.g. "at 12:15am morning of Monday 13th", "late Tuesday night", "over the weekend"). ONLY when explicitly source-backed, set { "startDate": "YYYY-MM-DD", "endDate": "YYYY-MM-DD" | null, "timeOfDay": "00:15 local" | "late night" | "weekend" | null, "precision": "exact_time" | "part_of_day" | "weekend" | "span" | "day", "label": "Mon Nov 13, 00:15 local" | "Weekend of Nov 14–15", "sourceBacked": true }.
+- COMPACT DELTA OUTPUT FOR EXISTING_CLUSTER MATCHES (TOKEN & LATENCY OPTIMIZATION):
+  • Whenever "ids" includes an EXISTING_CLUSTER index, its metadata is ALREADY stored — emit ONLY { "story": "Existing Cluster Title", "ids": [0, 45, 62] } (omit "summary", "domains", "concepts", "entities", "temporalKind", and "primaryLocation"; only include "eventTime" if new dispatches explicitly reveal a source-backed time not previously known).
+  • Emit the full metadata object ("summary", "domains", "concepts", "entities", "temporalKind", "eventTime", "primaryLocation", "ids") ONLY for brand-new clusters that do NOT include an EXISTING_CLUSTER index in "ids".
 - Return ONLY a JSON array. If no shared stories exist, return [].
 
-Return JSON array in format:
+Return JSON array in format (compact for EXISTING_CLUSTER matches, full for brand-new clusters):
 [
   {
-    "story": "Topic Title",
+    "story": "Existing Cluster Title",
+    "ids": [0, 45]
+  },
+  {
+    "story": "Brand New Topic Title",
     "summary": "1-2 sentence detail-packed summary with exact named actors, institutions, venues, figures, and mechanisms (no meta-coverage filler).",
     "domains": ["technology", "economy"],
     "concepts": ["semiconductors", "export-controls"],
@@ -2666,7 +2711,7 @@ Return JSON array in format:
     "temporalKind": "announcement",
     "eventTime": null,
     "primaryLocation": { "name": "Specific Venue/City, City/Region", "region": "State/Province, Country", "countryIso": "2-letter lowercase ISO code (e.g. 'us', 'gb', 'fr', 'ua', 'cn')", "lat": 51.5074, "lon": -0.1278, "zoom": 10 },
-    "ids": [0, 4, 12]
+    "ids": [4, 12]
   }
 ]`;
 
@@ -2675,7 +2720,7 @@ Return JSON array in format:
 
   let clusters = null;
   let activeCandidatesForIds = candidates;
-  const candidatePlan = buildModelTierPlan(apiKey, 'editorial_synthesis');
+  const candidatePlan = buildModelTierPlan(apiKey, 'clustering_fast');
   for (const { model: modelName, keyObj } of candidatePlan) {
     if (clusters) break;
     const modelTierKey = `${modelName}:${keyObj.tier}`;
@@ -2696,9 +2741,9 @@ Return JSON array in format:
           jsonMode: true,
           repairJsonArray: true,
           serviceTierMode: resolveSyncServiceTier(keyObj),
-          flexTimeoutMs: 55000,
+          flexTimeoutMs: 75000,
           timeoutMs: isFreeTier ? 210000 : 300000,
-          store: !isFreeTier
+          store: false
         });
         if (Array.isArray(parsed) && parsed.length > 0) {
           clusters = parsed;
@@ -3039,7 +3084,7 @@ Return JSON array in format:
         // If new articles joined, attach `_pendingUpdate` so the single consolidation pass can verify if a real development occurred.
         let finalId = null;
         let finalStory = cl.story;
-        let finalSummary = cl.summary || '';
+        let finalSummary = cl.summary || (!matchedPrev && matchingArticles[0] ? (matchingArticles[0].description || matchingArticles[0].title || '') : '');
         let prevVersion = 1;
         let prevFirstSeenAt = null;
         let prevLastDevelopedAt = null;
@@ -4066,6 +4111,19 @@ async function consolidateEvolvingClusters(clusters, apiKey) {
       ) {
         continue;
       }
+      const getPairEvalTag = (cObj) => `${cObj.id || slugify(cObj.story)}:v${cObj.version || 1}:o${cObj.outletCount || cObj.coverage?.length || 2}`;
+      const tagA = getPairEvalTag(clA);
+      const tagB = getPairEvalTag(clB);
+      const alreadyEvaluatedUnchangedPair =
+        !clA._pendingUpdate &&
+        !clB._pendingUpdate &&
+        Array.isArray(clA.evaluatedPairTags) &&
+        clA.evaluatedPairTags.includes(tagB) &&
+        Array.isArray(clB.evaluatedPairTags) &&
+        clB.evaluatedPairTags.includes(tagA);
+      if (alreadyEvaluatedUnchangedPair) {
+        continue;
+      }
       const isSeparateEpisodeOrSubject = isDirectPostRulingFollowUp
         ? false
         : hasDisjointProperSubjectMergeConflict(clA, clB, clusterStemFreq, maxClusterEntityFreq);
@@ -4481,8 +4539,8 @@ ${lines}${pairHintBlock}`;
             maxOutputTokens: 65536,
             jsonMode: true,
             serviceTierMode: resolveSyncServiceTier(keyObj),
-            flexTimeoutMs: 60000,
-            timeoutMs: 120000
+            flexTimeoutMs: 80000,
+            timeoutMs: 180000
           });
           parsed = respParsed;
           console.log(`[Clusters] Episode consolidation pass completed via ${modelName} [${keyObj.tier} key].`);
@@ -5176,7 +5234,27 @@ ${lines}${pairHintBlock}`;
       return finalList;
     };
 
+    const stampEvaluatedPairs = (consumedSet = new Set()) => {
+      if (!parsed) return;
+      const getPairEvalTag = (cObj) => `${cObj.id || slugify(cObj.story)}:v${cObj.version || 1}:o${cObj.outletCount || cObj.coverage?.length || 2}`;
+      for (const p of candidatePairHints.slice(0, 28)) {
+        if (consumedSet.has(p.origA) || consumedSet.has(p.origB)) continue;
+        const clA = clusters[p.origA];
+        const clB = clusters[p.origB];
+        if (!clA || !clB) continue;
+        const tagA = getPairEvalTag(clA);
+        const tagB = getPairEvalTag(clB);
+        const setA = new Set(Array.isArray(clA.evaluatedPairTags) ? clA.evaluatedPairTags : []);
+        const setB = new Set(Array.isArray(clB.evaluatedPairTags) ? clB.evaluatedPairTags : []);
+        setA.add(tagB);
+        setB.add(tagA);
+        clA.evaluatedPairTags = Array.from(setA).slice(-45);
+        clB.evaluatedPairTags = Array.from(setB).slice(-45);
+      }
+    };
+
     if (merges.length === 0) {
+      stampEvaluatedPairs();
       appendClusterUpdateAuditLog(auditLogEntries);
       if (materialInPlaceCount > 0 || clarificationInPlaceCount > 0) {
         console.log(`[Clusters] Verified ${materialInPlaceCount} material shifts and ${clarificationInPlaceCount} silent clarifications.`);
@@ -5455,6 +5533,8 @@ ${lines}${pairHintBlock}`;
       result.push(mergedClusterObj);
     }
 
+    stampEvaluatedPairs(consumed);
+
     clusters.forEach((c, idx) => {
       if (!consumed.has(idx)) result.push(c);
     });
@@ -5623,7 +5703,7 @@ STRICT EDITORIAL & CHRONOLOGICAL SYNTHESIS RULES:
    - Readers rely on this summary for the actual concrete details so they immediately know who, where, how much, and by what mechanism.
 2. STRICT NUMERICAL & FACTUAL PRESERVATION (NO RECENCY AMNESIA):
    - NEVER drop any concrete figure, casualty/arrest tally, dollar valuation, troop count, or multi-country/multi-city geographic scope present in the cluster's Headline, Current Draft Summary, Latest Development Note, or earlier Evolution Stages.
-3. TEMPORAL & ROLE HYGIENE (${currMonthYear.toUpperCase()} — NEVER INJECT PRE-CUTOFF TITLES):
+3. TEMPORAL & ROLE HYGIENE (NEVER INJECT PRE-CUTOFF TITLES):
    - Only attribute an active political, corporate, or institutional office/title to a person if that exact current title is explicitly stated in the Covering Dispatches below. Because offices, prime ministers, mayors, and ministers change over time, NEVER supply a person's former or pre-training-cutoff role from internal memory, and never refer to sitting 2026 administrations as "incoming".
 4. PLAIN JOURNALISTIC ENGLISH & BANNED CLICHÉS:
    - Keep 100% of the analytical depth, concrete mechanisms, incentives, and historical baselines, but write in clear, natural, everyday journalistic English rather than dense academic or bureaucratic jargon.
@@ -5681,8 +5761,8 @@ Return ONLY a valid JSON array matching this exact schema:
             jsonMode: true,
             repairJsonArray: true,
             serviceTierMode: resolveSyncServiceTier(keyObj),
-            flexTimeoutMs: 60000,
-            timeoutMs: 120000
+            flexTimeoutMs: 80000,
+            timeoutMs: 180000
           });
           if (Array.isArray(arr) && arr.length > 0) {
             parsedBatch = arr;
@@ -6408,7 +6488,7 @@ async function main() {
       } else if (hasHeavyBacklog && hoursSinceLastCluster < clusterIntervalHours && !forceCluster) {
         console.log(`[Backlog Trigger] 📥 Heavy ingest wave (${newlyAnalyzedCount} new articles analyzed, ${hoursSinceLastCluster.toFixed(1)}h since last cluster) — triggering immediate clustering pass.`);
       }
-      const clusteringPlan = buildModelTierPlan(geminiKeyTiers, 'editorial_synthesis');
+      const clusteringPlan = buildModelTierPlan(geminiKeyTiers, 'clustering_fast');
       const hasFreeClusteringSlot = clusteringPlan[0]?.keyObj?.tier === 'FREE';
       if (hasFreeClusteringSlot && newlyAnalyzedCount > 0) {
         console.log('[Sync] Pausing 6s before story clustering to avoid free-tier RPM/TPM collision...');
@@ -6608,11 +6688,19 @@ async function main() {
     summaryPayload.globalStats = { ...summaryPayload.globalStats, sharedStoryClusters: summaryPayload.sharedStoryClusters };
   }
 
-  // Save primary outputs (strip per-article `loc` from Vibe-O-Meter's own non-map data.json & summary.json to keep them lean; wire-map.json carries geolocated wire dispatches)
-  const stripArticleLocReplacer = (key, val) => (key === 'loc' ? undefined : val);
+  // Save primary outputs (strip per-article `loc` and internal `evaluatedPairTags` from public data.json & summary.json to keep them lean; wire-map.json carries geolocated wire dispatches)
+  const stripArticleLocReplacer = (key, val) => (key === 'loc' || key === 'evaluatedPairTags' ? undefined : val);
   fs.writeFileSync(DATA_FILE, JSON.stringify(fullPayload, null, 2), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'data.json'), JSON.stringify(fullPayload, stripArticleLocReplacer), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'summary.json'), JSON.stringify(summaryPayload, stripArticleLocReplacer), 'utf8');
+
+  // 7.5 Ensure today's 08:30 UK ISOBAR Storylines Constellations edition is pre-baked on Free/Flex (no-op in <1ms if already baked today)
+  try {
+    const { bakeConstellationsIfDue } = require('./bake-constellations');
+    await bakeConstellationsIfDue();
+  } catch (conErr) {
+    console.warn('[Sync] Non-blocking constellations pre-bake notice:', conErr.message);
+  }
 
   console.log('==============================================');
   console.log('✅ Sync Completed Successfully!');

@@ -3044,6 +3044,10 @@ function exportPublicJsonFeeds(fullPayload) {
         itemCount: wireMapItems.length,
         highSignalCount: wireMapPayload.highSignalCount
       },
+      constellations: {
+        path: 'data/constellations.json',
+        description: 'Pre-baked daily 08:30 UK ISOBAR Storyline Constellations edition (Stage 1 + Stage 2 Flex synthesis) for instant <15ms serverless rehydration.'
+      },
       summary: {
         path: 'data/summary.json',
         description: 'Lightweight 24h/48h dashboard payload combining global stats, active story clusters, and recent outlet dispatches.'

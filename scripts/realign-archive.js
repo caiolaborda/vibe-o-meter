@@ -97,7 +97,11 @@ Return ONLY valid JSON:
   ]
 }`;
 
-async function callGeminiJson(inputPrompt, apiKey, modelPreference = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite']) {
+const DEFAULT_REALIGN_MODELS = Date.now() >= Date.UTC(2027, 0, 1)
+  ? ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash']
+  : ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.6-flash'];
+
+async function callGeminiJson(inputPrompt, apiKey, modelPreference = DEFAULT_REALIGN_MODELS) {
   let lastErr = null;
   for (const model of modelPreference) {
     for (let attempt = 1; attempt <= 2; attempt++) {
@@ -111,8 +115,8 @@ async function callGeminiJson(inputPrompt, apiKey, modelPreference = ['gemini-3.
           maxOutputTokens: 32768,
           jsonMode: true,
           serviceTierMode: 'flex_with_fallback',
-          flexTimeoutMs: 60000,
-          timeoutMs: 120000
+          flexTimeoutMs: 80000,
+          timeoutMs: 180000
         });
         return { parsed, model };
       } catch (err) {

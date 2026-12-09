@@ -129,6 +129,19 @@ function extractInteractionText(interaction) {
   return '';
 }
 
+function isFlexServerCongestionError(err) {
+  const msg = String(err?.message || err || '').toLowerCase();
+  const status = err?.status || err?.statusCode || 0;
+  if (status === 429 || status === 503) return true;
+  return (
+    msg.includes('503') ||
+    msg.includes('429') ||
+    msg.includes('high demand') ||
+    msg.includes('service_unavailable') ||
+    msg.includes('resource_exhausted')
+  );
+}
+
 function isSheddableOrTimeoutError(err) {
   const msg = String(err?.message || err || '').toLowerCase();
   const status = err?.status || err?.statusCode || 0;
@@ -271,10 +284,13 @@ async function callGeminiInteraction({
 
         (async () => {
           try {
+            const sdkHttpTimeoutMs = budgetMs > 0
+              ? Math.max(budgetMs, 240000) + (queueBudgetMs > 0 ? queueBudgetMs : 0)
+              : 0;
             const reqOpts = {
               maxRetries: 0,
               signal: abortCtrl.signal,
-              ...(budgetMs > 0 ? { timeout: budgetMs } : {})
+              ...(sdkHttpTimeoutMs > 0 ? { timeout: sdkHttpTimeoutMs } : {})
             };
             let accText = '';
             let completedInteraction = null;
@@ -305,6 +321,16 @@ async function callGeminiInteraction({
                   if (queueTimer) {
                     clearTimeout(queueTimer);
                     queueTimer = null;
+                  }
+                  // Once Flex/Standard begins actively streaming, give full post-queue decode headroom
+                  // so large JSON arrays never get 499-aborted mid-output after waiting in the Flex queue;
+                  // idleTimer (45s without SSE events) still catches genuinely stalled connections immediately.
+                  if (totalTimer && budgetMs > 0) {
+                    clearTimeout(totalTimer);
+                    const activeDecodeBudgetMs = Math.max(budgetMs, 240000);
+                    totalTimer = setTimeout(() => {
+                      safeReject(new Error(`Gemini ${tier} active stream exceeded ${Math.round(activeDecodeBudgetMs / 1000)}s post-queue decode limit`));
+                    }, activeDecodeBudgetMs + 500);
                   }
                 }
                 if (workerStarted) {
@@ -418,7 +444,7 @@ async function callGeminiInteraction({
     if (Date.now() < modelCongestedUntil) {
       return await invokeTier('standard', timeoutMs, 0);
     }
-    const queueBudgetMs = Math.min(Math.max(Number(flexTimeoutMs) || 45000, 12000), 65000);
+    const queueBudgetMs = Math.min(Math.max(Number(flexTimeoutMs) || 60000, 12000), 110000);
     const t0 = Date.now();
     try {
       return await invokeTier('flex', timeoutMs, queueBudgetMs);
@@ -426,8 +452,12 @@ async function callGeminiInteraction({
       if (!isFlexFallbackEligibleError(flexErr)) {
         throw flexErr;
       }
-      _flexCongestedByModel.set(model, Date.now() + 3 * 60 * 1000);
-      console.log(`[Gemini Flex -> Standard] ${model} Flex unavailable after ${Date.now() - t0}ms (${String(flexErr.message || '').slice(0, 100)}); cooling down Flex on ${model} for 3m and falling back to Standard.`);
+      // Only quarantine Flex across the model for 3m on genuine 503/429 server congestion,
+      // not when a single large prompt hits its per-call queueBudgetMs.
+      if (isFlexServerCongestionError(flexErr)) {
+        _flexCongestedByModel.set(model, Date.now() + 3 * 60 * 1000);
+      }
+      console.log(`[Gemini Flex -> Standard] ${model} Flex unavailable after ${Date.now() - t0}ms (${String(flexErr.message || '').slice(0, 100)}); falling back to Standard.`);
       return await invokeTier('standard', timeoutMs, 0);
     }
   }

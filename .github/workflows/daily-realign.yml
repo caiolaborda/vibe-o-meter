@@ -41,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: npm ci || npm install
 
-      - name: Run Cross-Archive Realignment
+      - name: Run Cross-Archive Realignment & Pre-Bake 08:30 UK Storylines Constellations
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_PAID_API_KEY: ${{ secrets.GEMINI_PAID_API_KEY }}
@@ -51,6 +51,7 @@ jobs:
           else
             node scripts/realign-archive.js --batch
           fi
+          node scripts/bake-constellations.js --prepare-upcoming
 
       - name: Commit updated archive & feeds
         run: |

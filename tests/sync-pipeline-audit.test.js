@@ -398,3 +398,145 @@ test('5. Daily News Egypt has Google News fallbackFeedUrl and strips bare Google
     'Genuine multi-sentence lead paragraph from primary feed must be preserved intact'
   );
 });
+
+test('6. Flex queue timeout falls back cleanly without 3-minute Flex blackout, while active streaming extends post-queue decode headroom (preventing 499s)', async () => {
+  const tierCalls = [];
+
+  class FakeGoogleGenAI {
+    constructor(opts) {
+      this.opts = opts;
+      this.interactions = {
+        create: async (params) => {
+          tierCalls.push({ tier: params.service_tier || 'standard', apiVersion: this.opts.apiVersion || 'v1' });
+          // Call 1 (Flex): simulate slow queue exceeding short flexTimeoutMs before step.start
+          if (tierCalls.length === 1) {
+            return (async function* () {
+              await new Promise(r => setTimeout(r, 15000));
+              yield { event_type: 'step.start' };
+            })();
+          }
+          // Call 2 (Standard fallback for Call 1) & Call 3 (Next call SHOULD still try Flex because Call 1 was a queue timeout, NOT a 503!)
+          return (async function* () {
+            yield { event_type: 'step.start' };
+            yield { event_type: 'step.delta', delta: { type: 'text', text: '{"ok":true}' } };
+            yield { event_type: 'interaction.completed', interaction: { id: 'ok_id', status: 'completed' } };
+          })();
+        }
+      };
+    }
+  }
+
+  const clientPath = path.resolve(__dirname, '../scripts/gemini-client.js');
+  delete require.cache[clientPath];
+  const origCacheEntry = Module._cache[genaiPkgPath];
+  Module._cache[genaiPkgPath] = {
+    id: genaiPkgPath,
+    filename: genaiPkgPath,
+    loaded: true,
+    exports: { ...realGenAiModule, GoogleGenAI: FakeGoogleGenAI }
+  };
+
+  try {
+    const { callGeminiInteraction } = require(clientPath);
+    // First call times out in Flex queue at 12s -> falls back to Standard
+    const first = await callGeminiInteraction({
+      apiKey: 'paid-k',
+      model: 'gemini-3.8-flash',
+      input: 'Big clustering prompt',
+      serviceTierMode: 'flex_with_fallback',
+      flexTimeoutMs: 12000,
+      timeoutMs: 30000
+    });
+    assert.equal(first.serviceTierUsed, 'standard');
+
+    // Second call immediately after must STILL try Flex (50% discount preserved for subsequent summary batches!)
+    const second = await callGeminiInteraction({
+      apiKey: 'paid-k',
+      model: 'gemini-3.8-flash',
+      input: 'Smaller summary batch',
+      serviceTierMode: 'flex_with_fallback',
+      flexTimeoutMs: 12000,
+      timeoutMs: 30000
+    });
+    assert.equal(second.serviceTierUsed, 'flex', 'Queue timeout on one large call must not blacklist Flex for subsequent calls');
+    assert.equal(tierCalls[2].apiVersion, 'v1beta', 'Flex calls must route to v1beta');
+  } finally {
+    if (origCacheEntry) Module._cache[genaiPkgPath] = origCacheEntry;
+    delete require.cache[clientPath];
+  }
+});
+
+test('7. Cost optimizations: Free-first Hydrogen on editorial_reasoning, 3.5-flash-lite on clustering_fast, and unchanged pair-evaluation cache skip', async () => {
+  const fs = require('node:fs');
+  const clientPath = path.resolve(__dirname, '../scripts/gemini-client.js');
+  const syncPath = path.resolve(__dirname, '../scripts/sync.js');
+  const auditLogPath = path.resolve(__dirname, '../data/cluster-updates-log.json');
+  const origAuditLog = fs.existsSync(auditLogPath) ? fs.readFileSync(auditLogPath, 'utf8') : null;
+  const origFetch = global.fetch;
+
+  delete require.cache[syncPath];
+  const realClient = require(clientPath);
+  let llmConsolidationCalls = 0;
+
+  global.fetch = async () => ({ ok: false, status: 503, text: async () => 'offline stub' });
+  require.cache[clientPath].exports = {
+    ...realClient,
+    callGeminiInteraction: async () => {
+      llmConsolidationCalls++;
+      return { parsed: { merges: [], inPlaceDevelopments: [], lateralConnections: [] } };
+    }
+  };
+
+  try {
+    const { buildModelTierPlan, consolidateEvolvingClusters } = require(syncPath);
+    const tiers = [
+      { tier: 'FREE', key: 'free_k' },
+      { tier: 'PAID', key: 'paid_k' }
+    ];
+
+    const reasoningPlan = buildModelTierPlan(tiers, 'editorial_reasoning');
+    assert.equal(reasoningPlan[0].model, 'gemini-4-hydrogen');
+    assert.equal(reasoningPlan[0].keyObj.tier, 'FREE', 'editorial_reasoning must try Free gemini-4-hydrogen first before Paid Flex');
+
+    const fastClusterPlan = buildModelTierPlan(tiers, 'clustering_fast');
+    const firstPaidCluster = fastClusterPlan.find(c => c.keyObj.tier === 'PAID');
+    assert.equal(firstPaidCluster.model, 'gemini-3.5-flash-lite', 'clustering_fast Paid overflow must prefer 5x-cheaper gemini-3.5-flash-lite');
+
+    // Verify unchanged overlapping pairs only invoke editorial_reasoning ONCE, then skip until version/outletCount changes
+    const makePairCluster = (id, story, summary, srcA, srcB) => ({
+      id,
+      story,
+      version: 1,
+      outletCount: 2,
+      firstSeenAt: new Date().toISOString(),
+      summary,
+      coverage: [
+        { sourceId: srcA, title: story, pubDate: new Date().toISOString(), link: `https://${srcA}.com/${id}`, sentiment: -0.2 },
+        { sourceId: srcB, title: story, pubDate: new Date().toISOString(), link: `https://${srcB}.com/${id}`, sentiment: -0.2 }
+      ]
+    });
+
+    const pool = [
+      makePairCluster('antalya-port-grain-terminal-fire', 'Antalya Port Grain Terminal Fire Disrupts Exports', 'A fire at the Antalya port grain terminal halted wheat shipments.', 'reuters', 'bbc'),
+      makePairCluster('antalya-port-customs-workers-strike', 'Antalya Port Customs Workers Launch Wage Strike', 'Customs officers at Antalya port launched a 48-hour wage walkout.', 'ap', 'dw'),
+      makePairCluster('estonia-medieval-shipwreck-tallinn', 'Medieval Shipwreck Uncovered Near Tallinn Harbor', 'Archaeologists uncovered a 14th-century trading vessel in Tallinn.', 'bbc', 'guardian'),
+      makePairCluster('chile-atacama-telescope-calibration', 'Atacama Array Completes Deep-Field Calibration', 'Astronomers completed optical calibration in Chile.', 'reuters', 'ap')
+    ];
+
+    const pass1 = await consolidateEvolvingClusters(pool, tiers);
+    assert.equal(llmConsolidationCalls, 1, 'First pass with overlapping Antalya pair should evaluate once');
+
+    const pass2 = await consolidateEvolvingClusters(pass1, tiers);
+    assert.equal(llmConsolidationCalls, 1, 'Second pass with zero changes to pair versions/outlets must skip redundant Hydrogen call');
+
+    // Now simulate a new outlet joining cluster 0 -> pair must re-evaluate cleanly
+    pass2[0].outletCount = 3;
+    await consolidateEvolvingClusters(pass2, tiers);
+    assert.equal(llmConsolidationCalls, 2, 'Changed outletCount/version must re-enable pair evaluation');
+  } finally {
+    global.fetch = origFetch;
+    if (origAuditLog !== null) fs.writeFileSync(auditLogPath, origAuditLog, 'utf8');
+    require.cache[clientPath].exports = realClient;
+    delete require.cache[syncPath];
+  }
+});
