@@ -7,6 +7,10 @@ on:
         required: false
         type: string
         default: 'pulse-1'
+      respect_cooldown:
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -19,12 +23,12 @@ jobs:
     name: Fetch RSS & Analyze Vibes
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     concurrency:
-      group: 'pages'
+      group: 'vibe-data-sync'
       cancel-in-progress: false
+    outputs:
+      has_changes: ${{ steps.commit_step.outputs.has_changes }}
+      upload_ok: ${{ steps.upload_pages.outcome }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,10 +36,10 @@ jobs:
           ref: main
           fetch-depth: 1
 
-      - name: Check schedule cooldown (20m)
+      - name: Check schedule cooldown (16m)
         id: cooldown
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.pulse_id }}" != "pulse-1" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.pulse_id }}" != "pulse-1" ] || [ "${{ inputs.respect_cooldown }}" = "true" ]; then
             SKIP=$(node -e "
               try {
                 const s = JSON.parse(require('fs').readFileSync('public/data/summary.json', 'utf8'));
@@ -118,12 +122,24 @@ jobs:
           name: github-pages-${{ inputs.pulse_id }}
           path: 'public/'
 
+  deploy:
+    name: Publish GitHub Pages
+    needs: sync
+    if: needs.sync.outputs.has_changes == 'true' && needs.sync.outputs.upload_ok == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: 'pages'
+      cancel-in-progress: false
+    steps:
       - name: Allow artifact index to settle
-        if: steps.cooldown.outputs.skip != 'true' && steps.commit_step.outputs.has_changes == 'true' && steps.upload_pages.outcome == 'success'
         run: sleep 3
 
       - name: Deploy to GitHub Pages
-        if: steps.cooldown.outputs.skip != 'true' && steps.commit_step.outputs.has_changes == 'true' && steps.upload_pages.outcome == 'success'
         id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4

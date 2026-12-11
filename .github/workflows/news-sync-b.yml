@@ -6,6 +6,12 @@ on:
     - cron: '28 * * * *'
     - cron: '58 * * * *'
   workflow_dispatch:
+    inputs:
+      baton:
+        description: 'Automated relay baton handoff (1 = respect 16m cooldown)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -23,6 +29,7 @@ jobs:
     uses: ./.github/workflows/sync-pulse.yml
     with:
       pulse_id: pulse-1
+      respect_cooldown: ${{ inputs.baton == '1' }}
     secrets: inherit
 
   wait-1:
@@ -353,17 +360,68 @@ jobs:
     needs: pulse-18
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
+    permissions:
+      actions: write
+      contents: read
     steps:
-      - name: Wait 22m then hand baton to news-sync-c.yml if cron has not already stepped in
+      - name: Wait 22m then hand baton to news-sync-c.yml if no fresher relay chain is active
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+          REPO_SLUG: ${{ github.repository }}
         run: |
           sleep 1320
-          curl -fsSL -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/news-sync-c.yml/dispatches" \
-            -d '{"ref":"main"}' || true
+          SHOULD_DISPATCH=$(node -e '
+            (async () => {
+              try {
+                const res = await fetch(`https://api.github.com/repos/${process.env.REPO_SLUG}/actions/runs?status=in_progress&per_page=20`, {
+                  headers: {
+                    Accept: "application/vnd.github+json",
+                    Authorization: `Bearer ${process.env.GH_TOKEN}`,
+                    "X-GitHub-Api-Version": "2022-11-28",
+                    "User-Agent": "vibe-relay-baton"
+                  }
+                });
+                if (!res.ok) { process.stdout.write("true"); return; }
+                const data = await res.json();
+                const runs = Array.isArray(data.workflow_runs) ? data.workflow_runs : [];
+                const freshRelay = runs.find(r =>
+                  String(r.id) !== String(process.env.CURRENT_RUN_ID) &&
+                  typeof r.name === "string" &&
+                  r.name.startsWith("Autonomous News Ingestion") &&
+                  ((Date.now() - Date.parse(r.created_at)) / 3600000) < 6.5
+                );
+                if (freshRelay) {
+                  console.error(`Active relay run ${freshRelay.id} (${freshRelay.name}, created ${freshRelay.created_at}) already running — skipping redundant baton.`);
+                  process.stdout.write("false");
+                } else {
+                  process.stdout.write("true");
+                }
+              } catch (err) {
+                console.error("Active-run probe warning:", err.message);
+                process.stdout.write("true");
+              }
+            })();
+          ')
+          if [ "$SHOULD_DISPATCH" = "true" ]; then
+            HTTP_CODE=$(curl -sS -o /tmp/dispatch_out.txt -w "%{http_code}" -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/$REPO_SLUG/actions/workflows/news-sync-c.yml/dispatches" \
+              -d '{"ref":"main","inputs":{"baton":"1"}}' || echo "000")
+            echo "Relay baton dispatch to news-sync-c.yml returned HTTP $HTTP_CODE"
+            if [ "$HTTP_CODE" != "204" ]; then
+              cat /tmp/dispatch_out.txt || true
+              sleep 5
+              HTTP_CODE2=$(curl -sS -o /tmp/dispatch_out2.txt -w "%{http_code}" -X POST \
+                -H "Accept: application/vnd.github+json" \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                -H "X-GitHub-Api-Version: 2022-11-28" \
+                "https://api.github.com/repos/$REPO_SLUG/actions/workflows/news-sync-c.yml/dispatches" \
+                -d '{"ref":"main","inputs":{"baton":"1"}}' || echo "000")
+              echo "Retry baton dispatch returned HTTP $HTTP_CODE2"
+            fi
+          fi
