@@ -1,12 +1,12 @@
 {
   "dataset": "vibe-o-meter/outlets",
-  "lastUpdated": "2026-12-17T03:40:50.762Z",
+  "lastUpdated": "2026-12-17T04:09:15.693Z",
   "globalSentiment": -0.11,
   "editorialSummaryDate": "2026-12-17",
   "editorialSummary": "Civilization reached peak form today as superpowers carved up silicon pacts at a [Florida golf club](https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/), Nvidia's embattled boss endured [closed-door congressional grilling](https://www.cnbc.com/make-it/2026/12/16/jensen-huang-ceo-accountability.html), and cyberattacks [shut down Australian supermarkets](https://cincodias.elpais.com/companias/2026-12-16/un-ciberataque-tumba-hasta-2027-la-compra-online-en-la-mayor-cadena-de-supermercados-de-australia.html) until 2027. Luckily, scientists successfully grew [beating embryos outside the womb](https://english.elpais.com/science-tech/2026-12-14/the-development-of-mouse-embryos-outside-the-uterus-opens-up-the-possibility-of-doing-the-same-in-humans.html), offering future generations the chance to skip human gestation entirely.",
   "categoryAverages": {
-    "politics": -0.087,
     "technology": -0.094,
+    "politics": -0.087,
     "climate": -0.166,
     "entertainment": 0,
     "health": -0.113,
@@ -46,6 +46,54 @@
     "GLOBAL": 6
   },
   "outlets": [
+    {
+      "id": "pravdaua",
+      "name": "Ukrainska Pravda",
+      "region": "EU",
+      "countryCode": "ua",
+      "initials": "UPR",
+      "color": "#b91c1c",
+      "averageSentiment24h": -0.299,
+      "averageSentimentAllTime": -0.275,
+      "deltaVsBaseline": -0.024,
+      "articleCount24h": 48,
+      "articleCountArchive": 500,
+      "distribution24h": {
+        "positive": 0,
+        "neutral": 16,
+        "negative": 32
+      },
+      "rhetoric": {
+        "spinIntensity": 18,
+        "meanFraming": -9.7,
+        "wireNeutralPct": 55,
+        "alarmistPct": 25,
+        "hypePct": 5,
+        "sampleCount": 500
+      },
+      "rhetoric24h": {
+        "spinIntensity": 21.6,
+        "meanFraming": -13.8,
+        "wireNeutralPct": 50,
+        "alarmistPct": 35,
+        "hypePct": 4,
+        "sampleCount": 48
+      },
+      "topicAverages24h": {
+        "world": {
+          "averageSentiment": -0.352,
+          "articleCount": 37
+        },
+        "politics": {
+          "averageSentiment": -0.145,
+          "articleCount": 10
+        },
+        "science": {
+          "averageSentiment": 0.1,
+          "articleCount": 1
+        }
+      }
+    },
     {
       "id": "unnews",
       "name": "UN News",
@@ -94,54 +142,6 @@
         },
         "science": {
           "averageSentiment": 0.413,
-          "articleCount": 1
-        }
-      }
-    },
-    {
-      "id": "pravdaua",
-      "name": "Ukrainska Pravda",
-      "region": "EU",
-      "countryCode": "ua",
-      "initials": "UPR",
-      "color": "#b91c1c",
-      "averageSentiment24h": -0.298,
-      "averageSentimentAllTime": -0.275,
-      "deltaVsBaseline": -0.023,
-      "articleCount24h": 49,
-      "articleCountArchive": 500,
-      "distribution24h": {
-        "positive": 0,
-        "neutral": 16,
-        "negative": 33
-      },
-      "rhetoric": {
-        "spinIntensity": 18,
-        "meanFraming": -9.7,
-        "wireNeutralPct": 55,
-        "alarmistPct": 25,
-        "hypePct": 5,
-        "sampleCount": 500
-      },
-      "rhetoric24h": {
-        "spinIntensity": 21.4,
-        "meanFraming": -13.7,
-        "wireNeutralPct": 51,
-        "alarmistPct": 35,
-        "hypePct": 4,
-        "sampleCount": 49
-      },
-      "topicAverages24h": {
-        "world": {
-          "averageSentiment": -0.349,
-          "articleCount": 38
-        },
-        "politics": {
-          "averageSentiment": -0.145,
-          "articleCount": 10
-        },
-        "science": {
-          "averageSentiment": 0.1,
           "articleCount": 1
         }
       }
@@ -250,14 +250,14 @@
       "countryCode": "qa",
       "initials": "AJ",
       "color": "#ff9900",
-      "averageSentiment24h": -0.224,
-      "averageSentimentAllTime": -0.219,
-      "deltaVsBaseline": -0.005,
+      "averageSentiment24h": -0.219,
+      "averageSentimentAllTime": -0.218,
+      "deltaVsBaseline": -0.001,
       "articleCount24h": 85,
       "articleCountArchive": 500,
       "distribution24h": {
-        "positive": 1,
-        "neutral": 37,
+        "positive": 2,
+        "neutral": 36,
         "negative": 47
       },
       "rhetoric": {
@@ -269,17 +269,17 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 17.4,
-        "meanFraming": -10.8,
-        "wireNeutralPct": 55,
+        "spinIntensity": 17.6,
+        "meanFraming": -10.4,
+        "wireNeutralPct": 54,
         "alarmistPct": 26,
-        "hypePct": 5,
+        "hypePct": 6,
         "sampleCount": 85
       },
       "topicAverages24h": {
         "business": {
-          "averageSentiment": -0.08,
-          "articleCount": 8
+          "averageSentiment": -0.033,
+          "articleCount": 9
         },
         "world": {
           "averageSentiment": -0.33,
@@ -287,7 +287,7 @@
         },
         "politics": {
           "averageSentiment": -0.086,
-          "articleCount": 20
+          "articleCount": 19
         },
         "technology": {
           "averageSentiment": -0.132,
@@ -319,17 +319,17 @@
       "initials": "DW",
       "color": "#002b49",
       "averageSentiment24h": -0.208,
-      "averageSentimentAllTime": -0.177,
-      "deltaVsBaseline": -0.031,
-      "articleCount24h": 28,
+      "averageSentimentAllTime": -0.178,
+      "deltaVsBaseline": -0.03,
+      "articleCount24h": 29,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 1,
         "neutral": 11,
-        "negative": 16
+        "negative": 17
       },
       "rhetoric": {
-        "spinIntensity": 13.1,
+        "spinIntensity": 13,
         "meanFraming": -3.5,
         "wireNeutralPct": 71,
         "alarmistPct": 13,
@@ -337,14 +337,18 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 16.8,
-        "meanFraming": -6.1,
-        "wireNeutralPct": 57,
+        "spinIntensity": 16.6,
+        "meanFraming": -6.2,
+        "wireNeutralPct": 59,
         "alarmistPct": 21,
-        "hypePct": 4,
-        "sampleCount": 28
+        "hypePct": 3,
+        "sampleCount": 29
       },
       "topicAverages24h": {
+        "world": {
+          "averageSentiment": -0.309,
+          "articleCount": 13
+        },
         "business": {
           "averageSentiment": 0.087,
           "articleCount": 4
@@ -352,10 +356,6 @@
         "politics": {
           "averageSentiment": -0.168,
           "articleCount": 8
-        },
-        "world": {
-          "averageSentiment": -0.318,
-          "articleCount": 12
         },
         "health": {
           "averageSentiment": -0.384,
@@ -895,18 +895,18 @@
       "countryCode": "gb",
       "initials": "GD",
       "color": "#005689",
-      "averageSentiment24h": -0.152,
-      "averageSentimentAllTime": -0.143,
+      "averageSentiment24h": -0.151,
+      "averageSentimentAllTime": -0.142,
       "deltaVsBaseline": -0.009,
-      "articleCount24h": 131,
+      "articleCount24h": 133,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 3,
-        "neutral": 67,
-        "negative": 61
+        "neutral": 68,
+        "negative": 62
       },
       "rhetoric": {
-        "spinIntensity": 18.6,
+        "spinIntensity": 18.5,
         "meanFraming": -1.3,
         "wireNeutralPct": 53,
         "alarmistPct": 18,
@@ -914,17 +914,17 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 20.2,
-        "meanFraming": -3.4,
-        "wireNeutralPct": 43,
+        "spinIntensity": 20.1,
+        "meanFraming": -3.2,
+        "wireNeutralPct": 44,
         "alarmistPct": 21,
         "hypePct": 15,
-        "sampleCount": 131
+        "sampleCount": 133
       },
       "topicAverages24h": {
         "world": {
-          "averageSentiment": -0.319,
-          "articleCount": 24
+          "averageSentiment": -0.313,
+          "articleCount": 25
         },
         "politics": {
           "averageSentiment": -0.156,
@@ -955,8 +955,8 @@
           "articleCount": 7
         },
         "business": {
-          "averageSentiment": -0.17,
-          "articleCount": 11
+          "averageSentiment": -0.152,
+          "articleCount": 12
         },
         "sports": {
           "averageSentiment": -0.383,
@@ -982,11 +982,11 @@
       "averageSentiment24h": -0.149,
       "averageSentimentAllTime": -0.137,
       "deltaVsBaseline": -0.012,
-      "articleCount24h": 28,
+      "articleCount24h": 29,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 2,
-        "neutral": 13,
+        "neutral": 14,
         "negative": 13
       },
       "rhetoric": {
@@ -998,21 +998,21 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 14,
-        "meanFraming": -7,
-        "wireNeutralPct": 68,
-        "alarmistPct": 18,
+        "spinIntensity": 13.7,
+        "meanFraming": -6.6,
+        "wireNeutralPct": 69,
+        "alarmistPct": 17,
         "hypePct": 0,
-        "sampleCount": 28
+        "sampleCount": 29
       },
       "topicAverages24h": {
+        "world": {
+          "averageSentiment": -0.21,
+          "articleCount": 9
+        },
         "business": {
           "averageSentiment": 0.014,
           "articleCount": 5
-        },
-        "world": {
-          "averageSentiment": -0.217,
-          "articleCount": 8
         },
         "climate": {
           "averageSentiment": -0.386,
@@ -1029,15 +1029,87 @@
       }
     },
     {
+      "id": "abcau",
+      "name": "ABC News Australia",
+      "region": "APAC",
+      "countryCode": "au",
+      "initials": "ABC",
+      "color": "#0d9488",
+      "averageSentiment24h": -0.137,
+      "averageSentimentAllTime": -0.128,
+      "deltaVsBaseline": -0.009,
+      "articleCount24h": 99,
+      "articleCountArchive": 500,
+      "distribution24h": {
+        "positive": 1,
+        "neutral": 56,
+        "negative": 42
+      },
+      "rhetoric": {
+        "spinIntensity": 16,
+        "meanFraming": -2.2,
+        "wireNeutralPct": 61,
+        "alarmistPct": 12,
+        "hypePct": 11,
+        "sampleCount": 500
+      },
+      "rhetoric24h": {
+        "spinIntensity": 17.5,
+        "meanFraming": -4.7,
+        "wireNeutralPct": 52,
+        "alarmistPct": 15,
+        "hypePct": 14,
+        "sampleCount": 99
+      },
+      "topicAverages24h": {
+        "business": {
+          "averageSentiment": -0.122,
+          "articleCount": 15
+        },
+        "world": {
+          "averageSentiment": -0.213,
+          "articleCount": 36
+        },
+        "technology": {
+          "averageSentiment": -0.241,
+          "articleCount": 6
+        },
+        "politics": {
+          "averageSentiment": -0.061,
+          "articleCount": 16
+        },
+        "entertainment": {
+          "averageSentiment": 0.004,
+          "articleCount": 4
+        },
+        "sports": {
+          "averageSentiment": -0.041,
+          "articleCount": 7
+        },
+        "climate": {
+          "averageSentiment": 0.047,
+          "articleCount": 4
+        },
+        "other": {
+          "averageSentiment": -0.063,
+          "articleCount": 7
+        },
+        "health": {
+          "averageSentiment": -0.292,
+          "articleCount": 4
+        }
+      }
+    },
+    {
       "id": "skynews",
       "name": "Sky News",
       "region": "UK",
       "countryCode": "gb",
       "initials": "SKY",
       "color": "#f22613",
-      "averageSentiment24h": -0.136,
-      "averageSentimentAllTime": -0.197,
-      "deltaVsBaseline": 0.061,
+      "averageSentiment24h": -0.132,
+      "averageSentimentAllTime": -0.198,
+      "deltaVsBaseline": 0.066,
       "articleCount24h": 16,
       "articleCountArchive": 500,
       "distribution24h": {
@@ -1046,24 +1118,24 @@
         "negative": 5
       },
       "rhetoric": {
-        "spinIntensity": 16.6,
-        "meanFraming": -5.3,
+        "spinIntensity": 16.7,
+        "meanFraming": -5.4,
         "wireNeutralPct": 59,
         "alarmistPct": 17,
         "hypePct": 9,
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 17.8,
-        "meanFraming": -4.7,
-        "wireNeutralPct": 56,
-        "alarmistPct": 31,
+        "spinIntensity": 16.6,
+        "meanFraming": -3.4,
+        "wireNeutralPct": 63,
+        "alarmistPct": 25,
         "hypePct": 13,
         "sampleCount": 16
       },
       "topicAverages24h": {
         "climate": {
-          "averageSentiment": -0.402,
+          "averageSentiment": -0.365,
           "articleCount": 2
         },
         "sports": {
@@ -1093,78 +1165,6 @@
         "health": {
           "averageSentiment": -0.102,
           "articleCount": 1
-        }
-      }
-    },
-    {
-      "id": "abcau",
-      "name": "ABC News Australia",
-      "region": "APAC",
-      "countryCode": "au",
-      "initials": "ABC",
-      "color": "#0d9488",
-      "averageSentiment24h": -0.134,
-      "averageSentimentAllTime": -0.127,
-      "deltaVsBaseline": -0.007,
-      "articleCount24h": 98,
-      "articleCountArchive": 500,
-      "distribution24h": {
-        "positive": 1,
-        "neutral": 56,
-        "negative": 41
-      },
-      "rhetoric": {
-        "spinIntensity": 15.9,
-        "meanFraming": -2,
-        "wireNeutralPct": 62,
-        "alarmistPct": 11,
-        "hypePct": 11,
-        "sampleCount": 500
-      },
-      "rhetoric24h": {
-        "spinIntensity": 17.2,
-        "meanFraming": -3.9,
-        "wireNeutralPct": 54,
-        "alarmistPct": 14,
-        "hypePct": 15,
-        "sampleCount": 98
-      },
-      "topicAverages24h": {
-        "business": {
-          "averageSentiment": -0.108,
-          "articleCount": 13
-        },
-        "world": {
-          "averageSentiment": -0.217,
-          "articleCount": 35
-        },
-        "politics": {
-          "averageSentiment": -0.072,
-          "articleCount": 18
-        },
-        "entertainment": {
-          "averageSentiment": 0.007,
-          "articleCount": 5
-        },
-        "sports": {
-          "averageSentiment": -0.041,
-          "articleCount": 7
-        },
-        "climate": {
-          "averageSentiment": 0.047,
-          "articleCount": 4
-        },
-        "other": {
-          "averageSentiment": -0.063,
-          "articleCount": 7
-        },
-        "technology": {
-          "averageSentiment": -0.235,
-          "articleCount": 5
-        },
-        "health": {
-          "averageSentiment": -0.292,
-          "articleCount": 4
         }
       }
     },
@@ -1233,6 +1233,78 @@
         "climate": {
           "averageSentiment": -0.452,
           "articleCount": 2
+        }
+      }
+    },
+    {
+      "id": "bbc",
+      "name": "BBC News",
+      "region": "UK",
+      "countryCode": "gb",
+      "initials": "BBC",
+      "color": "#ff3f3f",
+      "averageSentiment24h": -0.127,
+      "averageSentimentAllTime": -0.146,
+      "deltaVsBaseline": 0.019,
+      "articleCount24h": 69,
+      "articleCountArchive": 500,
+      "distribution24h": {
+        "positive": 0,
+        "neutral": 46,
+        "negative": 23
+      },
+      "rhetoric": {
+        "spinIntensity": 13.5,
+        "meanFraming": -1.5,
+        "wireNeutralPct": 71,
+        "alarmistPct": 11,
+        "hypePct": 7,
+        "sampleCount": 500
+      },
+      "rhetoric24h": {
+        "spinIntensity": 13.3,
+        "meanFraming": -2.2,
+        "wireNeutralPct": 68,
+        "alarmistPct": 12,
+        "hypePct": 9,
+        "sampleCount": 69
+      },
+      "topicAverages24h": {
+        "entertainment": {
+          "averageSentiment": -0.004,
+          "articleCount": 9
+        },
+        "health": {
+          "averageSentiment": -0.14,
+          "articleCount": 5
+        },
+        "politics": {
+          "averageSentiment": -0.092,
+          "articleCount": 17
+        },
+        "world": {
+          "averageSentiment": -0.284,
+          "articleCount": 12
+        },
+        "climate": {
+          "averageSentiment": -0.283,
+          "articleCount": 3
+        },
+        "technology": {
+          "averageSentiment": -0.09,
+          "articleCount": 5
+        },
+        "business": {
+          "averageSentiment": -0.093,
+          "articleCount": 11
+        },
+        "other": {
+          "averageSentiment": -0.119,
+          "articleCount": 6
+        },
+        "media": {
+          "averageSentiment": 0,
+          "articleCount": 1
         }
       }
     },
@@ -1357,151 +1429,6 @@
       }
     },
     {
-      "id": "elpaisamerica",
-      "name": "El País América",
-      "region": "LATAM",
-      "countryCode": "es",
-      "initials": "EPA",
-      "color": "#0369a1",
-      "lang": "es",
-      "averageSentiment24h": -0.123,
-      "averageSentimentAllTime": -0.139,
-      "deltaVsBaseline": 0.016,
-      "articleCount24h": 74,
-      "articleCountArchive": 498,
-      "distribution24h": {
-        "positive": 5,
-        "neutral": 37,
-        "negative": 32
-      },
-      "rhetoric": {
-        "spinIntensity": 17.7,
-        "meanFraming": -1.7,
-        "wireNeutralPct": 56,
-        "alarmistPct": 16,
-        "hypePct": 13,
-        "sampleCount": 498
-      },
-      "rhetoric24h": {
-        "spinIntensity": 18.5,
-        "meanFraming": -2,
-        "wireNeutralPct": 53,
-        "alarmistPct": 20,
-        "hypePct": 12,
-        "sampleCount": 74
-      },
-      "topicAverages24h": {
-        "world": {
-          "averageSentiment": -0.243,
-          "articleCount": 13
-        },
-        "politics": {
-          "averageSentiment": -0.139,
-          "articleCount": 26
-        },
-        "business": {
-          "averageSentiment": -0.105,
-          "articleCount": 6
-        },
-        "other": {
-          "averageSentiment": -0.308,
-          "articleCount": 2
-        },
-        "technology": {
-          "averageSentiment": -0.172,
-          "articleCount": 4
-        },
-        "science": {
-          "averageSentiment": 0.105,
-          "articleCount": 6
-        },
-        "entertainment": {
-          "averageSentiment": -0.035,
-          "articleCount": 12
-        },
-        "health": {
-          "averageSentiment": -0.062,
-          "articleCount": 2
-        },
-        "climate": {
-          "averageSentiment": -0.155,
-          "articleCount": 3
-        }
-      }
-    },
-    {
-      "id": "bbc",
-      "name": "BBC News",
-      "region": "UK",
-      "countryCode": "gb",
-      "initials": "BBC",
-      "color": "#ff3f3f",
-      "averageSentiment24h": -0.123,
-      "averageSentimentAllTime": -0.147,
-      "deltaVsBaseline": 0.024,
-      "articleCount24h": 68,
-      "articleCountArchive": 500,
-      "distribution24h": {
-        "positive": 0,
-        "neutral": 46,
-        "negative": 22
-      },
-      "rhetoric": {
-        "spinIntensity": 13.5,
-        "meanFraming": -1.5,
-        "wireNeutralPct": 71,
-        "alarmistPct": 12,
-        "hypePct": 7,
-        "sampleCount": 500
-      },
-      "rhetoric24h": {
-        "spinIntensity": 13.2,
-        "meanFraming": -2,
-        "wireNeutralPct": 69,
-        "alarmistPct": 12,
-        "hypePct": 9,
-        "sampleCount": 68
-      },
-      "topicAverages24h": {
-        "entertainment": {
-          "averageSentiment": -0.004,
-          "articleCount": 9
-        },
-        "health": {
-          "averageSentiment": -0.089,
-          "articleCount": 4
-        },
-        "politics": {
-          "averageSentiment": -0.092,
-          "articleCount": 17
-        },
-        "world": {
-          "averageSentiment": -0.284,
-          "articleCount": 12
-        },
-        "climate": {
-          "averageSentiment": -0.283,
-          "articleCount": 3
-        },
-        "technology": {
-          "averageSentiment": -0.09,
-          "articleCount": 5
-        },
-        "business": {
-          "averageSentiment": -0.093,
-          "articleCount": 11
-        },
-        "other": {
-          "averageSentiment": -0.119,
-          "articleCount": 6
-        },
-        "media": {
-          "averageSentiment": 0,
-          "articleCount": 1
-        }
-      }
-    },
-    {
       "id": "npr",
       "name": "NPR News",
       "region": "NA",
@@ -1562,20 +1489,93 @@
       }
     },
     {
+      "id": "elpaisamerica",
+      "name": "El País América",
+      "region": "LATAM",
+      "countryCode": "es",
+      "initials": "EPA",
+      "color": "#0369a1",
+      "lang": "es",
+      "averageSentiment24h": -0.122,
+      "averageSentimentAllTime": -0.139,
+      "deltaVsBaseline": 0.017,
+      "articleCount24h": 75,
+      "articleCountArchive": 499,
+      "distribution24h": {
+        "positive": 5,
+        "neutral": 38,
+        "negative": 32
+      },
+      "rhetoric": {
+        "spinIntensity": 17.7,
+        "meanFraming": -1.7,
+        "wireNeutralPct": 56,
+        "alarmistPct": 16,
+        "hypePct": 13,
+        "sampleCount": 499
+      },
+      "rhetoric24h": {
+        "spinIntensity": 18.3,
+        "meanFraming": -2.1,
+        "wireNeutralPct": 53,
+        "alarmistPct": 20,
+        "hypePct": 12,
+        "sampleCount": 75
+      },
+      "topicAverages24h": {
+        "world": {
+          "averageSentiment": -0.231,
+          "articleCount": 14
+        },
+        "politics": {
+          "averageSentiment": -0.139,
+          "articleCount": 26
+        },
+        "business": {
+          "averageSentiment": -0.105,
+          "articleCount": 6
+        },
+        "other": {
+          "averageSentiment": -0.308,
+          "articleCount": 2
+        },
+        "technology": {
+          "averageSentiment": -0.172,
+          "articleCount": 4
+        },
+        "science": {
+          "averageSentiment": 0.105,
+          "articleCount": 6
+        },
+        "entertainment": {
+          "averageSentiment": -0.035,
+          "articleCount": 12
+        },
+        "health": {
+          "averageSentiment": -0.062,
+          "articleCount": 2
+        },
+        "climate": {
+          "averageSentiment": -0.155,
+          "articleCount": 3
+        }
+      }
+    },
+    {
       "id": "ap",
       "name": "Associated Press",
       "region": "GLOBAL",
       "countryCode": "un",
       "initials": "AP",
       "color": "#ff0055",
-      "averageSentiment24h": -0.121,
+      "averageSentiment24h": -0.122,
       "averageSentimentAllTime": -0.104,
-      "deltaVsBaseline": -0.017,
-      "articleCount24h": 90,
+      "deltaVsBaseline": -0.018,
+      "articleCount24h": 89,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 2,
-        "neutral": 55,
+        "neutral": 54,
         "negative": 33
       },
       "rhetoric": {
@@ -1587,12 +1587,12 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 10.6,
+        "spinIntensity": 10.8,
         "meanFraming": -2.5,
         "wireNeutralPct": 82,
         "alarmistPct": 8,
         "hypePct": 2,
-        "sampleCount": 90
+        "sampleCount": 89
       },
       "topicAverages24h": {
         "politics": {
@@ -1600,8 +1600,8 @@
           "articleCount": 33
         },
         "sports": {
-          "averageSentiment": -0.013,
-          "articleCount": 11
+          "averageSentiment": -0.014,
+          "articleCount": 10
         },
         "world": {
           "averageSentiment": -0.269,
@@ -1643,11 +1643,11 @@
       "averageSentiment24h": -0.12,
       "averageSentimentAllTime": -0.099,
       "deltaVsBaseline": -0.021,
-      "articleCount24h": 60,
+      "articleCount24h": 61,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 2,
-        "neutral": 34,
+        "neutral": 35,
         "negative": 24
       },
       "rhetoric": {
@@ -1659,21 +1659,21 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 14.7,
-        "meanFraming": -1.1,
-        "wireNeutralPct": 63,
-        "alarmistPct": 12,
+        "spinIntensity": 14.6,
+        "meanFraming": -1,
+        "wireNeutralPct": 64,
+        "alarmistPct": 11,
         "hypePct": 8,
-        "sampleCount": 60
+        "sampleCount": 61
       },
       "topicAverages24h": {
-        "politics": {
-          "averageSentiment": -0.126,
-          "articleCount": 27
-        },
         "technology": {
           "averageSentiment": -0.077,
           "articleCount": 9
+        },
+        "politics": {
+          "averageSentiment": -0.126,
+          "articleCount": 28
         },
         "climate": {
           "averageSentiment": -0.548,
@@ -1698,74 +1698,6 @@
         "world": {
           "averageSentiment": -0.196,
           "articleCount": 6
-        }
-      }
-    },
-    {
-      "id": "dawn",
-      "name": "Dawn",
-      "region": "SA",
-      "countryCode": "pk",
-      "initials": "DWN",
-      "color": "#1e293b",
-      "averageSentiment24h": -0.116,
-      "averageSentimentAllTime": -0.163,
-      "deltaVsBaseline": 0.047,
-      "articleCount24h": 48,
-      "articleCountArchive": 500,
-      "distribution24h": {
-        "positive": 3,
-        "neutral": 26,
-        "negative": 19
-      },
-      "rhetoric": {
-        "spinIntensity": 14.8,
-        "meanFraming": -4.8,
-        "wireNeutralPct": 66,
-        "alarmistPct": 14,
-        "hypePct": 5,
-        "sampleCount": 500
-      },
-      "rhetoric24h": {
-        "spinIntensity": 14.4,
-        "meanFraming": -4.5,
-        "wireNeutralPct": 69,
-        "alarmistPct": 13,
-        "hypePct": 4,
-        "sampleCount": 48
-      },
-      "topicAverages24h": {
-        "business": {
-          "averageSentiment": -0.018,
-          "articleCount": 12
-        },
-        "politics": {
-          "averageSentiment": -0.087,
-          "articleCount": 17
-        },
-        "world": {
-          "averageSentiment": -0.312,
-          "articleCount": 10
-        },
-        "technology": {
-          "averageSentiment": -0.094,
-          "articleCount": 2
-        },
-        "sports": {
-          "averageSentiment": 0.009,
-          "articleCount": 1
-        },
-        "science": {
-          "averageSentiment": 0.433,
-          "articleCount": 1
-        },
-        "climate": {
-          "averageSentiment": -0.225,
-          "articleCount": 4
-        },
-        "health": {
-          "averageSentiment": -0.135,
-          "articleCount": 1
         }
       }
     },
@@ -1834,6 +1766,70 @@
       }
     },
     {
+      "id": "dawn",
+      "name": "Dawn",
+      "region": "SA",
+      "countryCode": "pk",
+      "initials": "DWN",
+      "color": "#1e293b",
+      "averageSentiment24h": -0.113,
+      "averageSentimentAllTime": -0.163,
+      "deltaVsBaseline": 0.05,
+      "articleCount24h": 45,
+      "articleCountArchive": 500,
+      "distribution24h": {
+        "positive": 3,
+        "neutral": 24,
+        "negative": 18
+      },
+      "rhetoric": {
+        "spinIntensity": 14.8,
+        "meanFraming": -4.8,
+        "wireNeutralPct": 66,
+        "alarmistPct": 14,
+        "hypePct": 5,
+        "sampleCount": 500
+      },
+      "rhetoric24h": {
+        "spinIntensity": 14.5,
+        "meanFraming": -3.9,
+        "wireNeutralPct": 69,
+        "alarmistPct": 13,
+        "hypePct": 4,
+        "sampleCount": 45
+      },
+      "topicAverages24h": {
+        "business": {
+          "averageSentiment": -0.018,
+          "articleCount": 12
+        },
+        "politics": {
+          "averageSentiment": -0.077,
+          "articleCount": 16
+        },
+        "world": {
+          "averageSentiment": -0.312,
+          "articleCount": 10
+        },
+        "technology": {
+          "averageSentiment": -0.094,
+          "articleCount": 2
+        },
+        "sports": {
+          "averageSentiment": 0.009,
+          "articleCount": 1
+        },
+        "science": {
+          "averageSentiment": 0.433,
+          "articleCount": 1
+        },
+        "climate": {
+          "averageSentiment": -0.257,
+          "articleCount": 3
+        }
+      }
+    },
+    {
       "id": "clarin",
       "name": "Clarín",
       "region": "LATAM",
@@ -1891,77 +1887,85 @@
       }
     },
     {
-      "id": "ndtv",
-      "name": "NDTV",
-      "region": "SA",
-      "countryCode": "in",
-      "initials": "NDT",
-      "color": "#e11d48",
+      "id": "smh",
+      "name": "Sydney Morning Herald",
+      "region": "APAC",
+      "countryCode": "au",
+      "initials": "SMH",
+      "color": "#0891b2",
       "averageSentiment24h": -0.11,
-      "averageSentimentAllTime": -0.098,
-      "deltaVsBaseline": -0.012,
-      "articleCount24h": 154,
+      "averageSentimentAllTime": -0.126,
+      "deltaVsBaseline": 0.016,
+      "articleCount24h": 109,
       "articleCountArchive": 500,
       "distribution24h": {
-        "positive": 19,
-        "neutral": 77,
-        "negative": 58
+        "positive": 0,
+        "neutral": 70,
+        "negative": 39
       },
       "rhetoric": {
-        "spinIntensity": 16.4,
-        "meanFraming": 0.2,
-        "wireNeutralPct": 61,
-        "alarmistPct": 13,
+        "spinIntensity": 16.8,
+        "meanFraming": -1.6,
+        "wireNeutralPct": 58,
+        "alarmistPct": 15,
         "hypePct": 13,
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 18.6,
-        "meanFraming": -3,
-        "wireNeutralPct": 55,
+        "spinIntensity": 17.5,
+        "meanFraming": -1.7,
+        "wireNeutralPct": 51,
         "alarmistPct": 18,
-        "hypePct": 15,
-        "sampleCount": 154
+        "hypePct": 16,
+        "sampleCount": 109
       },
       "topicAverages24h": {
-        "world": {
-          "averageSentiment": -0.283,
-          "articleCount": 43
-        },
         "business": {
-          "averageSentiment": 0.04,
-          "articleCount": 32
+          "averageSentiment": -0.085,
+          "articleCount": 28
         },
-        "technology": {
-          "averageSentiment": -0.116,
-          "articleCount": 8
+        "world": {
+          "averageSentiment": -0.174,
+          "articleCount": 24
         },
         "politics": {
-          "averageSentiment": -0.083,
-          "articleCount": 51
+          "averageSentiment": -0.138,
+          "articleCount": 18
         },
-        "climate": {
-          "averageSentiment": -0.211,
-          "articleCount": 5
+        "sports": {
+          "averageSentiment": -0.052,
+          "articleCount": 7
         },
         "entertainment": {
-          "averageSentiment": -0.08,
-          "articleCount": 3
+          "averageSentiment": -0.008,
+          "articleCount": 6
         },
         "other": {
-          "averageSentiment": -0.189,
-          "articleCount": 2
+          "averageSentiment": -0.068,
+          "articleCount": 9
         },
-        "education": {
+        "climate": {
+          "averageSentiment": -0.117,
+          "articleCount": 4
+        },
+        "technology": {
+          "averageSentiment": -0.143,
+          "articleCount": 5
+        },
+        "health": {
+          "averageSentiment": -0.204,
+          "articleCount": 4
+        },
+        "lifestyle": {
           "averageSentiment": 0,
           "articleCount": 1
         },
         "science": {
-          "averageSentiment": 0.085,
-          "articleCount": 8
+          "averageSentiment": 0.031,
+          "articleCount": 2
         },
-        "health": {
-          "averageSentiment": 0.072,
+        "education": {
+          "averageSentiment": 0.023,
           "articleCount": 1
         }
       }
@@ -2091,85 +2095,77 @@
       }
     },
     {
-      "id": "smh",
-      "name": "Sydney Morning Herald",
-      "region": "APAC",
-      "countryCode": "au",
-      "initials": "SMH",
-      "color": "#0891b2",
-      "averageSentiment24h": -0.108,
-      "averageSentimentAllTime": -0.127,
-      "deltaVsBaseline": 0.019,
-      "articleCount24h": 111,
+      "id": "ndtv",
+      "name": "NDTV",
+      "region": "SA",
+      "countryCode": "in",
+      "initials": "NDT",
+      "color": "#e11d48",
+      "averageSentiment24h": -0.105,
+      "averageSentimentAllTime": -0.098,
+      "deltaVsBaseline": -0.007,
+      "articleCount24h": 151,
       "articleCountArchive": 500,
       "distribution24h": {
-        "positive": 0,
-        "neutral": 72,
-        "negative": 39
+        "positive": 20,
+        "neutral": 75,
+        "negative": 56
       },
       "rhetoric": {
-        "spinIntensity": 16.8,
-        "meanFraming": -1.7,
-        "wireNeutralPct": 58,
-        "alarmistPct": 15,
+        "spinIntensity": 16.4,
+        "meanFraming": 0.2,
+        "wireNeutralPct": 61,
+        "alarmistPct": 13,
         "hypePct": 13,
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 17.6,
-        "meanFraming": -1.5,
-        "wireNeutralPct": 51,
+        "spinIntensity": 18.6,
+        "meanFraming": -3,
+        "wireNeutralPct": 54,
         "alarmistPct": 18,
         "hypePct": 15,
-        "sampleCount": 111
+        "sampleCount": 151
       },
       "topicAverages24h": {
         "business": {
-          "averageSentiment": -0.089,
-          "articleCount": 27
-        },
-        "politics": {
-          "averageSentiment": -0.129,
-          "articleCount": 20
+          "averageSentiment": 0.054,
+          "articleCount": 32
         },
         "world": {
-          "averageSentiment": -0.173,
-          "articleCount": 24
-        },
-        "sports": {
-          "averageSentiment": -0.052,
-          "articleCount": 7
-        },
-        "entertainment": {
-          "averageSentiment": -0.008,
-          "articleCount": 6
-        },
-        "other": {
-          "averageSentiment": -0.058,
-          "articleCount": 10
+          "averageSentiment": -0.277,
+          "articleCount": 42
         },
         "climate": {
-          "averageSentiment": -0.117,
-          "articleCount": 4
-        },
-        "technology": {
-          "averageSentiment": -0.143,
-          "articleCount": 5
-        },
-        "health": {
-          "averageSentiment": -0.204,
-          "articleCount": 4
-        },
-        "lifestyle": {
-          "averageSentiment": 0,
-          "articleCount": 1
-        },
-        "science": {
-          "averageSentiment": 0.031,
-          "articleCount": 2
+          "averageSentiment": -0.199,
+          "articleCount": 6
         },
         "education": {
-          "averageSentiment": 0.023,
+          "averageSentiment": 0.003,
+          "articleCount": 2
+        },
+        "technology": {
+          "averageSentiment": -0.116,
+          "articleCount": 8
+        },
+        "politics": {
+          "averageSentiment": -0.085,
+          "articleCount": 49
+        },
+        "entertainment": {
+          "averageSentiment": 0.056,
+          "articleCount": 2
+        },
+        "other": {
+          "averageSentiment": -0.189,
+          "articleCount": 2
+        },
+        "science": {
+          "averageSentiment": 0.089,
+          "articleCount": 7
+        },
+        "health": {
+          "averageSentiment": 0.072,
           "articleCount": 1
         }
       }
@@ -2239,78 +2235,6 @@
       }
     },
     {
-      "id": "cna",
-      "name": "CNA",
-      "region": "APAC",
-      "countryCode": "sg",
-      "initials": "CNA",
-      "color": "#e11d48",
-      "averageSentiment24h": -0.103,
-      "averageSentimentAllTime": -0.114,
-      "deltaVsBaseline": 0.011,
-      "articleCount24h": 53,
-      "articleCountArchive": 500,
-      "distribution24h": {
-        "positive": 5,
-        "neutral": 29,
-        "negative": 19
-      },
-      "rhetoric": {
-        "spinIntensity": 11.6,
-        "meanFraming": -0.2,
-        "wireNeutralPct": 80,
-        "alarmistPct": 7,
-        "hypePct": 3,
-        "sampleCount": 500
-      },
-      "rhetoric24h": {
-        "spinIntensity": 14.1,
-        "meanFraming": 0.3,
-        "wireNeutralPct": 70,
-        "alarmistPct": 8,
-        "hypePct": 8,
-        "sampleCount": 53
-      },
-      "topicAverages24h": {
-        "world": {
-          "averageSentiment": -0.208,
-          "articleCount": 16
-        },
-        "business": {
-          "averageSentiment": -0.015,
-          "articleCount": 14
-        },
-        "politics": {
-          "averageSentiment": -0.063,
-          "articleCount": 9
-        },
-        "technology": {
-          "averageSentiment": -0.073,
-          "articleCount": 5
-        },
-        "health": {
-          "averageSentiment": -0.082,
-          "articleCount": 3
-        },
-        "sports": {
-          "averageSentiment": -0.061,
-          "articleCount": 1
-        },
-        "other": {
-          "averageSentiment": -0.048,
-          "articleCount": 2
-        },
-        "science": {
-          "averageSentiment": 0.036,
-          "articleCount": 1
-        },
-        "climate": {
-          "averageSentiment": -0.322,
-          "articleCount": 2
-        }
-      }
-    },
-    {
       "id": "elcomercio",
       "name": "El Comercio",
       "region": "LATAM",
@@ -2356,6 +2280,78 @@
         "climate": {
           "averageSentiment": -0.158,
           "articleCount": 2
+        }
+      }
+    },
+    {
+      "id": "cna",
+      "name": "CNA",
+      "region": "APAC",
+      "countryCode": "sg",
+      "initials": "CNA",
+      "color": "#e11d48",
+      "averageSentiment24h": -0.099,
+      "averageSentimentAllTime": -0.113,
+      "deltaVsBaseline": 0.014,
+      "articleCount24h": 55,
+      "articleCountArchive": 500,
+      "distribution24h": {
+        "positive": 5,
+        "neutral": 32,
+        "negative": 18
+      },
+      "rhetoric": {
+        "spinIntensity": 11.6,
+        "meanFraming": -0.2,
+        "wireNeutralPct": 80,
+        "alarmistPct": 7,
+        "hypePct": 3,
+        "sampleCount": 500
+      },
+      "rhetoric24h": {
+        "spinIntensity": 13.9,
+        "meanFraming": 0.3,
+        "wireNeutralPct": 71,
+        "alarmistPct": 7,
+        "hypePct": 7,
+        "sampleCount": 55
+      },
+      "topicAverages24h": {
+        "climate": {
+          "averageSentiment": -0.23,
+          "articleCount": 3
+        },
+        "technology": {
+          "averageSentiment": -0.083,
+          "articleCount": 6
+        },
+        "business": {
+          "averageSentiment": -0.011,
+          "articleCount": 15
+        },
+        "world": {
+          "averageSentiment": -0.209,
+          "articleCount": 15
+        },
+        "politics": {
+          "averageSentiment": -0.063,
+          "articleCount": 9
+        },
+        "health": {
+          "averageSentiment": -0.082,
+          "articleCount": 3
+        },
+        "sports": {
+          "averageSentiment": -0.061,
+          "articleCount": 1
+        },
+        "other": {
+          "averageSentiment": -0.048,
+          "articleCount": 2
+        },
+        "science": {
+          "averageSentiment": 0.036,
+          "articleCount": 1
         }
       }
     },
@@ -2434,12 +2430,12 @@
       "averageSentiment24h": -0.098,
       "averageSentimentAllTime": -0.11,
       "deltaVsBaseline": 0.012,
-      "articleCount24h": 42,
+      "articleCount24h": 40,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 1,
-        "neutral": 27,
-        "negative": 14
+        "neutral": 26,
+        "negative": 13
       },
       "rhetoric": {
         "spinIntensity": 11.2,
@@ -2450,12 +2446,12 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 11.1,
-        "meanFraming": -3,
-        "wireNeutralPct": 74,
+        "spinIntensity": 10.9,
+        "meanFraming": -2.9,
+        "wireNeutralPct": 75,
         "alarmistPct": 5,
-        "hypePct": 2,
-        "sampleCount": 42
+        "hypePct": 3,
+        "sampleCount": 40
       },
       "topicAverages24h": {
         "business": {
@@ -2463,16 +2459,16 @@
           "articleCount": 10
         },
         "politics": {
-          "averageSentiment": -0.066,
-          "articleCount": 16
+          "averageSentiment": -0.059,
+          "articleCount": 15
         },
         "climate": {
           "averageSentiment": 0.046,
           "articleCount": 1
         },
         "world": {
-          "averageSentiment": -0.153,
-          "articleCount": 6
+          "averageSentiment": -0.172,
+          "articleCount": 5
         },
         "other": {
           "averageSentiment": -0.042,
@@ -2499,18 +2495,18 @@
       "countryCode": "us",
       "initials": "CNN",
       "color": "#cc0000",
-      "averageSentiment24h": -0.093,
-      "averageSentimentAllTime": -0.113,
-      "deltaVsBaseline": 0.02,
-      "articleCount24h": 95,
+      "averageSentiment24h": -0.096,
+      "averageSentimentAllTime": -0.114,
+      "deltaVsBaseline": 0.018,
+      "articleCount24h": 97,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 0,
-        "neutral": 70,
+        "neutral": 72,
         "negative": 25
       },
       "rhetoric": {
-        "spinIntensity": 14.5,
+        "spinIntensity": 14.6,
         "meanFraming": 2.8,
         "wireNeutralPct": 64,
         "alarmistPct": 8,
@@ -2518,14 +2514,22 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 14.2,
-        "meanFraming": 2.9,
-        "wireNeutralPct": 63,
-        "alarmistPct": 7,
-        "hypePct": 14,
-        "sampleCount": 95
+        "spinIntensity": 14.3,
+        "meanFraming": 2.8,
+        "wireNeutralPct": 64,
+        "alarmistPct": 8,
+        "hypePct": 13,
+        "sampleCount": 97
       },
       "topicAverages24h": {
+        "world": {
+          "averageSentiment": -0.163,
+          "articleCount": 19
+        },
+        "politics": {
+          "averageSentiment": -0.121,
+          "articleCount": 33
+        },
         "other": {
           "averageSentiment": -0.038,
           "articleCount": 6
@@ -2533,14 +2537,6 @@
         "business": {
           "averageSentiment": -0.041,
           "articleCount": 20
-        },
-        "world": {
-          "averageSentiment": -0.152,
-          "articleCount": 17
-        },
-        "politics": {
-          "averageSentiment": -0.123,
-          "articleCount": 33
         },
         "entertainment": {
           "averageSentiment": 0.003,
@@ -2573,79 +2569,6 @@
       }
     },
     {
-      "id": "cnnindonesia",
-      "name": "CNN Indonesia",
-      "region": "APAC",
-      "countryCode": "id",
-      "initials": "CNI",
-      "color": "#cc0000",
-      "lang": "id",
-      "averageSentiment24h": -0.092,
-      "averageSentimentAllTime": -0.08,
-      "deltaVsBaseline": -0.012,
-      "articleCount24h": 156,
-      "articleCountArchive": 500,
-      "distribution24h": {
-        "positive": 2,
-        "neutral": 111,
-        "negative": 43
-      },
-      "rhetoric": {
-        "spinIntensity": 13.7,
-        "meanFraming": 0.9,
-        "wireNeutralPct": 69,
-        "alarmistPct": 10,
-        "hypePct": 9,
-        "sampleCount": 500
-      },
-      "rhetoric24h": {
-        "spinIntensity": 13.4,
-        "meanFraming": -2.2,
-        "wireNeutralPct": 68,
-        "alarmistPct": 11,
-        "hypePct": 7,
-        "sampleCount": 156
-      },
-      "topicAverages24h": {
-        "business": {
-          "averageSentiment": -0.038,
-          "articleCount": 48
-        },
-        "politics": {
-          "averageSentiment": -0.107,
-          "articleCount": 53
-        },
-        "climate": {
-          "averageSentiment": -0.182,
-          "articleCount": 11
-        },
-        "world": {
-          "averageSentiment": -0.168,
-          "articleCount": 27
-        },
-        "science": {
-          "averageSentiment": 0.06,
-          "articleCount": 2
-        },
-        "other": {
-          "averageSentiment": -0.054,
-          "articleCount": 12
-        },
-        "entertainment": {
-          "averageSentiment": 0.028,
-          "articleCount": 1
-        },
-        "health": {
-          "averageSentiment": 0.134,
-          "articleCount": 1
-        },
-        "technology": {
-          "averageSentiment": 0.114,
-          "articleCount": 1
-        }
-      }
-    },
-    {
       "id": "oglobo",
       "name": "O Globo",
       "region": "LATAM",
@@ -2653,14 +2576,14 @@
       "initials": "OGB",
       "color": "#1d4ed8",
       "lang": "pt",
-      "averageSentiment24h": -0.091,
+      "averageSentiment24h": -0.092,
       "averageSentimentAllTime": -0.099,
-      "deltaVsBaseline": 0.008,
-      "articleCount24h": 183,
+      "deltaVsBaseline": 0.007,
+      "articleCount24h": 182,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 6,
-        "neutral": 126,
+        "neutral": 125,
         "negative": 51
       },
       "rhetoric": {
@@ -2673,11 +2596,11 @@
       },
       "rhetoric24h": {
         "spinIntensity": 11.9,
-        "meanFraming": -1.5,
+        "meanFraming": -1.6,
         "wireNeutralPct": 74,
-        "alarmistPct": 11,
+        "alarmistPct": 12,
         "hypePct": 6,
-        "sampleCount": 183
+        "sampleCount": 182
       },
       "topicAverages24h": {
         "politics": {
@@ -2697,8 +2620,8 @@
           "articleCount": 12
         },
         "world": {
-          "averageSentiment": -0.294,
-          "articleCount": 24
+          "averageSentiment": -0.308,
+          "articleCount": 23
         },
         "technology": {
           "averageSentiment": -0.045,
@@ -2723,21 +2646,94 @@
       }
     },
     {
+      "id": "cnnindonesia",
+      "name": "CNN Indonesia",
+      "region": "APAC",
+      "countryCode": "id",
+      "initials": "CNI",
+      "color": "#cc0000",
+      "lang": "id",
+      "averageSentiment24h": -0.091,
+      "averageSentimentAllTime": -0.082,
+      "deltaVsBaseline": -0.009,
+      "articleCount24h": 154,
+      "articleCountArchive": 498,
+      "distribution24h": {
+        "positive": 2,
+        "neutral": 109,
+        "negative": 43
+      },
+      "rhetoric": {
+        "spinIntensity": 13.6,
+        "meanFraming": 0.7,
+        "wireNeutralPct": 69,
+        "alarmistPct": 10,
+        "hypePct": 9,
+        "sampleCount": 498
+      },
+      "rhetoric24h": {
+        "spinIntensity": 13.5,
+        "meanFraming": -2.1,
+        "wireNeutralPct": 68,
+        "alarmistPct": 11,
+        "hypePct": 7,
+        "sampleCount": 154
+      },
+      "topicAverages24h": {
+        "politics": {
+          "averageSentiment": -0.106,
+          "articleCount": 55
+        },
+        "business": {
+          "averageSentiment": -0.037,
+          "articleCount": 46
+        },
+        "climate": {
+          "averageSentiment": -0.18,
+          "articleCount": 10
+        },
+        "world": {
+          "averageSentiment": -0.172,
+          "articleCount": 26
+        },
+        "science": {
+          "averageSentiment": 0.06,
+          "articleCount": 2
+        },
+        "other": {
+          "averageSentiment": -0.054,
+          "articleCount": 12
+        },
+        "entertainment": {
+          "averageSentiment": 0.028,
+          "articleCount": 1
+        },
+        "health": {
+          "averageSentiment": 0.134,
+          "articleCount": 1
+        },
+        "technology": {
+          "averageSentiment": 0.114,
+          "articleCount": 1
+        }
+      }
+    },
+    {
       "id": "reuters",
       "name": "Reuters",
       "region": "GLOBAL",
       "countryCode": "un",
       "initials": "RTR",
       "color": "#ff8000",
-      "averageSentiment24h": -0.086,
+      "averageSentiment24h": -0.084,
       "averageSentimentAllTime": -0.081,
-      "deltaVsBaseline": -0.005,
-      "articleCount24h": 136,
+      "deltaVsBaseline": -0.003,
+      "articleCount24h": 138,
       "articleCountArchive": 500,
       "distribution24h": {
-        "positive": 4,
+        "positive": 5,
         "neutral": 97,
-        "negative": 35
+        "negative": 36
       },
       "rhetoric": {
         "spinIntensity": 8.1,
@@ -2748,29 +2744,33 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 7.2,
-        "meanFraming": -0.7,
-        "wireNeutralPct": 90,
+        "spinIntensity": 7.4,
+        "meanFraming": -0.5,
+        "wireNeutralPct": 89,
         "alarmistPct": 1,
-        "hypePct": 0,
-        "sampleCount": 136
+        "hypePct": 1,
+        "sampleCount": 138
       },
       "topicAverages24h": {
         "politics": {
-          "averageSentiment": -0.073,
-          "articleCount": 26
+          "averageSentiment": -0.075,
+          "articleCount": 25
         },
         "technology": {
           "averageSentiment": -0.054,
           "articleCount": 18
         },
         "business": {
-          "averageSentiment": -0.031,
-          "articleCount": 57
+          "averageSentiment": -0.035,
+          "articleCount": 58
         },
         "world": {
-          "averageSentiment": -0.243,
-          "articleCount": 27
+          "averageSentiment": -0.235,
+          "articleCount": 28
+        },
+        "health": {
+          "averageSentiment": 0.064,
+          "articleCount": 2
         },
         "entertainment": {
           "averageSentiment": 0.003,
@@ -2783,10 +2783,6 @@
         "sports": {
           "averageSentiment": -0.07,
           "articleCount": 2
-        },
-        "health": {
-          "averageSentiment": -0.233,
-          "articleCount": 1
         }
       }
     },
@@ -2798,8 +2794,8 @@
       "initials": "SCM",
       "color": "#4f46e5",
       "averageSentiment24h": -0.081,
-      "averageSentimentAllTime": -0.095,
-      "deltaVsBaseline": 0.014,
+      "averageSentimentAllTime": -0.094,
+      "deltaVsBaseline": 0.013,
       "articleCount24h": 86,
       "articleCountArchive": 500,
       "distribution24h": {
@@ -2817,7 +2813,7 @@
       },
       "rhetoric24h": {
         "spinIntensity": 12.7,
-        "meanFraming": 1.4,
+        "meanFraming": 1.5,
         "wireNeutralPct": 73,
         "alarmistPct": 8,
         "hypePct": 10,
@@ -2825,7 +2821,7 @@
       },
       "topicAverages24h": {
         "technology": {
-          "averageSentiment": -0.137,
+          "averageSentiment": -0.133,
           "articleCount": 10
         },
         "world": {
@@ -2884,17 +2880,21 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 11.8,
-        "meanFraming": 0.3,
-        "wireNeutralPct": 77,
+        "spinIntensity": 11.5,
+        "meanFraming": 0,
+        "wireNeutralPct": 78,
         "alarmistPct": 2,
-        "hypePct": 7,
+        "hypePct": 5,
         "sampleCount": 60
       },
       "topicAverages24h": {
+        "business": {
+          "averageSentiment": -0.039,
+          "articleCount": 11
+        },
         "sports": {
-          "averageSentiment": 0.005,
-          "articleCount": 4
+          "averageSentiment": 0.002,
+          "articleCount": 3
         },
         "technology": {
           "averageSentiment": -0.169,
@@ -2920,10 +2920,6 @@
           "averageSentiment": 0.004,
           "articleCount": 2
         },
-        "business": {
-          "averageSentiment": -0.045,
-          "articleCount": 10
-        },
         "health": {
           "averageSentiment": -0.145,
           "articleCount": 2
@@ -2946,43 +2942,43 @@
       "initials": "PDI",
       "color": "#1d4ed8",
       "averageSentiment24h": -0.072,
-      "averageSentimentAllTime": -0.06,
-      "deltaVsBaseline": -0.012,
-      "articleCount24h": 245,
+      "averageSentimentAllTime": -0.061,
+      "deltaVsBaseline": -0.011,
+      "articleCount24h": 246,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 0,
-        "neutral": 194,
-        "negative": 51
+        "neutral": 196,
+        "negative": 50
       },
       "rhetoric": {
-        "spinIntensity": 14.5,
-        "meanFraming": 6.1,
+        "spinIntensity": 14.4,
+        "meanFraming": 5.9,
         "wireNeutralPct": 68,
         "alarmistPct": 4,
         "hypePct": 18,
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 14.5,
-        "meanFraming": 5.1,
+        "spinIntensity": 14.4,
+        "meanFraming": 4.9,
         "wireNeutralPct": 66,
         "alarmistPct": 5,
         "hypePct": 18,
-        "sampleCount": 245
+        "sampleCount": 246
       },
       "topicAverages24h": {
+        "politics": {
+          "averageSentiment": -0.118,
+          "articleCount": 101
+        },
         "entertainment": {
           "averageSentiment": 0.001,
           "articleCount": 38
         },
-        "politics": {
-          "averageSentiment": -0.117,
-          "articleCount": 98
-        },
         "world": {
-          "averageSentiment": -0.195,
-          "articleCount": 26
+          "averageSentiment": -0.196,
+          "articleCount": 25
         },
         "climate": {
           "averageSentiment": -0.097,
@@ -2997,8 +2993,8 @@
           "articleCount": 8
         },
         "business": {
-          "averageSentiment": -0.01,
-          "articleCount": 28
+          "averageSentiment": -0.006,
+          "articleCount": 27
         },
         "sports": {
           "averageSentiment": 0.015,
@@ -3006,62 +3002,6 @@
         },
         "society": {
           "averageSentiment": -0.116,
-          "articleCount": 1
-        }
-      }
-    },
-    {
-      "id": "japantimes",
-      "name": "The Japan Times",
-      "region": "APAC",
-      "countryCode": "jp",
-      "initials": "JPT",
-      "color": "#be123c",
-      "averageSentiment24h": -0.068,
-      "averageSentimentAllTime": -0.099,
-      "deltaVsBaseline": 0.031,
-      "articleCount24h": 40,
-      "articleCountArchive": 500,
-      "distribution24h": {
-        "positive": 2,
-        "neutral": 28,
-        "negative": 10
-      },
-      "rhetoric": {
-        "spinIntensity": 11.7,
-        "meanFraming": 1.4,
-        "wireNeutralPct": 80,
-        "alarmistPct": 5,
-        "hypePct": 7,
-        "sampleCount": 500
-      },
-      "rhetoric24h": {
-        "spinIntensity": 11.3,
-        "meanFraming": 2.3,
-        "wireNeutralPct": 85,
-        "alarmistPct": 5,
-        "hypePct": 5,
-        "sampleCount": 40
-      },
-      "topicAverages24h": {
-        "business": {
-          "averageSentiment": -0.047,
-          "articleCount": 17
-        },
-        "politics": {
-          "averageSentiment": -0.03,
-          "articleCount": 10
-        },
-        "world": {
-          "averageSentiment": -0.194,
-          "articleCount": 9
-        },
-        "entertainment": {
-          "averageSentiment": 0.032,
-          "articleCount": 3
-        },
-        "technology": {
-          "averageSentiment": 0.015,
           "articleCount": 1
         }
       }
@@ -3124,20 +3064,84 @@
       }
     },
     {
+      "id": "japantimes",
+      "name": "The Japan Times",
+      "region": "APAC",
+      "countryCode": "jp",
+      "initials": "JPT",
+      "color": "#be123c",
+      "averageSentiment24h": -0.064,
+      "averageSentimentAllTime": -0.099,
+      "deltaVsBaseline": 0.035,
+      "articleCount24h": 41,
+      "articleCountArchive": 500,
+      "distribution24h": {
+        "positive": 2,
+        "neutral": 29,
+        "negative": 10
+      },
+      "rhetoric": {
+        "spinIntensity": 11.7,
+        "meanFraming": 1.4,
+        "wireNeutralPct": 80,
+        "alarmistPct": 5,
+        "hypePct": 7,
+        "sampleCount": 500
+      },
+      "rhetoric24h": {
+        "spinIntensity": 11.2,
+        "meanFraming": 2.4,
+        "wireNeutralPct": 85,
+        "alarmistPct": 5,
+        "hypePct": 5,
+        "sampleCount": 41
+      },
+      "topicAverages24h": {
+        "science": {
+          "averageSentiment": 0.128,
+          "articleCount": 1
+        },
+        "climate": {
+          "averageSentiment": 0,
+          "articleCount": 1
+        },
+        "business": {
+          "averageSentiment": -0.05,
+          "articleCount": 16
+        },
+        "politics": {
+          "averageSentiment": -0.03,
+          "articleCount": 10
+        },
+        "world": {
+          "averageSentiment": -0.194,
+          "articleCount": 9
+        },
+        "entertainment": {
+          "averageSentiment": 0.032,
+          "articleCount": 3
+        },
+        "technology": {
+          "averageSentiment": 0.015,
+          "articleCount": 1
+        }
+      }
+    },
+    {
       "id": "capitalfmke",
       "name": "Capital FM Kenya",
       "region": "AF",
       "countryCode": "ke",
       "initials": "CFM",
       "color": "#0284c7",
-      "averageSentiment24h": -0.055,
+      "averageSentiment24h": -0.054,
       "averageSentimentAllTime": -0.045,
-      "deltaVsBaseline": -0.01,
-      "articleCount24h": 46,
+      "deltaVsBaseline": -0.009,
+      "articleCount24h": 47,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 0,
-        "neutral": 36,
+        "neutral": 37,
         "negative": 10
       },
       "rhetoric": {
@@ -3149,14 +3153,18 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 10.3,
-        "meanFraming": 4,
+        "spinIntensity": 10.1,
+        "meanFraming": 3.9,
         "wireNeutralPct": 83,
         "alarmistPct": 2,
-        "hypePct": 7,
-        "sampleCount": 46
+        "hypePct": 6,
+        "sampleCount": 47
       },
       "topicAverages24h": {
+        "world": {
+          "averageSentiment": -0.109,
+          "articleCount": 10
+        },
         "business": {
           "averageSentiment": -0.102,
           "articleCount": 4
@@ -3177,10 +3185,6 @@
           "averageSentiment": -0.135,
           "articleCount": 4
         },
-        "world": {
-          "averageSentiment": -0.118,
-          "articleCount": 9
-        },
         "entertainment": {
           "averageSentiment": 0.083,
           "articleCount": 1
@@ -3194,14 +3198,14 @@
       "countryCode": "ng",
       "initials": "PTN",
       "color": "#15803d",
-      "averageSentiment24h": -0.047,
+      "averageSentiment24h": -0.049,
       "averageSentimentAllTime": -0.054,
-      "deltaVsBaseline": 0.007,
-      "articleCount24h": 59,
+      "deltaVsBaseline": 0.005,
+      "articleCount24h": 58,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 5,
-        "neutral": 40,
+        "neutral": 39,
         "negative": 14
       },
       "rhetoric": {
@@ -3213,21 +3217,21 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 14.9,
-        "meanFraming": 3.1,
-        "wireNeutralPct": 64,
+        "spinIntensity": 14.7,
+        "meanFraming": 2.4,
+        "wireNeutralPct": 66,
         "alarmistPct": 7,
-        "hypePct": 17,
-        "sampleCount": 59
+        "hypePct": 16,
+        "sampleCount": 58
       },
       "topicAverages24h": {
-        "politics": {
-          "averageSentiment": -0.062,
-          "articleCount": 29
-        },
         "world": {
-          "averageSentiment": -0.214,
-          "articleCount": 5
+          "averageSentiment": -0.206,
+          "articleCount": 6
+        },
+        "politics": {
+          "averageSentiment": -0.065,
+          "articleCount": 27
         },
         "climate": {
           "averageSentiment": 0.016,
@@ -3333,13 +3337,13 @@
         "sampleCount": 62
       },
       "topicAverages24h": {
-        "technology": {
-          "averageSentiment": -0.022,
-          "articleCount": 8
-        },
         "business": {
           "averageSentiment": -0.028,
           "articleCount": 43
+        },
+        "technology": {
+          "averageSentiment": -0.022,
+          "articleCount": 8
         },
         "politics": {
           "averageSentiment": -0.14,
@@ -3370,15 +3374,15 @@
       "averageSentiment24h": -0.035,
       "averageSentimentAllTime": -0.049,
       "deltaVsBaseline": 0.014,
-      "articleCount24h": 186,
+      "articleCount24h": 188,
       "articleCountArchive": 499,
       "distribution24h": {
         "positive": 11,
-        "neutral": 137,
+        "neutral": 139,
         "negative": 38
       },
       "rhetoric": {
-        "spinIntensity": 11.8,
+        "spinIntensity": 11.9,
         "meanFraming": 2.6,
         "wireNeutralPct": 77,
         "alarmistPct": 6,
@@ -3386,17 +3390,17 @@
         "sampleCount": 499
       },
       "rhetoric24h": {
-        "spinIntensity": 11,
-        "meanFraming": 3.2,
+        "spinIntensity": 10.9,
+        "meanFraming": 3,
         "wireNeutralPct": 79,
         "alarmistPct": 5,
-        "hypePct": 8,
-        "sampleCount": 186
+        "hypePct": 7,
+        "sampleCount": 188
       },
       "topicAverages24h": {
         "business": {
-          "averageSentiment": -0.022,
-          "articleCount": 99
+          "averageSentiment": -0.023,
+          "articleCount": 101
         },
         "world": {
           "averageSentiment": -0.15,
@@ -3447,19 +3451,19 @@
       "countryCode": "ae",
       "initials": "NAT",
       "color": "#0284c7",
-      "averageSentiment24h": -0.028,
-      "averageSentimentAllTime": -0.039,
-      "deltaVsBaseline": 0.011,
-      "articleCount24h": 51,
+      "averageSentiment24h": -0.031,
+      "averageSentimentAllTime": -0.04,
+      "deltaVsBaseline": 0.009,
+      "articleCount24h": 52,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 6,
-        "neutral": 31,
+        "neutral": 32,
         "negative": 14
       },
       "rhetoric": {
         "spinIntensity": 17.3,
-        "meanFraming": 8,
+        "meanFraming": 7.9,
         "wireNeutralPct": 57,
         "alarmistPct": 7,
         "hypePct": 21,
@@ -3467,24 +3471,24 @@
       },
       "rhetoric24h": {
         "spinIntensity": 18.8,
-        "meanFraming": 9.7,
-        "wireNeutralPct": 53,
-        "alarmistPct": 8,
-        "hypePct": 22,
-        "sampleCount": 51
+        "meanFraming": 9.4,
+        "wireNeutralPct": 52,
+        "alarmistPct": 10,
+        "hypePct": 21,
+        "sampleCount": 52
       },
       "topicAverages24h": {
         "business": {
-          "averageSentiment": 0,
-          "articleCount": 12
+          "averageSentiment": 0.002,
+          "articleCount": 13
+        },
+        "world": {
+          "averageSentiment": -0.178,
+          "articleCount": 16
         },
         "entertainment": {
           "averageSentiment": 0.038,
           "articleCount": 8
-        },
-        "world": {
-          "averageSentiment": -0.166,
-          "articleCount": 16
         },
         "technology": {
           "averageSentiment": 0.076,
@@ -3648,14 +3652,14 @@
       "countryCode": "us",
       "initials": "WSJ",
       "color": "#0274b6",
-      "averageSentiment24h": -0.024,
+      "averageSentiment24h": -0.023,
       "averageSentimentAllTime": -0.037,
-      "deltaVsBaseline": 0.013,
-      "articleCount24h": 144,
+      "deltaVsBaseline": 0.014,
+      "articleCount24h": 143,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 13,
-        "neutral": 111,
+        "neutral": 110,
         "negative": 20
       },
       "rhetoric": {
@@ -3670,9 +3674,9 @@
         "spinIntensity": 9.9,
         "meanFraming": 3.9,
         "wireNeutralPct": 83,
-        "alarmistPct": 3,
+        "alarmistPct": 4,
         "hypePct": 6,
-        "sampleCount": 143
+        "sampleCount": 142
       },
       "topicAverages24h": {
         "politics": {
@@ -3680,8 +3684,8 @@
           "articleCount": 13
         },
         "business": {
-          "averageSentiment": -0.012,
-          "articleCount": 87
+          "averageSentiment": -0.011,
+          "articleCount": 86
         },
         "world": {
           "averageSentiment": -0.202,
@@ -3791,11 +3795,11 @@
       "averageSentiment24h": -0.023,
       "averageSentimentAllTime": -0.038,
       "deltaVsBaseline": 0.015,
-      "articleCount24h": 129,
+      "articleCount24h": 130,
       "articleCountArchive": 500,
       "distribution24h": {
         "positive": 1,
-        "neutral": 110,
+        "neutral": 111,
         "negative": 18
       },
       "rhetoric": {
@@ -3807,17 +3811,17 @@
         "sampleCount": 500
       },
       "rhetoric24h": {
-        "spinIntensity": 10.1,
-        "meanFraming": 4.6,
+        "spinIntensity": 10,
+        "meanFraming": 4.5,
         "wireNeutralPct": 89,
         "alarmistPct": 0,
         "hypePct": 3,
-        "sampleCount": 129
+        "sampleCount": 130
       },
       "topicAverages24h": {
         "business": {
           "averageSentiment": -0.013,
-          "articleCount": 117
+          "articleCount": 118
         },
         "politics": {
           "averageSentiment": -0.091,
@@ -3908,14 +3912,14 @@
       "countryCode": "tw",
       "initials": "FTW",
       "color": "#2563eb",
-      "averageSentiment24h": 0.002,
+      "averageSentiment24h": 0.001,
       "averageSentimentAllTime": -0.025,
-      "deltaVsBaseline": 0.027,
-      "articleCount24h": 22,
+      "deltaVsBaseline": 0.026,
+      "articleCount24h": 21,
       "articleCountArchive": 450,
       "distribution24h": {
         "positive": 2,
-        "neutral": 17,
+        "neutral": 16,
         "negative": 3
       },
       "rhetoric": {
@@ -3927,12 +3931,12 @@
         "sampleCount": 450
       },
       "rhetoric24h": {
-        "spinIntensity": 14.3,
-        "meanFraming": 6.1,
-        "wireNeutralPct": 64,
-        "alarmistPct": 9,
-        "hypePct": 18,
-        "sampleCount": 22
+        "spinIntensity": 13.6,
+        "meanFraming": 5,
+        "wireNeutralPct": 67,
+        "alarmistPct": 10,
+        "hypePct": 14,
+        "sampleCount": 21
       },
       "topicAverages24h": {
         "world": {
@@ -3960,8 +3964,8 @@
           "articleCount": 2
         },
         "science": {
-          "averageSentiment": 0.101,
-          "articleCount": 2
+          "averageSentiment": 0.192,
+          "articleCount": 1
         }
       }
     },
@@ -3972,33 +3976,37 @@
       "countryCode": "vn",
       "initials": "VNE",
       "color": "#9f1239",
-      "averageSentiment24h": 0.041,
-      "averageSentimentAllTime": -0.064,
-      "deltaVsBaseline": 0.105,
-      "articleCount24h": 12,
-      "articleCountArchive": 276,
+      "averageSentiment24h": 0.026,
+      "averageSentimentAllTime": -0.065,
+      "deltaVsBaseline": 0.091,
+      "articleCount24h": 13,
+      "articleCountArchive": 277,
       "distribution24h": {
         "positive": 5,
         "neutral": 6,
-        "negative": 1
+        "negative": 2
       },
       "rhetoric": {
         "spinIntensity": 16.9,
-        "meanFraming": 5.2,
+        "meanFraming": 5.1,
         "wireNeutralPct": 56,
         "alarmistPct": 7,
         "hypePct": 20,
-        "sampleCount": 276
+        "sampleCount": 277
       },
       "rhetoric24h": {
-        "spinIntensity": 21.7,
-        "meanFraming": 11.7,
-        "wireNeutralPct": 50,
+        "spinIntensity": 21.2,
+        "meanFraming": 9.6,
+        "wireNeutralPct": 54,
         "alarmistPct": 8,
-        "hypePct": 42,
-        "sampleCount": 12
+        "hypePct": 38,
+        "sampleCount": 13
       },
       "topicAverages24h": {
+        "politics": {
+          "averageSentiment": -0.151,
+          "articleCount": 2
+        },
         "world": {
           "averageSentiment": -0.077,
           "articleCount": 5
@@ -4017,10 +4025,6 @@
         },
         "climate": {
           "averageSentiment": 0.163,
-          "articleCount": 1
-        },
-        "politics": {
-          "averageSentiment": -0.142,
           "articleCount": 1
         },
         "technology": {
