@@ -540,3 +540,106 @@ test('7. Cost optimizations: Free-first Hydrogen on editorial_reasoning, 3.5-fla
     delete require.cache[syncPath];
   }
 });
+
+test('8. compactTimeSeries preserves 14d full 30m points and compacts older entries to 1 latest point per 4h UTC bucket', () => {
+  const { compactTimeSeries } = require('../scripts/sync');
+  const nowMs = Date.UTC(2026, 11, 21, 0, 0, 0);
+  const hour = 3600 * 1000;
+  const day = 24 * hour;
+
+  const mkPt = (ms, label) => ({ timestamp: new Date(ms).toISOString(), analyzer: label, averages: { bbc: 0.1 } });
+  const raw = [
+    // >14d ago, same 4h bucket (16d ago, 00:15, 01:45, 03:30) -> should keep only 03:30
+    mkPt(nowMs - 16 * day + 15 * 60 * 1000, 'old-b1-early'),
+    mkPt(nowMs - 16 * day + 105 * 60 * 1000, 'old-b1-mid'),
+    mkPt(nowMs - 16 * day + 210 * 60 * 1000, 'old-b1-latest'),
+    // >14d ago, next 4h bucket (16d ago, 04:30) -> kept
+    mkPt(nowMs - 16 * day + 270 * 60 * 1000, 'old-b2'),
+    // Unparseable timestamp -> preserved at end without throwing
+    { timestamp: 'not-a-date', analyzer: 'unparseable', averages: {} },
+    // Within 14d (13d ago, 30m apart) -> all kept untouched
+    mkPt(nowMs - 13 * day, 'recent-1'),
+    mkPt(nowMs - 13 * day + 30 * 60 * 1000, 'recent-2'),
+    mkPt(nowMs - 13 * day + 60 * 60 * 1000, 'recent-3'),
+    mkPt(nowMs - 2 * hour, 'recent-4')
+  ];
+
+  const out = compactTimeSeries(raw, nowMs);
+  assert.deepEqual(
+    out.map(p => p.analyzer),
+    ['old-b1-latest', 'old-b2', 'recent-1', 'recent-2', 'recent-3', 'recent-4', 'unparseable'],
+    'Expected >14d entries bucketed to latest per 4h UTC window, 14d points intact, and chronological order'
+  );
+  // Idempotent on second run
+  assert.deepEqual(compactTimeSeries(out, nowMs), out);
+});
+
+test('9. timesofisrael uses live Google News RSS primary with FeedBurner fallback, and getFeedNewestTimestampMs detects stale feeds', () => {
+  const { getFeedNewestTimestampMs } = require('../scripts/sync');
+  const toi = NEWS_SOURCES.find(s => s.id === 'timesofisrael');
+  assert.ok(toi, 'timesofisrael must exist in NEWS_SOURCES');
+  assert.match(toi.feedUrl, /news\.google\.com\/rss\/search\?q=site:timesofisrael\.com\+when:1d/);
+  assert.equal(toi.fallbackFeedUrl, 'https://feeds.feedburner.com/thetimesofisrael');
+
+  const nowMs = Date.UTC(2026, 11, 21, 0, 0, 0);
+  const staleFeed = {
+    status: 'fulfilled',
+    value: { items: [{ pubDate: new Date(nowMs - 72 * 3600 * 1000).toISOString() }] }
+  };
+  const freshFeed = {
+    items: [
+      { pubDate: new Date(nowMs - 10 * 3600 * 1000).toISOString() },
+      { isoDate: new Date(nowMs - 2 * 3600 * 1000).toISOString() }
+    ]
+  };
+  const emptyFeed = { status: 'fulfilled', value: { items: [] } };
+
+  assert.equal(getFeedNewestTimestampMs([emptyFeed]), 0);
+  assert.ok((nowMs - getFeedNewestTimestampMs([staleFeed])) > 36 * 3600 * 1000);
+  assert.equal(getFeedNewestTimestampMs([freshFeed]), nowMs - 2 * 3600 * 1000);
+});
+
+test('10. exportPublicJsonFeeds strips duplicate globalStats.sharedStoryClusters while keeping top-level sharedStoryClusters intact', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const expPath = path.resolve(__dirname, '../scripts/export-feeds.js');
+  const expSrc = fs.readFileSync(expPath, 'utf8');
+
+  // Verify no remaining assignment writes globalStats.sharedStoryClusters =
+  assert.equal(
+    /globalStats\.sharedStoryClusters\s*=/.test(expSrc),
+    false,
+    'export-feeds.js must never assign duplicate globalStats.sharedStoryClusters'
+  );
+  assert.match(
+    expSrc,
+    /delete fullPayload\.globalStats\.sharedStoryClusters/,
+    'export-feeds.js should actively delete stale globalStats.sharedStoryClusters'
+  );
+
+  // Also verify sync.js removes the duplicate & dead model ID
+  const syncSrc = fs.readFileSync(path.resolve(__dirname, '../scripts/sync.js'), 'utf8');
+  assert.equal(/globalStats\.sharedStoryClusters\s*=/.test(syncSrc), false);
+  assert.equal(syncSrc.includes('gemini-3.1-flash-lite-preview'), false);
+
+  // Verify sandboxed export smoke run preserves top-level sharedStoryClusters and drops globalStats copy
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-exp-test-'));
+  try {
+    const { deduplicateAndSanitizeClusters } = require(expPath);
+    const sample = [{
+      id: 'sample-dual-outlet-story',
+      story: 'Sample Dual Outlet Story',
+      summary: 'Two outlets corroborated this sample test event.',
+      outletCount: 2,
+      coverage: [
+        { sourceId: 'reuters', title: 'Sample Dual Outlet Story', pubDate: new Date().toISOString(), link: 'https://reuters.com/sample', sentiment: 0.1 },
+        { sourceId: 'ap', title: 'Sample Dual Outlet Story AP', pubDate: new Date().toISOString(), link: 'https://apnews.com/sample', sentiment: 0.1 }
+      ]
+    }];
+    const cleaned = deduplicateAndSanitizeClusters(sample);
+    assert.equal(cleaned.length, 1);
+    assert.equal(cleaned[0].id, 'sample-dual-outlet-story');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

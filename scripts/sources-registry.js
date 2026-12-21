@@ -459,8 +459,8 @@ const NEWS_SOURCES = [
     region: 'ME',
     countryCode: 'il',
     flag: '🇮🇱',
-    feedUrl: 'https://feeds.feedburner.com/thetimesofisrael',
-    fallbackFeedUrl: 'https://www.timesofisrael.com/feed/'
+    feedUrl: 'https://news.google.com/rss/search?q=site:timesofisrael.com+when:1d&hl=en-US&gl=US&ceid=US:en',
+    fallbackFeedUrl: 'https://feeds.feedburner.com/thetimesofisrael'
   },
   {
     id: 'dailynewsegypt',

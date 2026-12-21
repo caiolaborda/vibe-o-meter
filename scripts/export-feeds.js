@@ -2064,7 +2064,7 @@ function exportPublicJsonFeeds(fullPayload) {
     fullPayload.sharedStoryClusters || fullPayload.globalStats?.sharedStoryClusters || []
   );
   fullPayload.sharedStoryClusters = rawClusters;
-  if (fullPayload.globalStats) fullPayload.globalStats.sharedStoryClusters = rawClusters;
+  if (fullPayload.globalStats) delete fullPayload.globalStats.sharedStoryClusters;
   const enrichedClusters = rawClusters.map(cl => {
     const topic = inferClusterTopic(cl, sources);
     const timestamps = [];
@@ -2583,7 +2583,6 @@ function exportPublicJsonFeeds(fullPayload) {
     clusters: enrichedClusters,
     rawScoops72h
   };
-  fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'clusters.json'), JSON.stringify(clustersPayload, null, 2), 'utf8');
 
   // 1b. Maintain Permanent Historical Cluster Archive -> data/clusters-archive.json & public/data/clusters-archive.json
   const dataArchivePath = path.join(__dirname, '..', 'data', 'clusters-archive.json');
@@ -2649,9 +2648,6 @@ function exportPublicJsonFeeds(fullPayload) {
       }
     }
   }
-  // Re-write clusters.json after remapping lateralConnections
-  fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'clusters.json'), JSON.stringify(clustersPayload, null, 2), 'utf8');
-
   // Upsert current enrichedClusters into archiveMap and remove any superseded evolvedFromIds slugs
   for (const cl of enrichedClusters) {
     if (!cl || !cl.id || !Array.isArray(cl.coverage) || cl.coverage.length < 2) continue;
@@ -2724,7 +2720,7 @@ function exportPublicJsonFeeds(fullPayload) {
     clusters: archivedClustersList
   };
   try {
-    fs.writeFileSync(dataArchivePath, JSON.stringify(archivePayload, null, 2), 'utf8');
+    fs.writeFileSync(dataArchivePath, JSON.stringify(archivePayload), 'utf8');
     fs.writeFileSync(publicArchivePath, JSON.stringify(archivePayload), 'utf8');
   } catch (archWriteErr) {
     console.warn('[Export] Could not write clusters-archive.json:', archWriteErr.message);
@@ -2750,10 +2746,10 @@ function exportPublicJsonFeeds(fullPayload) {
   const activeEnrichedClusters = enrichedClusters.filter(isActiveClusterWindow);
   const activeRawClusters = rawClusters.filter(isActiveClusterWindow);
   fullPayload.sharedStoryClusters = activeRawClusters;
-  if (fullPayload.globalStats) fullPayload.globalStats.sharedStoryClusters = activeRawClusters;
+  if (fullPayload.globalStats) delete fullPayload.globalStats.sharedStoryClusters;
   clustersPayload.count = activeEnrichedClusters.length;
   clustersPayload.clusters = activeEnrichedClusters;
-  fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'clusters.json'), JSON.stringify(clustersPayload, null, 2), 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'clusters.json'), JSON.stringify(clustersPayload), 'utf8');
 
   // 2. Build & Export Rescued Constructive News -> public/data/good-news.json
   const cutoff48h = nowMs - 48 * 3600 * 1000;
@@ -3005,7 +3001,7 @@ function exportPublicJsonFeeds(fullPayload) {
     pointCount: (fullPayload.timeSeries || []).length,
     timeSeries: fullPayload.timeSeries || []
   };
-  fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'timeseries.json'), JSON.stringify(timeSeriesPayload, null, 2), 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'timeseries.json'), JSON.stringify(timeSeriesPayload), 'utf8');
 
   // 5. Build & Export Self-Documenting API Index Manifest -> public/data/index.json
   const indexManifest = {
@@ -3094,13 +3090,13 @@ if (require.main === module) {
   const stripArticleLocReplacer = (key, val) => (key === 'loc' ? undefined : val);
   const payload = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
   const stats = exportPublicJsonFeeds(payload);
-  fs.writeFileSync(DATA_FILE, JSON.stringify(payload, null, 2), 'utf8');
+  fs.writeFileSync(DATA_FILE, JSON.stringify(payload), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'data.json'), JSON.stringify(payload, stripArticleLocReplacer), 'utf8');
   const summaryPath = path.join(PUBLIC_DATA_DIR, 'summary.json');
   if (fs.existsSync(summaryPath)) {
     const sumPayload = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
     sumPayload.sharedStoryClusters = stats.activeClusters48h;
-    if (sumPayload.globalStats) sumPayload.globalStats.sharedStoryClusters = stats.activeClusters48h;
+    if (sumPayload.globalStats) delete sumPayload.globalStats.sharedStoryClusters;
     fs.writeFileSync(summaryPath, JSON.stringify(sumPayload, stripArticleLocReplacer), 'utf8');
   }
   console.log('✅ Exported public JSON feeds to public/data/:', {

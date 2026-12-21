@@ -136,6 +136,60 @@ function sanitizeArticleLocation(rawLoc) {
 const NATIVE_LANG_SOURCES = new Map(NEWS_SOURCES.filter(s => s.lang && s.lang !== 'en').map(s => [s.id, s.lang]));
 
 const MAX_ARTICLES_PER_SOURCE = 500;
+const STALE_PRIMARY_FEED_MS = 36 * 3600 * 1000;
+const TIMESERIES_FULL_RES_MS = 14 * 24 * 3600 * 1000;
+const TIMESERIES_ARCHIVE_BUCKET_MS = 4 * 3600 * 1000;
+
+function getFeedNewestTimestampMs(feeds) {
+  let newestMs = 0;
+  for (const entry of (Array.isArray(feeds) ? feeds : [])) {
+    const feedObj = entry && entry.value ? entry.value : entry;
+    const items = Array.isArray(feedObj?.items) ? feedObj.items : [];
+    for (const it of items) {
+      const ts = Date.parse(it?.pubDate || it?.isoDate || '');
+      if (Number.isFinite(ts) && ts > newestMs) {
+        newestMs = ts;
+      }
+    }
+  }
+  return newestMs;
+}
+
+function compactTimeSeries(rawSeries, nowMs = Date.now()) {
+  if (!Array.isArray(rawSeries) || rawSeries.length === 0) return [];
+  const cutoffMs = nowMs - TIMESERIES_FULL_RES_MS;
+  const oldBuckets = new Map();
+  const kept = [];
+
+  for (const pt of rawSeries) {
+    if (!pt || typeof pt !== 'object') continue;
+    const ts = Date.parse(pt.timestamp || '');
+    if (!Number.isFinite(ts)) {
+      kept.push({ pt, ts: NaN });
+      continue;
+    }
+    if (ts >= cutoffMs) {
+      kept.push({ pt, ts });
+    } else {
+      const bucket = Math.floor(ts / TIMESERIES_ARCHIVE_BUCKET_MS);
+      const prev = oldBuckets.get(bucket);
+      if (!prev || ts >= prev.ts) {
+        oldBuckets.set(bucket, { pt, ts });
+      }
+    }
+  }
+
+  const merged = [...oldBuckets.values(), ...kept];
+  merged.sort((a, b) => {
+    const aValid = Number.isFinite(a.ts);
+    const bValid = Number.isFinite(b.ts);
+    if (aValid && bValid) return a.ts - b.ts;
+    if (aValid) return -1;
+    if (bValid) return 1;
+    return 0;
+  });
+  return merged.map(entry => entry.pt);
+}
 
 function sanitizeText(text) {
   if (!text) return '';
@@ -591,7 +645,6 @@ const ALL_TRACKED_GEMINI_MODELS = [
   'gemini-3.8-flash',
   'gemini-3-flash-preview',
   'gemini-3.1-flash-lite',
-  'gemini-3.1-flash-lite-preview',
   'gemini-decision-1'
 ];
 
@@ -6087,6 +6140,24 @@ async function main() {
           if (fbFeed) {
             fulfilledFeeds = [{ status: 'fulfilled', value: fbFeed }];
           }
+        } else if (fulfilledFeeds.length > 0 && source.fallbackFeedUrl) {
+          const primaryNewestMs = getFeedNewestTimestampMs(fulfilledFeeds);
+          if (primaryNewestMs === 0 || (syncFetchNowMs - primaryNewestMs) > STALE_PRIMARY_FEED_MS) {
+            const ageLabel = primaryNewestMs > 0
+              ? `${((syncFetchNowMs - primaryNewestMs) / 3600000).toFixed(1)}h old`
+              : '0 dated items';
+            console.warn(`[RSS] Primary feed stale for ${source.name} (${ageLabel}) — checking fallback feed...`);
+            try {
+              const fbFeed = await fetchAndParseFeed(source.fallbackFeedUrl);
+              const fbNewestMs = fbFeed ? getFeedNewestTimestampMs([fbFeed]) : 0;
+              if (fbFeed && fbNewestMs > primaryNewestMs) {
+                console.log(`[RSS] Using fresher fallback feed for ${source.name} (${((syncFetchNowMs - fbNewestMs) / 3600000).toFixed(1)}h old).`);
+                fulfilledFeeds = [{ status: 'fulfilled', value: fbFeed }];
+              }
+            } catch (fbErr) {
+              console.warn(`[RSS] Fallback feed check failed for ${source.name}: ${fbErr?.message || fbErr}`);
+            }
+          }
         }
         if (fulfilledFeeds.length === 0) {
           const firstErr = settled.find(r => r.status === 'rejected')?.reason;
@@ -6391,10 +6462,10 @@ async function main() {
     return;
   }
 
-  // 4. Append time series snapshot
-  const timeSeries = currentCache.timeSeries || [];
+  // 4. Append time series snapshot & compact >14d history to 4h UTC buckets
+  const rawTimeSeries = currentCache.timeSeries || [];
   const now = new Date();
-  const lastEntry = timeSeries[timeSeries.length - 1];
+  const lastEntry = rawTimeSeries[rawTimeSeries.length - 1];
   const shouldAppendSnapshot = !lastEntry || (now - new Date(lastEntry.timestamp)) >= 30 * 60 * 1000;
 
   if (shouldAppendSnapshot && newlyAnalyzedCount > 0) {
@@ -6402,12 +6473,13 @@ async function main() {
     Object.keys(finalSources).forEach(id => {
       averages[id] = finalSources[id].averageSentiment;
     });
-    timeSeries.push({
+    rawTimeSeries.push({
       timestamp: now.toISOString(),
       analyzer: activeAnalyzerLabel,
       averages
     });
   }
+  const timeSeries = compactTimeSeries(rawTimeSeries, now.getTime());
 
   // 4.5 Compute Global Vibe Metrics and Editorial Summary
   let allArticlesTotal = 0;
@@ -6460,7 +6532,7 @@ async function main() {
         sources: finalSources,
         timeSeries
       };
-      fs.writeFileSync(DATA_FILE, JSON.stringify(checkpointPayload, null, 2), 'utf8');
+      fs.writeFileSync(DATA_FILE, JSON.stringify(checkpointPayload), 'utf8');
       console.log(`[Checkpoint] Saved ${newlyAnalyzedCount} newly graded articles to data/vibe-data.json prior to clustering.`);
     } catch (_) {}
   }
@@ -6643,8 +6715,7 @@ async function main() {
     categoryAverages,
     editorialSummary,
     editorialSummaryDate: todayDateStr,
-    lastClusteredAt,
-    sharedStoryClusters
+    lastClusteredAt
   };
 
   // 6. Build Payloads (use true completion timestamp so Wire synced badge and 16m workflow cooldown reflect actual completion, not pre-clustering start)
@@ -6685,12 +6756,12 @@ async function main() {
   const { enrichedClusters, activeClusters48h } = exportPublicJsonFeeds(fullPayload);
   summaryPayload.sharedStoryClusters = activeClusters48h || enrichedClusters;
   if (summaryPayload.globalStats) {
-    summaryPayload.globalStats = { ...summaryPayload.globalStats, sharedStoryClusters: summaryPayload.sharedStoryClusters };
+    delete summaryPayload.globalStats.sharedStoryClusters;
   }
 
   // Save primary outputs (strip per-article `loc` and internal `evaluatedPairTags` from public data.json & summary.json to keep them lean; wire-map.json carries geolocated wire dispatches)
   const stripArticleLocReplacer = (key, val) => (key === 'loc' || key === 'evaluatedPairTags' ? undefined : val);
-  fs.writeFileSync(DATA_FILE, JSON.stringify(fullPayload, null, 2), 'utf8');
+  fs.writeFileSync(DATA_FILE, JSON.stringify(fullPayload), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'data.json'), JSON.stringify(fullPayload, stripArticleLocReplacer), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'summary.json'), JSON.stringify(summaryPayload, stripArticleLocReplacer), 'utf8');
 
@@ -6760,5 +6831,7 @@ async function main() {
     isDirectPostRulingEnforcementFollowUp,
     isMacroMarketRoundupHijack,
     classifyMarketHeadlineDirection,
-    hasOppositeMarketDirectionConflict
+    hasOppositeMarketDirectionConflict,
+    compactTimeSeries,
+    getFeedNewestTimestampMs
   };
