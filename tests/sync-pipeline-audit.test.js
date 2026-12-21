@@ -495,8 +495,10 @@ test('7. Cost optimizations: Free-first Hydrogen on editorial_reasoning, 3.5-fla
     ];
 
     const reasoningPlan = buildModelTierPlan(tiers, 'editorial_reasoning');
-    assert.equal(reasoningPlan[0].model, 'gemini-4-hydrogen');
-    assert.equal(reasoningPlan[0].keyObj.tier, 'FREE', 'editorial_reasoning must try Free gemini-4-hydrogen first before Paid Flex');
+    assert.equal(reasoningPlan[0].model, 'gemini-helium');
+    assert.equal(reasoningPlan[0].keyObj.tier, 'FREE', 'editorial_reasoning must try Free gemini-helium first (40%+ fewer output tokens)');
+    assert.equal(reasoningPlan[1].model, 'gemini-4-hydrogen');
+    assert.equal(reasoningPlan[1].keyObj.tier, 'FREE', 'editorial_reasoning must fall back to Free gemini-4-hydrogen before Paid Flex');
 
     const fastClusterPlan = buildModelTierPlan(tiers, 'clustering_fast');
     const firstPaidCluster = fastClusterPlan.find(c => c.keyObj.tier === 'PAID');
@@ -641,5 +643,100 @@ test('10. exportPublicJsonFeeds strips duplicate globalStats.sharedStoryClusters
     assert.equal(cleaned[0].id, 'sample-dual-outlet-story');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('11. gemini-helium supports minimal/xhigh thinking, and cacheControl:"off" attaches cache_control only on Gemini 4/Helium (incl. continuation hops)', async () => {
+  const clientPath = path.resolve(__dirname, '../scripts/gemini-client.js');
+  delete require.cache[clientPath];
+  const origCacheEntry = Module._cache[genaiPkgPath];
+  const seenParams = [];
+  let hopNum = 0;
+
+  class FakeGenAI {
+    constructor() {
+      this.interactions = {
+        create: async (params) => {
+          seenParams.push(params);
+          hopNum++;
+          if (params.model === 'gemini-helium' && hopNum === 1) {
+            return (async function* () {
+              yield { event_type: 'step.delta', delta: { type: 'text', text: '{"ok":' } };
+              throw new realGenAiModule.ContinuationInterruptedError({
+                message: 'interrupted',
+                cause: new Error('timeout'),
+                partialInteraction: { id: 'hel_1', status: 'requires_continuation' },
+                continuationToken: 'tok_hel_2',
+                interactionId: 'hel_1',
+                continuationIds: ['hel_1']
+              });
+            })();
+          }
+          return (async function* () {
+            yield { event_type: 'step.delta', delta: { type: 'text', text: hopNum === 2 ? 'true}' : '{"ok":true}' } };
+            yield { event_type: 'interaction.completed', interaction: { id: `id_${hopNum}`, status: 'completed', usage: {} } };
+          })();
+        }
+      };
+    }
+  }
+
+  Module._cache[genaiPkgPath] = {
+    id: genaiPkgPath,
+    filename: genaiPkgPath,
+    loaded: true,
+    exports: { ...realGenAiModule, GoogleGenAI: FakeGenAI }
+  };
+
+  try {
+    const {
+      normalizeThinkingLevelForModel,
+      isGemini4CacheWriteBilledModel,
+      callGeminiInteraction
+    } = require(clientPath);
+
+    assert.equal(normalizeThinkingLevelForModel('gemini-helium', 'minimal'), 'minimal');
+    assert.equal(normalizeThinkingLevelForModel('gemini-helium', 'xhigh'), 'xhigh');
+    assert.equal(normalizeThinkingLevelForModel('gemini-4-hydrogen', 'minimal'), 'low');
+    assert.equal(isGemini4CacheWriteBilledModel('gemini-helium'), true);
+    assert.equal(isGemini4CacheWriteBilledModel('gemini-4-hydrogen'), true);
+    assert.equal(isGemini4CacheWriteBilledModel('gemini-3.5-flash-lite'), false);
+
+    // 1. gemini-helium with cacheControl: 'off' + stateful continuation -> BOTH hops carry cache_control: { mode: 'off' }
+    await callGeminiInteraction({
+      apiKey: 'fake-key',
+      model: 'gemini-helium',
+      input: 'one-off prompt',
+      thinkingLevel: 'minimal',
+      jsonMode: true,
+      store: true,
+      cacheControl: 'off'
+    });
+    assert.equal(seenParams.length, 2);
+    assert.deepEqual(seenParams[0].cache_control, { mode: 'off' });
+    assert.deepEqual(seenParams[1].cache_control, { mode: 'off' });
+    assert.equal(seenParams[0].generation_config.thinking_level, 'minimal');
+
+    // 2. gemini-4-hydrogen with default caching -> cache_control omitted
+    await callGeminiInteraction({
+      apiKey: 'fake-key',
+      model: 'gemini-4-hydrogen',
+      input: 'shared prefix batch',
+      jsonMode: true
+    });
+    assert.equal(Object.prototype.hasOwnProperty.call(seenParams[2], 'cache_control'), false);
+
+    // 3. gemini-3.5-flash-lite even with cacheControl: 'off' -> omitted (exempt model)
+    await callGeminiInteraction({
+      apiKey: 'fake-key',
+      model: 'gemini-3.5-flash-lite',
+      input: 'lite prompt',
+      jsonMode: true,
+      cacheControl: 'off'
+    });
+    assert.equal(Object.prototype.hasOwnProperty.call(seenParams[3], 'cache_control'), false);
+  } finally {
+    if (origCacheEntry) Module._cache[genaiPkgPath] = origCacheEntry;
+    delete require.cache[clientPath];
   }
 });

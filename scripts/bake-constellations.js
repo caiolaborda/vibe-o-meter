@@ -68,16 +68,19 @@ function buildConstellationModelPlan(freeKey, paidKey) {
   const isPostJan2027 = Date.now() >= Date.UTC(2027, 0, 1);
   const plan = [];
   if (freeKey) {
+    plan.push({ model: 'gemini-helium', key: freeKey, tier: 'FREE' });
     plan.push({ model: 'gemini-4-hydrogen', key: freeKey, tier: 'FREE' });
     plan.push({ model: 'gemini-3.8-flash', key: freeKey, tier: 'FREE' });
     plan.push({ model: 'gemini-3.6-flash', key: freeKey, tier: 'FREE' });
   }
   if (paidKey) {
     if (isPostJan2027) {
+      plan.push({ model: 'gemini-helium', key: paidKey, tier: 'PAID' });
       plan.push({ model: 'gemini-4-hydrogen', key: paidKey, tier: 'PAID' });
       plan.push({ model: 'gemini-3.8-flash', key: paidKey, tier: 'PAID' });
     } else {
       plan.push({ model: 'gemini-3.8-flash', key: paidKey, tier: 'PAID' });
+      plan.push({ model: 'gemini-helium', key: paidKey, tier: 'PAID' });
       plan.push({ model: 'gemini-4-hydrogen', key: paidKey, tier: 'PAID' });
     }
     plan.push({ model: 'gemini-3.5-flash-lite', key: paidKey, tier: 'PAID' });
@@ -317,7 +320,7 @@ EARLY-SIGNAL SCOOPS:
 ${promptScoops.map(s => s.line).join('\n') || 'None'}`;
 
   const exhaustedTiers = new Set();
-  const runPlanCall = async (systemInstruction, inputPrompt) => {
+  const runPlanCall = async (systemInstruction, inputPrompt, callOpts = {}) => {
     let lastErr = null;
     for (const cand of modelPlan) {
       const tk = `${cand.model}:${cand.tier}`;
@@ -334,7 +337,8 @@ ${promptScoops.map(s => s.line).join('\n') || 'None'}`;
           serviceTierMode: cand.tier === 'FREE' ? 'standard' : (process.env.GEMINI_SYNC_FLEX === '0' ? 'standard' : 'flex_with_fallback'),
           flexTimeoutMs: 80000,
           timeoutMs: 180000,
-          store: false
+          store: false,
+          cacheControl: callOpts.cacheControl || null
         });
         return { parsed: res.parsed, modelUsed: cand.model, tier: cand.tier };
       } catch (err) {
@@ -350,7 +354,7 @@ ${promptScoops.map(s => s.line).join('\n') || 'None'}`;
 
   console.log(`[Constellations Pre-Bake] Synthesizing Stage 1 blueprint for UK edition ${targetEditionDate} (${candidateClusters.length} clusters)...`);
   const t0 = Date.now();
-  const s1Res = await runPlanCall(STAGE1_SYSTEM_INSTRUCTION, stage1Prompt);
+  const s1Res = await runPlanCall(STAGE1_SYSTEM_INSTRUCTION, stage1Prompt, { cacheControl: 'off' });
   const stage1Plan = s1Res?.parsed;
   if (!stage1Plan || !Array.isArray(stage1Plan.plans) || stage1Plan.plans.length < 2) {
     throw new Error('Stage 1 constellation blueprint returned fewer than 2 valid plans');

@@ -639,6 +639,7 @@ function resolveSyncServiceTier(keyObj) {
  *     gemini-4-hydrogen [PAID Flex, 50% off] -> gemini-3.8-flash [FREE] -> gemini-3.5-flash-lite [FREE / PAID Flex]
  */
 const ALL_TRACKED_GEMINI_MODELS = [
+  'gemini-helium',
   'gemini-4-hydrogen',
   'gemini-3.6-flash',
   'gemini-3.5-flash-lite',
@@ -706,21 +707,30 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
     }
     if (paidKeyObj) {
       pushCandidate('gemini-3.5-flash-lite', paidKeyObj);
-      pushCandidate('gemini-3.8-flash', paidKeyObj);
-      pushCandidate('gemini-4-hydrogen', paidKeyObj);
+      if (isPostJan2027Pricing) {
+        pushCandidate('gemini-helium', paidKeyObj);
+        pushCandidate('gemini-4-hydrogen', paidKeyObj);
+        pushCandidate('gemini-3.8-flash', paidKeyObj);
+      } else {
+        pushCandidate('gemini-3.8-flash', paidKeyObj);
+        pushCandidate('gemini-helium', paidKeyObj);
+        pushCandidate('gemini-4-hydrogen', paidKeyObj);
+      }
       pushCandidate('gemini-3.6-flash', paidKeyObj);
     }
     if (singleKeyObj) {
-      for (const m of ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-hydrogen']) {
+      for (const m of ['gemini-3.5-flash-lite', 'gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash']) {
         pushCandidate(m, singleKeyObj);
       }
     }
   } else if (taskType === 'editorial_reasoning') {
-    // High-IQ State-Envelope shift/merge judge: try Free-tier gemini-4-hydrogen ($0) FIRST before Paid Flex + 95%-off implicit prefix cache
+    // High-IQ State-Envelope shift/merge judge: prefer Free-tier gemini-helium (40%+ fewer output tokens) -> gemini-4-hydrogen before Paid Flex
     if (freeKeyObj) {
+      pushCandidate('gemini-helium', freeKeyObj);
       pushCandidate('gemini-4-hydrogen', freeKeyObj);
     }
     if (paidKeyObj) {
+      pushCandidate('gemini-helium', paidKeyObj);
       pushCandidate('gemini-4-hydrogen', paidKeyObj);
       if (!isPostJan2027Pricing) {
         pushCandidate('gemini-3.8-flash', paidKeyObj);
@@ -741,13 +751,14 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
       pushCandidate('gemini-3.1-flash-lite', freeKeyObj);
     }
     if (singleKeyObj) {
-      for (const m of ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']) {
+      for (const m of ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']) {
         pushCandidate(m, singleKeyObj);
       }
     }
   } else {
     // 'editorial_synthesis' / 'editorial': multi-outlet dossier, Why It Matters / What's Next & pinpoint location synthesis
     if (freeKeyObj) {
+      pushCandidate('gemini-helium', freeKeyObj);
       pushCandidate('gemini-4-hydrogen', freeKeyObj);
       pushCandidate('gemini-3.8-flash', freeKeyObj);
       pushCandidate('gemini-3.6-flash', freeKeyObj);
@@ -755,11 +766,13 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
     }
     if (paidKeyObj) {
       if (isPostJan2027Pricing) {
-        // Post-Jan 1, 2027: gemini-4-hydrogen Flex == gemini-3.8-flash Flex ($0.75/$3.75)
+        // Post-Jan 1, 2027: gemini-helium / gemini-4-hydrogen Flex == gemini-3.8-flash Flex ($0.75/$3.75), with Helium 40%+ leaner on output
+        pushCandidate('gemini-helium', paidKeyObj);
         pushCandidate('gemini-4-hydrogen', paidKeyObj);
         pushCandidate('gemini-3.8-flash', paidKeyObj);
       } else {
         pushCandidate('gemini-3.8-flash', paidKeyObj);
+        pushCandidate('gemini-helium', paidKeyObj);
         pushCandidate('gemini-4-hydrogen', paidKeyObj);
       }
       pushCandidate('gemini-3.5-flash-lite', paidKeyObj);
@@ -770,7 +783,7 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
       pushCandidate('gemini-3.1-flash-lite', freeKeyObj);
     }
     if (singleKeyObj) {
-      for (const m of ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']) {
+      for (const m of ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']) {
         pushCandidate(m, singleKeyObj);
       }
     }
@@ -2789,14 +2802,15 @@ Return JSON array in format (compact for EXISTING_CLUSTER matches, full for bran
           model: modelName,
           systemInstruction: prompt,
           input: useInput,
-          thinkingLevel: (modelName.includes('flash-lite') || modelName === 'gemini-3.6-flash' || modelName === 'gemini-3-flash-preview') ? 'minimal' : 'low',
+          thinkingLevel: (modelName.includes('flash-lite') || modelName === 'gemini-helium' || modelName === 'gemini-3.6-flash' || modelName === 'gemini-3-flash-preview') ? 'minimal' : 'low',
           maxOutputTokens: 65536,
           jsonMode: true,
           repairJsonArray: true,
           serviceTierMode: resolveSyncServiceTier(keyObj),
           flexTimeoutMs: 75000,
           timeoutMs: isFreeTier ? 210000 : 300000,
-          store: false
+          store: false,
+          cacheControl: 'off'
         });
         if (Array.isArray(parsed) && parsed.length > 0) {
           clusters = parsed;
@@ -4593,7 +4607,8 @@ ${lines}${pairHintBlock}`;
             jsonMode: true,
             serviceTierMode: resolveSyncServiceTier(keyObj),
             flexTimeoutMs: 80000,
-            timeoutMs: 180000
+            timeoutMs: 180000,
+            cacheControl: 'off'
           });
           parsed = respParsed;
           console.log(`[Clusters] Episode consolidation pass completed via ${modelName} [${keyObj.tier} key].`);
@@ -5815,7 +5830,8 @@ Return ONLY a valid JSON array matching this exact schema:
             repairJsonArray: true,
             serviceTierMode: resolveSyncServiceTier(keyObj),
             flexTimeoutMs: 80000,
-            timeoutMs: 180000
+            timeoutMs: 180000,
+            cacheControl: batches.length <= 1 ? 'off' : null
           });
           if (Array.isArray(arr) && arr.length > 0) {
             parsedBatch = arr;

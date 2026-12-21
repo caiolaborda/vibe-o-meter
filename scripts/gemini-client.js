@@ -36,22 +36,29 @@ function getGenAiClient(apiKey, apiVersion = undefined) {
 
 /**
  * Normalize thinking_level per model capability:
+ * - Gemini Helium (gemini-helium) supports 'minimal' | 'low' | 'medium' | 'high' | 'xhigh'.
  * - Gemini 4 (carbon, argon, hydrogen) & Gemini 3.8 Flash do NOT support 'minimal' (rejected with 400).
  * - Gemini 3.6 Flash & Gemini 3.5/3.1 Flash-Lite support 'minimal' | 'low' | 'medium' | 'high'.
  * - Gemma 4 models omit thinking_level unless supported.
  */
+function isGemini4CacheWriteBilledModel(model) {
+  const m = String(model || '').toLowerCase();
+  return m.includes('gemini-4-') || m.includes('gemini-helium');
+}
+
 function normalizeThinkingLevelForModel(model, requestedLevel) {
   const m = String(model || '').toLowerCase();
   if (m.startsWith('gemma-')) return null;
 
   const raw = String(requestedLevel || '').toLowerCase().trim();
   const supportsMinimal = (
+    m.includes('helium') ||
     m.includes('3.5-flash-lite') ||
     m.includes('3.1-flash-lite') ||
     m.includes('3.6-flash') ||
     m.includes('gemini-3-flash-preview')
   );
-  const supportsXHigh = m.includes('gemini-4-hydrogen');
+  const supportsXHigh = m.includes('gemini-4-hydrogen') || m.includes('helium');
 
   if (!raw) {
     return supportsMinimal ? 'minimal' : 'low';
@@ -204,7 +211,8 @@ async function callGeminiInteraction({
   serviceTierMode = 'standard',
   flexTimeoutMs = 45000,
   timeoutMs = 120000,
-  store = false
+  store = false,
+  cacheControl = null
 }) {
   if (!apiKey) {
     throw new Error('Missing Gemini API key');
@@ -217,6 +225,7 @@ async function callGeminiInteraction({
 
   const effectiveThinking = normalizeThinkingLevelForModel(model, thinkingLevel);
   const effectiveMaxTokens = normalizeMaxOutputTokens(model, maxOutputTokens);
+  const disableCacheWrite = (cacheControl === 'off' || cacheControl?.mode === 'off') && isGemini4CacheWriteBilledModel(model);
 
   const invokeTier = async (tier, budgetMs, queueBudgetMs = 0) => {
     // Flex service_tier and *-preview models require v1beta; GA Standard models use default GA v1
@@ -238,6 +247,7 @@ async function callGeminiInteraction({
         }
       } : {}),
       ...(tier === 'flex' ? { service_tier: 'flex' } : {}),
+      ...(disableCacheWrite ? { cache_control: { mode: 'off' } } : {}),
       ...(typeof store === 'boolean' ? { store } : {}),
       stream: true
     };
@@ -604,6 +614,7 @@ async function runGeminiInlineBatch({
 module.exports = {
   MIN_THINKING_MAX_OUTPUT_TOKENS,
   isKeySpendCapped,
+  isGemini4CacheWriteBilledModel,
   normalizeThinkingLevelForModel,
   normalizeMaxOutputTokens,
   tryRepairJsonArray,

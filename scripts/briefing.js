@@ -162,6 +162,7 @@ async function generateDailyBriefing(options = {}) {
   const isPostJan2027 = Date.now() >= Date.UTC(2027, 0, 1);
   const candidatePlan = [];
   if (freeKey) {
+    candidatePlan.push({ model: 'gemini-helium', key: freeKey, tier: 'FREE' });
     candidatePlan.push({ model: 'gemini-4-hydrogen', key: freeKey, tier: 'FREE' });
     candidatePlan.push({ model: 'gemini-3.8-flash', key: freeKey, tier: 'FREE' });
     candidatePlan.push({ model: 'gemini-3.6-flash', key: freeKey, tier: 'FREE' });
@@ -170,10 +171,12 @@ async function generateDailyBriefing(options = {}) {
   const activePaidKey = paidKey || (!freeKey ? process.env.GEMINI_PAID_API_KEY : null);
   if (activePaidKey) {
     if (isPostJan2027) {
+      candidatePlan.push({ model: 'gemini-helium', key: activePaidKey, tier: 'PAID' });
       candidatePlan.push({ model: 'gemini-4-hydrogen', key: activePaidKey, tier: 'PAID' });
       candidatePlan.push({ model: 'gemini-3.8-flash', key: activePaidKey, tier: 'PAID' });
     } else {
       candidatePlan.push({ model: 'gemini-3.8-flash', key: activePaidKey, tier: 'PAID' });
+      candidatePlan.push({ model: 'gemini-helium', key: activePaidKey, tier: 'PAID' });
       candidatePlan.push({ model: 'gemini-4-hydrogen', key: activePaidKey, tier: 'PAID' });
     }
     candidatePlan.push({ model: 'gemini-3.5-flash-lite', key: activePaidKey, tier: 'PAID' });
@@ -234,7 +237,8 @@ Return ONLY valid JSON in this exact format:
           jsonMode: true,
           serviceTierMode: tier === 'FREE' ? 'standard' : (process.env.GEMINI_SYNC_FLEX === '0' ? 'standard' : 'flex_with_fallback'),
           flexTimeoutMs: 75000,
-          timeoutMs: 120000
+          timeoutMs: 120000,
+          cacheControl: 'off'
         });
         const chosen = (parsed.drafts && parsed.drafts[parsed.best_index ?? 0]) || (parsed.drafts && parsed.drafts[0]) || '';
         const text = chosen.trim().replace(/^["']|["']$/g, '');

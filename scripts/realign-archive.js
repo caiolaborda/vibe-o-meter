@@ -98,8 +98,8 @@ Return ONLY valid JSON:
 }`;
 
 const DEFAULT_REALIGN_MODELS = Date.now() >= Date.UTC(2027, 0, 1)
-  ? ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash']
-  : ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.6-flash'];
+  ? ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash']
+  : ['gemini-3.8-flash', 'gemini-helium', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.6-flash'];
 
 async function callGeminiJson(inputPrompt, apiKey, modelPreference = DEFAULT_REALIGN_MODELS) {
   let lastErr = null;
@@ -356,7 +356,7 @@ async function main() {
     const siloResults = [];
     let batchFallbackKey = null;
     if (useBatchApi) {
-      const batchModel = process.env.GEMINI_BATCH_MODEL || 'gemini-3.8-flash';
+      const batchModel = process.env.GEMINI_BATCH_MODEL || (Date.now() >= Date.UTC(2027, 0, 1) ? 'gemini-helium' : 'gemini-3.8-flash');
       try {
         const batchRes = await runGeminiInlineBatch({
           apiKey,
@@ -405,7 +405,9 @@ async function main() {
       const runKey = batchFallbackKey || apiKey;
       const runModels = batchFallbackKey
         ? ['gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite']
-        : ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
+        : (Date.now() >= Date.UTC(2027, 0, 1)
+            ? ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']
+            : ['gemini-3.8-flash', 'gemini-helium', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']);
       const concurrency = batchFallbackKey ? 1 : 4;
       for (let i = 0; i < preparedSilos.length; i += concurrency) {
         if (batchFallbackKey && i > 0) await new Promise(r => setTimeout(r, 4000));
