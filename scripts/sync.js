@@ -655,6 +655,23 @@ function isAlreadyEnglishArticleUrl(url) {
   return /(?:^https?:\/\/english\.|\/en(?:glish)?\/)/i.test(url);
 }
 
+const LIVE_TICKER_REGRADE_COOLDOWN_MS = 2 * 60 * 60 * 1000;
+
+function isLiveTickerRollingArticle(title = '', url = '') {
+  const t = String(title || '').trim();
+  const u = String(url || '').trim();
+  if (/^(?:🔴\s*|•\s*)?(?:live(?:\s*[-–—:|]|\s+(?:updates?|ticker|blog|coverage)\b)|liveticker\b|en\s+direct\b|en\s+vivo\b|ao\s+vivo\b|diretta\b)/i.test(t)) {
+    return true;
+  }
+  if (/^🔴/.test(t)) {
+    return true;
+  }
+  if (/\/(?:live(?:[-_](?:updates?|news|blog|ticker|coverage))?|liveticker|liveblog|en-direct|en-vivo|ao-vivo)(?:\/|$|[-_.]|\?)/i.test(u)) {
+    return true;
+  }
+  return false;
+}
+
 const ARTICLE_GRADING_RESPONSE_SCHEMA = {
   type: 'array',
   items: {
@@ -6224,7 +6241,8 @@ function compactArticleRecord(art, sourceId) {
     link: art.link || '',
     ...(art.imageUrl ? { imageUrl: art.imageUrl } : {}),
     pubDate: art.pubDate,
-    ...(cleanLoc ? { loc: cleanLoc } : {})
+    ...(cleanLoc ? { loc: cleanLoc } : {}),
+    ...(typeof art.lastGradedMs === 'number' && art.lastGradedMs > 0 && isLiveTickerRollingArticle(art.title, art.link) ? { lastGradedMs: art.lastGradedMs } : {})
   };
   if (score !== null) {
     if (Array.isArray(art.factors) && art.factors.length === 4) {
@@ -6421,15 +6439,20 @@ async function main() {
           if (cached.link && cached.link.includes('news.google.com') && item.link && !item.link.includes('news.google.com')) {
             cached.link = item.link;
           }
-          if (new Date(item.pubDate) > new Date(cached.pubDate)) {
+          const prevCachedPubMs = Date.parse(cached.pubDate || '') || 0;
+          const incomingPubMs = Date.parse(item.pubDate || '') || 0;
+          if (incomingPubMs > prevCachedPubMs) {
             const oldBaseTitle = cached.originalTitle || cached.title || '';
             const oldStems = extractCoherenceStems(oldBaseTitle);
             const newStems = new Set(extractCoherenceStems(item.title || ''));
             const sharedStems = oldStems.filter(s => newStems.has(s)).length;
             const overlapRatio = oldStems.length > 0 ? (sharedStems / oldStems.length) : 1;
             const titleChangedMaterially = cleanHeadlineTitle(oldBaseTitle) !== cleanHeadlineTitle(item.title || '') && (overlapRatio < 0.6 || sharedStems < 2);
+            const isLiveTicker = isLiveTickerRollingArticle(item.title, item.link) || isLiveTickerRollingArticle(oldBaseTitle, cached.link);
+            const lastGradedRefMs = cached.lastGradedMs || prevCachedPubMs;
+            const withinLiveTickerCooldown = isLiveTicker && hasValidGeminiScore(cached) && lastGradedRefMs > 0 && (incomingPubMs - lastGradedRefMs) < LIVE_TICKER_REGRADE_COOLDOWN_MS;
             cached.pubDate = item.pubDate;
-            if (titleChangedMaterially) {
+            if (titleChangedMaterially && !withinLiveTickerCooldown) {
               console.log(`[RSS] Rolling URL headline changed for [${source.id}]: "${oldBaseTitle.slice(0, 55)}..." -> "${item.title.slice(0, 55)}..." (re-queueing for Gemini)`);
               cached.title = item.title;
               delete cached.originalTitle;
@@ -6440,6 +6463,7 @@ async function main() {
               delete cached.factors;
               delete cached.loc;
               cached.explanation = '';
+              if (isLiveTicker) cached.lastGradedMs = incomingPubMs;
             } else if (!cached.originalTitle) {
               cached.title = item.title;
             }
@@ -6940,7 +6964,7 @@ async function main() {
   }
 
   // Save primary outputs (strip per-article `loc` and internal `evaluatedPairTags` from public data.json & summary.json to keep them lean; wire-map.json carries geolocated wire dispatches)
-  const stripArticleLocReplacer = (key, val) => (key === 'loc' || key === 'evaluatedPairTags' ? undefined : val);
+  const stripArticleLocReplacer = (key, val) => (key === 'loc' || key === 'evaluatedPairTags' || key === 'lastGradedMs' ? undefined : val);
   fs.writeFileSync(DATA_FILE, JSON.stringify(fullPayload), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'data.json'), JSON.stringify(fullPayload, stripArticleLocReplacer), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'summary.json'), JSON.stringify(summaryPayload, stripArticleLocReplacer), 'utf8');
@@ -7009,6 +7033,7 @@ async function main() {
     getClusterSummarySynthesisSignature,
     isClusterBriefingSignatureFresh,
     isAlreadyEnglishArticleUrl,
+    isLiveTickerRollingArticle,
     callGeminiDecisionsApi,
     detectCrossRegionBreakingBurst,
     hasHeadlineStateOrPolarityShift,

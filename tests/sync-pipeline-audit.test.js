@@ -957,3 +957,12 @@ test('15. Fast (<8s) Flex 503 micro-spike retries Flex once and recovers 50% Fle
     delete require.cache[clientPath];
   }
 });
+
+test('16. isLiveTickerRollingArticle detects NZZ LIVE-TICKER, France24 🔴 live tickers, and /live-updates URLs while keeping regular headlines false', () => {
+  const { isLiveTickerRollingArticle } = require('../scripts/sync');
+  assert.equal(isLiveTickerRollingArticle('LIVE-TICKER - Krieg in der Ukraine: Nato-Chef Rutte...', 'https://www.nzz.ch/international/ukraine-ld.1'), true);
+  assert.equal(isLiveTickerRollingArticle('🔴French media tycoon Bolloré slapped in courthouse as trial opens', 'https://www.france24.com/en/france/bollore'), true);
+  assert.equal(isLiveTickerRollingArticle('Middle East crisis latest updates', 'https://www.theguardian.com/world/live/2026/dec/23/middle-east-live-updates'), true);
+  assert.equal(isLiveTickerRollingArticle('Wall Street drops as AI growth worries mount; Tesla tumbles', 'https://www.reuters.com/markets/us/wall-street-drops'), false);
+  assert.equal(isLiveTickerRollingArticle('Live music venues see surge in winter bookings across UK', 'https://www.bbc.co.uk/news/entertainment-arts-12345'), false);
+});
