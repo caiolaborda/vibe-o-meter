@@ -36,7 +36,7 @@ jobs:
           ref: main
           fetch-depth: 1
 
-      - name: Check schedule cooldown (16m)
+      - name: Check schedule cooldown (23m)
         id: cooldown
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.pulse_id }}" != "pulse-1" ] || [ "${{ inputs.respect_cooldown }}" = "true" ]; then
@@ -44,8 +44,8 @@ jobs:
               try {
                 const s = JSON.parse(require('fs').readFileSync('public/data/summary.json', 'utf8'));
                 const ageMin = (Date.now() - Date.parse(s.lastUpdated)) / 60000;
-                console.error('Last sync age: ' + ageMin.toFixed(1) + 'm (cooldown threshold: 16m)');
-                process.stdout.write(ageMin < 16 ? 'true' : 'false');
+                console.error('Last sync age: ' + ageMin.toFixed(1) + 'm (cooldown threshold: 23m)');
+                process.stdout.write(ageMin < 23 ? 'true' : 'false');
               } catch (e) {
                 process.stdout.write('false');
               }

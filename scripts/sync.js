@@ -646,8 +646,47 @@ const ALL_TRACKED_GEMINI_MODELS = [
   'gemini-3.8-flash',
   'gemini-3-flash-preview',
   'gemini-3.1-flash-lite',
+  'gemini-decision-2',
   'gemini-decision-1'
 ];
+
+function isAlreadyEnglishArticleUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  return /(?:^https?:\/\/english\.|\/en(?:glish)?\/)/i.test(url);
+}
+
+const ARTICLE_GRADING_RESPONSE_SCHEMA = {
+  type: 'array',
+  items: {
+    type: 'object',
+    properties: {
+      index: { type: 'integer' },
+      polarity: { type: 'integer' },
+      reach: { type: 'integer' },
+      permanence: { type: 'integer' },
+      framing: { type: 'integer' },
+      category: {
+        type: 'string',
+        enum: ['world', 'politics', 'business', 'technology', 'science', 'climate', 'health', 'entertainment', 'sports', 'other']
+      },
+      explanation: { type: 'string' },
+      englishTitle: { type: 'string' },
+      englishSummary: { type: 'string' },
+      summary: { type: 'string' },
+      loc: {
+        type: ['object', 'null'],
+        properties: {
+          name: { type: 'string' },
+          iso: { type: 'string' },
+          lat: { type: 'number' },
+          lon: { type: 'number' }
+        },
+        required: ['name', 'iso', 'lat', 'lon']
+      }
+    },
+    required: ['index', 'polarity', 'reach', 'permanence', 'framing', 'category', 'explanation']
+  }
+};
 
 function markKeyTierSpendCapped(tier) {
   if (!tier) return;
@@ -697,12 +736,12 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
     }
   } else if (taskType === 'clustering_fast') {
     // Structured cross-outlet dispatch ID grouping (delta-only on existing anchors):
-    // Use Free Flash/Lite first, then ultra-fast 5x-cheaper gemini-3.5-flash-lite Flex ($0.15/$1.25) on Paid overflow
+    // Dedicate Free 3.6-flash + 3-flash-preview (40 RPD, minimal thinking) + 3.5-flash-lite first so Free helium/hydrogen/3.8-flash (60 RPD) stay uncontested for Stage 3 & Stage 4 editorial synthesis
     if (freeKeyObj) {
-      pushCandidate('gemini-3.8-flash', freeKeyObj);
       pushCandidate('gemini-3.6-flash', freeKeyObj);
       pushCandidate('gemini-3-flash-preview', freeKeyObj);
       pushCandidate('gemini-3.5-flash-lite', freeKeyObj);
+      pushCandidate('gemini-3.8-flash', freeKeyObj);
       pushCandidate('gemini-3.1-flash-lite', freeKeyObj);
     }
     if (paidKeyObj) {
@@ -724,25 +763,24 @@ function buildModelTierPlan(apiKeyOrTiers, taskType = 'editorial') {
       }
     }
   } else if (taskType === 'editorial_reasoning') {
-    // High-IQ State-Envelope shift/merge judge: prefer Free-tier gemini-helium (40%+ fewer output tokens) -> gemini-4-hydrogen before Paid Flex
+    // High-IQ State-Envelope shift/merge judge: exhaust all 80+ RPD of Free high-IQ reasoning models before touching Paid Flex
     if (freeKeyObj) {
       pushCandidate('gemini-helium', freeKeyObj);
       pushCandidate('gemini-4-hydrogen', freeKeyObj);
-    }
-    if (paidKeyObj) {
-      pushCandidate('gemini-helium', paidKeyObj);
-      pushCandidate('gemini-4-hydrogen', paidKeyObj);
-      if (!isPostJan2027Pricing) {
-        pushCandidate('gemini-3.8-flash', paidKeyObj);
-      }
-    }
-    if (freeKeyObj) {
       pushCandidate('gemini-3.8-flash', freeKeyObj);
       pushCandidate('gemini-3.6-flash', freeKeyObj);
       pushCandidate('gemini-3-flash-preview', freeKeyObj);
     }
     if (paidKeyObj) {
-      pushCandidate('gemini-3.8-flash', paidKeyObj);
+      if (isPostJan2027Pricing) {
+        pushCandidate('gemini-helium', paidKeyObj);
+        pushCandidate('gemini-4-hydrogen', paidKeyObj);
+        pushCandidate('gemini-3.8-flash', paidKeyObj);
+      } else {
+        pushCandidate('gemini-3.8-flash', paidKeyObj);
+        pushCandidate('gemini-helium', paidKeyObj);
+        pushCandidate('gemini-4-hydrogen', paidKeyObj);
+      }
       pushCandidate('gemini-3.5-flash-lite', paidKeyObj);
       pushCandidate('gemini-3.6-flash', paidKeyObj);
     }
@@ -854,7 +892,8 @@ async function analyzeWithGemini(headlines, apiKeyOrTiers, requestedModel, custo
     const chunk = orderedHeadlines.slice(i, i + BATCH_SIZE);
     const promptData = chunk.map((item, index) => {
       const priorAnchor = findPriorEventAnchor(item.title);
-      const nativeLang = item.lang || NATIVE_LANG_SOURCES.get(item.sourceId) || null;
+      const alreadyEnglishUrl = isAlreadyEnglishArticleUrl(item.link);
+      const nativeLang = alreadyEnglishUrl ? null : (item.lang || NATIVE_LANG_SOURCES.get(item.sourceId) || null);
       return {
         index,
         outlet: item.sourceId,
@@ -906,7 +945,8 @@ Return ONLY a JSON array of objects with:
 
 Return ONLY valid JSON.`;
 
-    const batchInput = `Articles:\n${JSON.stringify(promptData, null, 2)}`;
+    // Compact 1-line-per-article JSONL cuts dynamic input tokens by ~22-25% vs pretty-printed JSON while keeping static systemInstruction cached
+    const batchInput = `Articles:\n${promptData.map(d => JSON.stringify(d)).join('\n')}`;
 
     let batchSuccess = false;
     const candidatePlan = buildModelTierPlan(apiKeyOrTiers, 'grading');
@@ -928,6 +968,7 @@ Return ONLY valid JSON.`;
             maxOutputTokens: 32768,
             jsonMode: true,
             repairJsonArray: true,
+            responseSchema: ARTICLE_GRADING_RESPONSE_SCHEMA,
             serviceTierMode: resolveSyncServiceTier(keyObj),
             flexTimeoutMs: 75000,
             timeoutMs: 120000
@@ -936,9 +977,13 @@ Return ONLY valid JSON.`;
             let matchedInBatch = 0;
             chunk.forEach((item, idx) => {
               const match = parsed.find(r => r && r.index === idx);
-              // Never fabricate a 0.00 fallback if an item was omitted or truncated; scale min translated title length for genuinely short titles (e.g. "Caín" -> "Cain")
-              const requiresTranslation = Boolean(item.lang || NATIVE_LANG_SOURCES.has(item.sourceId));
-              const minEnTitleLen = Math.min(11, Math.max(2, String(item.title || '').trim().length - 2));
+              // Never fabricate a 0.00 fallback if an item was omitted or truncated.
+              // Scale min translated title length proportionally (~50% up to 11 chars) so concise English translations
+              // ("Cocinados" [9] -> "Cooked" [6], "Palabras viejas" [15] -> "Old words" [9], "Querido Santa" [13] -> "Dear Santa" [10], "Caín" -> "Cain")
+              // pass cleanly while lazy 1-word truncations on normal headlines ("Governo apresenta..." -> "News") are strictly rejected.
+              const requiresTranslation = !isAlreadyEnglishArticleUrl(item.link) && Boolean(item.lang || NATIVE_LANG_SOURCES.has(item.sourceId));
+              const origTitleLen = String(item.title || '').trim().length;
+              const minEnTitleLen = Math.min(11, Math.max(2, Math.floor(origTitleLen * 0.5)));
               if (!match || typeof match.polarity !== 'number' || !match.explanation || (requiresTranslation && (!match.englishTitle || match.englishTitle.trim().length < minEnTitleLen))) {
                 return;
               }
@@ -1416,6 +1461,7 @@ const COMMON_HEADLINE_NON_ENTITY_STEMS = new Set(extractCoherenceStems(
   'pharmaceutical firm firms company companies corporation corporations advanced novel experimental bespoke ' +
   'cancer patient patients treatment disease medical health hospital outbreak virus infection ' +
   'storm storms subtropical hurricane typhoon cyclone severe weather gale gales wind winds rain flood floods flooding warning warnings ' +
+  'nino nina enso monsoon drought droughts heatwave blizzard blizzards tornado tornadoes solstice equinox winter summer ' +
   'impact impacts hit hits strike strikes batter batters lash lashes bring brings trigger triggers prompt prompts spark sparks ' +
   'wildfire fire fires blaze earthquake tremor landslide avalanche power outage outages blackout ' +
   'flight flights plane aircraft airport airspace divert diverts diverted bomb threat threats drone drones explode explodes explosion ' +
@@ -2883,7 +2929,8 @@ Return JSON array in format (compact for EXISTING_CLUSTER matches, full for bran
         'medic', 'health', 'hospit', 'doctor', 'clinic', 'trial', 'resear', 'scient', 'breakt', 'stock',
         'share', 'market', 'invest', 'compan', 'corpor', 'indust', 'techno', 'artifi', 'intell',
         'infla', 'septem', 'octobe', 'novemb', 'decemb', 'januar', 'februa', 'august', 'annual',
-        'quarte', 'percen', 'rate', 'intere', 'price', 'pric', 'centra', 'tighte'
+        'quarte', 'percen', 'rate', 'intere', 'price', 'pric', 'centra', 'tighte',
+        'nino', 'nina', 'enso', 'monsoo', 'drough', 'blizza', 'tornad', 'heatwa', 'winter', 'summer'
       ]);
       const isSpecificCorpusStem = (s, maxDf = maxAllStemDf) => !BROAD_THEATRE_ACTOR_STEMS.has(s) && (stemDocFreq.get(s) || 0) <= maxDf;
       const directAnchorInIds = rawCandidates.find(m => m.isClusterAnchor && m.anchorCluster);
@@ -3893,62 +3940,84 @@ Return JSON array in format (compact for EXISTING_CLUSTER matches, full for bran
   return previousClusters;
 }
 
-// Fast, zero-output-token closed-set evaluator via Google Gemini Decisions API (gemini-decision-1)
-async function callGeminiDecisionsApi(apiKeyOrTiers, inputText, questions) {
+// Fast, zero-output-token closed-set evaluator via Google Gemini Decisions API (gemini-decision-2 -> gemini-decision-1).
+// Each model provides 10,000 Free RPD / 200 RPM / 50,000 TPM ($0.00). Kept strictly on FREE tier by default
+// because Stage 3's main LLM pass already evaluates untriaged items if Free Decisions TPM/RPD is temporarily busy.
+const FREE_DECISION_MODELS = ['gemini-decision-2', 'gemini-decision-1'];
+
+async function callGeminiDecisionsApi(apiKeyOrTiers, inputText, questions, options = {}) {
   if (!inputText || !questions || Object.keys(questions).length === 0) return null;
-  const activeTiers = getOrderedKeyTiers(apiKeyOrTiers);
+  const rawTiers = getOrderedKeyTiers(apiKeyOrTiers);
+  const activeTiers = options.allowPaidOverflow
+    ? rawTiers
+    : rawTiers.filter(t => t.tier === 'FREE');
   if (activeTiers.length === 0) return null;
 
   const https = require('https');
-  const payloadStr = JSON.stringify({
-    model: 'gemini-decision-1',
-    input: inputText,
-    questions
-  });
 
   for (const keyObj of activeTiers) {
-    const decisionTierKey = `gemini-decision-1:${keyObj.tier}`;
-    if (exhaustedModelTiers.has(decisionTierKey)) continue;
-    try {
-      const res = await new Promise((resolve, reject) => {
-        const req = https.request({
-          hostname: 'generativelanguage.googleapis.com',
-          path: '/v1beta/decisions',
-          method: 'POST',
-          headers: {
-            'x-goog-api-key': keyObj.key,
-            'Content-Type': 'application/json',
-            'Content-Length': Buffer.byteLength(payloadStr)
-          },
-          timeout: 15000
-        }, (resp) => {
-          let raw = '';
-          resp.on('data', chunk => { raw += chunk; });
-          resp.on('end', () => {
-            try {
-              resolve({ status: resp.statusCode, data: JSON.parse(raw), raw });
-            } catch (e) {
-              resolve({ status: resp.statusCode, data: null, raw });
-            }
-          });
-        });
-        req.on('timeout', () => { req.destroy(new Error('Decisions API timeout')); });
-        req.on('error', reject);
-        req.write(payloadStr);
-        req.end();
+    for (const modelName of FREE_DECISION_MODELS) {
+      const decisionTierKey = `${modelName}:${keyObj.tier}`;
+      if (exhaustedModelTiers.has(decisionTierKey)) continue;
+      const payloadStr = JSON.stringify({
+        model: modelName,
+        input: inputText,
+        questions
       });
-      if (res.status === 200 && res.data && res.data.answers) {
-        return res.data.answers;
-      }
-      if (res.status === 429 || (res.status === 403 && /quota|spend|rate/i.test(String(res.raw || '')))) {
-        if (/spend(?:ing)? cap/i.test(String(res.raw || ''))) {
-          markKeyTierSpendCapped(keyObj.tier);
-        } else {
-          exhaustedModelTiers.add(decisionTierKey);
+      for (let tpmTry = 0; tpmTry < 2; tpmTry++) {
+        try {
+          const res = await new Promise((resolve, reject) => {
+            const req = https.request({
+              hostname: 'generativelanguage.googleapis.com',
+              path: '/v1beta/decisions',
+              method: 'POST',
+              headers: {
+                'x-goog-api-key': keyObj.key,
+                'Content-Type': 'application/json',
+                'Content-Length': Buffer.byteLength(payloadStr)
+              },
+              timeout: 15000
+            }, (resp) => {
+              let raw = '';
+              resp.on('data', chunk => { raw += chunk; });
+              resp.on('end', () => {
+                try {
+                  resolve({ status: resp.statusCode, data: JSON.parse(raw), raw });
+                } catch (e) {
+                  resolve({ status: resp.statusCode, data: null, raw });
+                }
+              });
+            });
+            req.on('timeout', () => { req.destroy(new Error('Decisions API timeout')); });
+            req.on('error', reject);
+            req.write(payloadStr);
+            req.end();
+          });
+          if (res.status === 200 && res.data && res.data.answers) {
+            return res.data.answers;
+          }
+          if (res.status === 429 || (res.status === 403 && /quota|spend|rate/i.test(String(res.raw || '')))) {
+            const rawStr = String(res.raw || '');
+            if (/spend(?:ing)? cap/i.test(rawStr)) {
+              markKeyTierSpendCapped(keyObj.tier);
+              break;
+            }
+            const isDailyCap = /per[_ ]day|requests per day|limit:\s*0\b/i.test(rawStr);
+            if (isDailyCap) {
+              exhaustedModelTiers.add(decisionTierKey);
+              break;
+            }
+            // Per-minute 50,000 TPM burst on Free tier: pause briefly once before advancing to next 10,000-RPD Free decision model
+            if (tpmTry === 0) {
+              await new Promise(r => setTimeout(r, 4000));
+              continue;
+            }
+          }
+          break;
+        } catch (err) {
+          break;
         }
       }
-    } catch (err) {
-      // Fall through to next key tier or graceful fallback
     }
   }
   return null;
@@ -4239,8 +4308,8 @@ async function consolidateEvolvingClusters(clusters, apiKey) {
             type: 'choice',
             instructions: 'Classify the net real-world chronological impact of the Candidate New Dispatches on the Existing Cluster after subtracting facts already in the Existing Cluster Summary.',
             criteria: {
-              none: 'Pure syndication echo repeating facts already in the Existing Cluster Summary or Prior Recorded Evolution Stages.',
-              clarification: 'Adds routine in-phase details, minor numerical adjustments, quotes, deliberations, or diplomatic statements of concern without crossing an irreversible fatality, war-act, retaliation, legal, or phase boundary.',
+              none: 'Pure syndication echo repeating facts already in the Existing Cluster Summary or Prior Recorded Evolution Stages, or tangential investor stock-picking / pundit commentary with no new development on the incident itself.',
+              clarification: 'Adds routine in-phase details, minor numerical adjustments, quotes, deliberations, or diplomatic statements of concern on the specific incident without crossing an irreversible fatality, war-act, retaliation, legal, or phase boundary.',
               material_shift: 'Crosses an irreversible State Envelope — EITHER superseding/reversing the Existing Cluster Headline OR executing a major compounding escalation after the initial break: (1) formal declaration/act of war, UN Charter Article 51 / mutual-defense invocation, military retaliation vow, diplomatic rupture, or emergency cross-border defense/security summit; (2) crossing from zero deaths (injured-only/damage-only) to first confirmed deaths, new host-nation/third-country personnel killed, or a major casualty toll jump; (3) new sovereign border/theater crossing or follow-up kinetic strike; (4) formal legal/executive/board enactment or reversal, leadership appointment/ousting/reinstatement, or decisive vote/court outcome.'
             }
           }
@@ -4248,7 +4317,7 @@ async function consolidateEvolvingClusters(clusters, apiKey) {
         added.slice(0, 6).forEach((_, dIdx) => {
           questions[`d_${dIdx}_direct`] = {
             type: 'noul',
-            instructions: `Does Candidate New Dispatch [D${dIdx}] report directly on the specific real-world incident or story arc of the Existing Cluster, rather than being an unrelated incident, a different country/company story, or a general historical/opinion explainer?`
+            instructions: `Does Candidate New Dispatch [D${dIdx}] report directly on the specific real-world incident or story arc of the Existing Cluster, rather than being an unrelated incident, a different country/company story, general investor stock-picking chatter, or a general historical/opinion explainer?`
           };
         });
         const answers = await callGeminiDecisionsApi(apiKey, isolatedInput, questions);
@@ -4332,7 +4401,7 @@ async function consolidateEvolvingClusters(clusters, apiKey) {
         const ans = await callGeminiDecisionsApi(apiKey, pairInput, {
           same_incident_merge: {
             type: 'noul',
-            instructions: 'Should Cluster A and Cluster B be merged into a single evolving story cluster? Answer YES if they report on the exact same discrete real-world event, same policy decision, consecutive stages of the exact same physical/legal incident, OR direct diplomatic recognition/acknowledgment/appeal/sanctions explicitly responding to the exact court ruling, verdict, or arrest warrant in the other cluster within 5 days; answer NO if they are separate domestic metrics, independent bilateral policy programs (such as a refugee resettlement deal), separate military strikes, separate matches, or distinct events in the same broader region.'
+            instructions: 'Should Cluster A and Cluster B be merged into a single evolving story cluster? Answer YES if they report on the exact same discrete real-world event, same policy decision, consecutive stages of the exact same physical/legal incident, OR direct diplomatic recognition/acknowledgment/appeal/sanctions explicitly responding to the exact court ruling, verdict, or arrest warrant in the other cluster within 5 days; answer NO if they are separate weather impacts in different countries sharing only a macro climate pattern (such as El Niño or La Niña), separate domestic metrics, independent bilateral policy programs (such as a refugee resettlement deal), separate military strikes, separate matches, or distinct events in the same broader region.'
           }
         });
         const mAns = ans?.same_incident_merge;
@@ -4352,7 +4421,28 @@ async function consolidateEvolvingClusters(clusters, apiKey) {
     }
   }
 
-  for (const p of candidatePairHints.slice(0, 28)) {
+  const actionablePairHints = candidatePairHints.slice(0, 28).filter(p => {
+    if (!p.isSeparateEpisodeOrSubject) return true;
+    const clA = clusters[p.origA];
+    const clB = clusters[p.origB];
+    const idA = clA?.id || slugify(clA?.story);
+    const idB = clB?.id || slugify(clB?.story);
+    const alreadyLinked =
+      (Array.isArray(clA?.lateralConnections) && clA.lateralConnections.some(l => l.clusterId === idB)) ||
+      (Array.isArray(clB?.lateralConnections) && clB.lateralConnections.some(l => l.clusterId === idA));
+    if (alreadyLinked) {
+      // Remember that this unchanged already-linked separate pair was evaluated so it doesn't re-queue next pulse
+      const getPairEvalTag = (cObj) => `${cObj.id || slugify(cObj.story)}:v${cObj.version || 1}:o${cObj.outletCount || cObj.coverage?.length || 2}`;
+      const tagA = getPairEvalTag(clA);
+      const tagB = getPairEvalTag(clB);
+      clA.evaluatedPairTags = Array.from(new Set([...(clA.evaluatedPairTags || []), tagB])).slice(-45);
+      clB.evaluatedPairTags = Array.from(new Set([...(clB.evaluatedPairTags || []), tagA])).slice(-45);
+      return false;
+    }
+    return meta[p.origA].ageHours <= 48 || meta[p.origB].ageHours <= 48 || Boolean(clA?._pendingUpdate || clB?._pendingUpdate);
+  });
+
+  for (const p of actionablePairHints) {
     includedOrigIndices.add(p.origA);
     includedOrigIndices.add(p.origB);
   }
@@ -4440,14 +4530,14 @@ async function consolidateEvolvingClusters(clusters, apiKey) {
     }
   });
 
-  if (pendingPromptIndices.length === 0 && candidatePairHints.length === 0) {
-    console.log('[Clusters] Skipping consolidation LLM pass — zero candidate in-place updates and zero overlapping cluster pairs.');
+  if (pendingPromptIndices.length === 0 && actionablePairHints.length === 0) {
+    console.log('[Clusters] Skipping consolidation LLM pass — zero candidate in-place updates and zero actionable cluster pairs.');
     return clusters;
   }
 
-  const pairHintBlock = candidatePairHints.length > 0
+  const pairHintBlock = actionablePairHints.length > 0
     ? `\n\n[HIGH-OVERLAP CANDIDATE PAIRS TO EVALUATE FOR JOB 1 (MERGE IF SAME SPECIFIC EVENT) OR JOB 3 (LATERAL CONNECTION IF SEPARATE EVENTS IN SAME THEATRE)]:\n` +
-      candidatePairHints.slice(0, 25).map(p => {
+      actionablePairHints.slice(0, 25).map(p => {
         const pA = origToPromptIdx.get(p.origA);
         const pB = origToPromptIdx.get(p.origB);
         const tag = p.isDirectPostRulingFollowUp
@@ -5305,7 +5395,7 @@ ${lines}${pairHintBlock}`;
     const stampEvaluatedPairs = (consumedSet = new Set()) => {
       if (!parsed) return;
       const getPairEvalTag = (cObj) => `${cObj.id || slugify(cObj.story)}:v${cObj.version || 1}:o${cObj.outletCount || cObj.coverage?.length || 2}`;
-      for (const p of candidatePairHints.slice(0, 28)) {
+      for (const p of actionablePairHints.slice(0, 25)) {
         if (consumedSet.has(p.origA) || consumedSet.has(p.origB)) continue;
         const clA = clusters[p.origA];
         const clB = clusters[p.origB];
@@ -5616,13 +5706,85 @@ ${lines}${pairHintBlock}`;
   }
 }
 
+const CLARIFICATION_BRIEFING_REFRESH_STRIDE = 4;
+
+function countClarificationsInCurrentVersion(c) {
+  if (!c || !Array.isArray(c.evolutionHistory)) return 0;
+  const ver = typeof c.version === 'number' ? c.version : 1;
+  let count = 0;
+  for (let i = c.evolutionHistory.length - 1; i >= 0; i--) {
+    const h = c.evolutionHistory[i];
+    if (!h) continue;
+    const hVer = typeof h.version === 'number' ? h.version : 1;
+    if (hVer !== ver) break;
+    if (h.type === 'clarification') count++;
+    else if (h.type === 'material_shift' || h.type === 'initial') break;
+  }
+  return count;
+}
+
 function getClusterSummarySynthesisSignature(c) {
   if (!c) return '';
   const slug = c.id || String(c.story || 'story').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const ver = typeof c.version === 'number' ? c.version : 1;
-  const histLen = Array.isArray(c.evolutionHistory) && c.evolutionHistory.length > 0 ? c.evolutionHistory.length : 1;
-  return `${slug}|v${ver}|h${histLen}`;
+  const clarEpoch = Math.floor(countClarificationsInCurrentVersion(c) / CLARIFICATION_BRIEFING_REFRESH_STRIDE);
+  return `${slug}|v${ver}|ce${clarEpoch}`;
 }
+
+function isClusterBriefingSignatureFresh(c, targetSig) {
+  if (!c || !c.summarySynthesizedSig || !targetSig) return false;
+  if (c.summarySynthesizedSig === targetSig) return true;
+  // Backward-compatible check for saved clusters carrying legacy "${slug}|v${ver}|h${histLen}" signatures:
+  // treat as fresh on the same version unless >= CLARIFICATION_BRIEFING_REFRESH_STRIDE new clarifications accumulated since then.
+  const slug = c.id || String(c.story || 'story').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const ver = typeof c.version === 'number' ? c.version : 1;
+  const legacyPrefix = `${slug}|v${ver}|h`;
+  if (String(c.summarySynthesizedSig).startsWith(legacyPrefix)) {
+    const prevHistLen = Number(String(c.summarySynthesizedSig).slice(legacyPrefix.length));
+    const currHistLen = Array.isArray(c.evolutionHistory) && c.evolutionHistory.length > 0 ? c.evolutionHistory.length : 1;
+    if (Number.isFinite(prevHistLen) && prevHistLen >= 1 && (currHistLen - prevHistLen) < CLARIFICATION_BRIEFING_REFRESH_STRIDE) {
+      return true;
+    }
+  }
+  return false;
+}
+
+const BRIEFING_SYNTHESIS_RESPONSE_SCHEMA = {
+  type: 'array',
+  items: {
+    type: 'object',
+    properties: {
+      index: { type: 'integer' },
+      id: { type: 'string' },
+      correctedHeadline: { type: ['string', 'null'] },
+      summary: { type: 'string' },
+      primaryLocation: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' },
+          region: { type: 'string' },
+          countryIso: { type: 'string' },
+          lat: { type: 'number' },
+          lon: { type: 'number' },
+          zoom: { type: 'number' },
+          whyHere: { type: 'string' }
+        },
+        required: ['name', 'region', 'countryIso', 'lat', 'lon', 'zoom', 'whyHere']
+      },
+      briefing: {
+        type: 'object',
+        properties: {
+          whyItMattersLabel: { type: 'string' },
+          whyItMatters: { type: 'string' },
+          whatsNextLabel: { type: 'string' },
+          whatsNext: { type: 'string' }
+        },
+        required: ['whyItMattersLabel', 'whyItMatters', 'whatsNextLabel', 'whatsNext']
+      }
+    },
+    required: ['index', 'id', 'summary', 'primaryLocation', 'briefing']
+  }
+};
 
 function cleanSynthesizedClusterSummary(rawText) {
   if (!rawText) return '';
@@ -5676,7 +5838,7 @@ async function synthesizeIntegratedClusterSummaries(clusters, apiKey, finalSourc
       c.briefing.whatsNext &&
       c.briefing.whatsNext.length >= 50
     );
-    if (!forceAll && !headlineDefect && c.summarySynthesizedSig === targetSig && hasPinpointLoc && hasBriefing) return;
+    if (!forceAll && !headlineDefect && isClusterBriefingSignatureFresh(c, targetSig) && hasPinpointLoc && hasBriefing) return;
 
     const newestMs = c.newestMs || Math.max(...c.coverage.map(a => new Date(a.pubDate).getTime() || 0), 0);
     const ageHours = newestMs > 0 ? Math.max(0, (nowMs - newestMs) / 3600000) : 999;
@@ -5697,7 +5859,7 @@ async function synthesizeIntegratedClusterSummaries(clusters, apiKey, finalSourc
     ? candidates.length
     : Math.min(candidates.length, isPaidExhausted ? 24 : 48);
   const selected = candidates.slice(0, maxClustersThisRun);
-  const batchSize = 8;
+  const batchSize = 10;
 
   let totalPolished = 0;
 
@@ -5828,6 +5990,7 @@ Return ONLY a valid JSON array matching this exact schema:
             maxOutputTokens: 32768,
             jsonMode: true,
             repairJsonArray: true,
+            responseSchema: BRIEFING_SYNTHESIS_RESPONSE_SCHEMA,
             serviceTierMode: resolveSyncServiceTier(keyObj),
             flexTimeoutMs: 80000,
             timeoutMs: 180000,
@@ -6036,7 +6199,7 @@ function hasValidGeminiScore(art) {
   if (!art) return false;
   const exp = art.explanationGemini || art.explanation || '';
   if (!exp || exp.includes('Analyzed locally') || exp.startsWith('Analyzed via Gemini (')) return false;
-  if (art.sourceId && NATIVE_LANG_SOURCES.has(art.sourceId) && !art.originalTitle && !/\/en\//.test(art.link || '')) {
+  if (art.sourceId && NATIVE_LANG_SOURCES.has(art.sourceId) && !art.originalTitle && !isAlreadyEnglishArticleUrl(art.link || '')) {
     return false;
   }
   const s = typeof art.sentimentGemini === 'number' ? art.sentimentGemini : art.sentiment;
@@ -6565,13 +6728,14 @@ async function main() {
   const hoursSinceLastCluster = lastClusteredAt ? (now.getTime() - new Date(lastClusteredAt).getTime()) / (1000 * 60 * 60) : Infinity;
   const forceCluster = process.argv.includes('--force') || process.argv.includes('--cluster') || process.argv.includes('--recalc-24h');
   const breakingBurst = detectCrossRegionBreakingBurst(finalSources, sharedStoryClusters, lastClusteredAt, now.getTime());
+  const burstReady = Boolean(breakingBurst) && hoursSinceLastCluster >= 0.55;
   const hasHeavyBacklog = newlyAnalyzedCount >= 35 && hoursSinceLastCluster >= 1.0;
-  const shouldRunClustering = forceCluster || sharedStoryClusters.length === 0 || hoursSinceLastCluster >= clusterIntervalHours || Boolean(breakingBurst) || hasHeavyBacklog;
+  const shouldRunClustering = forceCluster || sharedStoryClusters.length === 0 || hoursSinceLastCluster >= clusterIntervalHours || burstReady || hasHeavyBacklog;
 
   let clusteringDidSucceed = false;
   if (shouldRunClustering) {
     try {
-      if (breakingBurst && hoursSinceLastCluster < clusterIntervalHours && !forceCluster) {
+      if (burstReady && hoursSinceLastCluster < clusterIntervalHours && !forceCluster) {
         console.log(`[Burst Signal] ⚡ Breaking ${breakingBurst.mode} detected ("${breakingBurst.pair}" across ${breakingBurst.outlets} outlets / ${breakingBurst.regions} regions: ${breakingBurst.regionList.join(', ')}) — "${breakingBurst.sampleTitle}"`);
       } else if (hasHeavyBacklog && hoursSinceLastCluster < clusterIntervalHours && !forceCluster) {
         console.log(`[Backlog Trigger] 📥 Heavy ingest wave (${newlyAnalyzedCount} new articles analyzed, ${hoursSinceLastCluster.toFixed(1)}h since last cluster) — triggering immediate clustering pass.`);
@@ -6585,7 +6749,7 @@ async function main() {
       const orderedTiersLabel = clusteringPlan.map(c => `${c.model}[${c.keyObj.tier}]`).join(' -> ');
       const triggerReason = forceCluster
         ? 'forced'
-        : (breakingBurst && hoursSinceLastCluster < clusterIntervalHours
+        : (burstReady && hoursSinceLastCluster < clusterIntervalHours
           ? breakingBurst.mode
           : (hasHeavyBacklog && hoursSinceLastCluster < clusterIntervalHours ? 'ingest-backlog' : 'scheduled'));
       console.log(`[Sync] Running cross-outlet story clustering (tiers: ${orderedTiersLabel}, reason: ${triggerReason}, last run: ${lastClusteredAt ? hoursSinceLastCluster.toFixed(1) + 'h ago' : 'never'})...`);
@@ -6781,12 +6945,15 @@ async function main() {
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'data.json'), JSON.stringify(fullPayload, stripArticleLocReplacer), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DATA_DIR, 'summary.json'), JSON.stringify(summaryPayload, stripArticleLocReplacer), 'utf8');
 
-  // 7.5 Ensure today's 08:30 UK ISOBAR Storylines Constellations edition is pre-baked on Free/Flex (no-op in <1ms if already baked today)
-  try {
-    const { bakeConstellationsIfDue } = require('./bake-constellations');
-    await bakeConstellationsIfDue();
-  } catch (conErr) {
-    console.warn('[Sync] Non-blocking constellations pre-bake notice:', conErr.message);
+  // 7.5 Storylines Constellations upstream pre-bake is opt-in only (ISOBAR synthesizes Storylines on-demand via /api/catchup,
+  // avoiding burning 7-10 daily Free Gemini 4 RPD calls every morning right after the 08:00 UTC Pacific quota reset).
+  if (process.env.ENABLE_CONSTELLATIONS_PREBAKE === '1' || process.argv.includes('--bake-constellations')) {
+    try {
+      const { bakeConstellationsIfDue } = require('./bake-constellations');
+      await bakeConstellationsIfDue();
+    } catch (conErr) {
+      console.warn('[Sync] Non-blocking constellations pre-bake notice:', conErr.message);
+    }
   }
 
   console.log('==============================================');
@@ -6839,6 +7006,10 @@ async function main() {
     clusterCrossOutletStories,
     consolidateEvolvingClusters,
     synthesizeIntegratedClusterSummaries,
+    getClusterSummarySynthesisSignature,
+    isClusterBriefingSignatureFresh,
+    isAlreadyEnglishArticleUrl,
+    callGeminiDecisionsApi,
     detectCrossRegionBreakingBurst,
     hasHeadlineStateOrPolarityShift,
     hasHeadlineOpenPreviewVsResolvedOutcome,

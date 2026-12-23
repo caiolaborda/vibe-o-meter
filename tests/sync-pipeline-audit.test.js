@@ -740,3 +740,220 @@ test('11. gemini-helium supports minimal/xhigh thinking, and cacheControl:"off" 
     delete require.cache[clientPath];
   }
 });
+
+test('12. analyzeWithGemini handles english.elpais.com URLs, concise translations ("Cocinados"->"Cooked", "Querido Santa"->"Dear Santa"), and Structured Output schema', async () => {
+  const clientPath = path.resolve(__dirname, '../scripts/gemini-client.js');
+  const syncPath = path.resolve(__dirname, '../scripts/sync.js');
+  delete require.cache[syncPath];
+  const realClient = require(clientPath);
+  let capturedCall = null;
+
+  require.cache[clientPath].exports = {
+    ...realClient,
+    callGeminiInteraction: async (opts) => {
+      capturedCall = opts;
+      return {
+        parsed: [
+          {
+            index: 0,
+            polarity: -10,
+            reach: 45,
+            permanence: 35,
+            framing: 5,
+            category: 'entertainment',
+            explanation: 'English edition obituary syndicated in El País América.'
+          },
+          {
+            index: 1,
+            polarity: -35,
+            reach: 40,
+            permanence: 25,
+            framing: -30,
+            category: 'politics',
+            explanation: 'Opinion column on political polarization.',
+            englishTitle: 'Cooked',
+            englishSummary: 'Opinion column critiquing political polarization.'
+          },
+          {
+            index: 2,
+            polarity: 5,
+            reach: 30,
+            permanence: 20,
+            framing: 12,
+            category: 'politics',
+            explanation: 'Holiday open letter to economic policymakers.',
+            englishTitle: 'Dear Santa',
+            englishSummary: 'Satirical holiday column addressed to policymakers.'
+          }
+        ]
+      };
+    }
+  };
+
+  try {
+    const { analyzeWithGemini, isAlreadyEnglishArticleUrl } = require(syncPath);
+    assert.equal(isAlreadyEnglishArticleUrl('https://english.elpais.com/culture/2026-12-23/story.html'), true);
+    assert.equal(isAlreadyEnglishArticleUrl('https://elpais.com/opinion/2026-12-16/cocinados.html'), false);
+
+    const { results } = await analyzeWithGemini(
+      [
+        {
+          sourceId: 'elpaisamerica',
+          title: 'Clint Eastwood, Hollywood hero and tough guy, dies at 96',
+          description: 'The actor and director passed away in California.',
+          link: 'https://english.elpais.com/culture/2026-12-23/clint-eastwood.html'
+        },
+        {
+          sourceId: 'elpaisamerica',
+          title: 'Cocinados',
+          description: 'Columna de opinión.',
+          link: 'https://elpais.com/opinion/2026-12-16/cocinados.html'
+        },
+        {
+          sourceId: 'eleconomista',
+          title: 'Querido Santa',
+          description: 'Carta navideña.',
+          link: 'https://www.eleconomista.com.mx/opinion/querido-santa.html'
+        }
+      ],
+      [{ tier: 'FREE', key: 'free_k' }]
+    );
+
+    assert.equal(results.length, 3, 'All 3 items (English subdomain + concise translations) must be accepted without re-queueing');
+    assert.equal(results[0].englishTitle, undefined);
+    assert.equal(results[1].englishTitle, 'Cooked');
+    assert.equal(results[2].englishTitle, 'Dear Santa');
+    assert.ok(capturedCall.responseSchema && capturedCall.responseSchema.type === 'array', 'Must pass Structured Output JSON Schema');
+    assert.equal(capturedCall.input.includes('\n  {'), false, 'Must use compact 1-line JSONL rather than 2-space pretty JSON');
+  } finally {
+    require.cache[clientPath].exports = realClient;
+    delete require.cache[syncPath];
+  }
+});
+
+test('13. buildModelTierPlan exhausts all Free reasoning models before Paid on editorial_reasoning and partitions clustering_fast away from Free 3.8-flash first', () => {
+  const { buildModelTierPlan } = require('../scripts/sync');
+  const tiers = [
+    { tier: 'FREE', key: 'free_k' },
+    { tier: 'PAID', key: 'paid_k' }
+  ];
+
+  const reasoningPlan = buildModelTierPlan(tiers, 'editorial_reasoning');
+  const firstPaidIdx = reasoningPlan.findIndex(c => c.keyObj.tier === 'PAID');
+  const freeBeforePaid = reasoningPlan.slice(0, firstPaidIdx).map(c => c.model);
+  assert.deepEqual(
+    freeBeforePaid,
+    ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview'],
+    'All 5 high-IQ Free buckets must be tried before spilling editorial_reasoning onto PAID'
+  );
+
+  const clusterPlan = buildModelTierPlan(tiers, 'clustering_fast');
+  assert.equal(clusterPlan[0].model, 'gemini-3.6-flash');
+  assert.equal(clusterPlan[0].keyObj.tier, 'FREE');
+  assert.ok(
+    clusterPlan.findIndex(c => c.model === 'gemini-3.6-flash' && c.keyObj.tier === 'FREE') <
+      clusterPlan.findIndex(c => c.model === 'gemini-3.8-flash' && c.keyObj.tier === 'FREE'),
+    'clustering_fast must use Free 3.6-flash/3-flash-preview before Free 3.8-flash to preserve editorial RPD'
+  );
+});
+
+test('14. Milestone-aware briefing signatures avoid deploy storms, skip minor clarifications 1..3, refresh on 4th clarification, and re-synthesize immediately on material_shift', async () => {
+  const {
+    getClusterSummarySynthesisSignature,
+    isClusterBriefingSignatureFresh,
+    callGeminiDecisionsApi
+  } = require('../scripts/sync');
+
+  const cl = {
+    id: 'test-cluster',
+    story: 'Test Cluster',
+    version: 2,
+    summarySynthesizedSig: 'test-cluster|v2|h3', // Legacy saved signature
+    evolutionHistory: [
+      { version: 1, type: 'initial', headline: 'Init' },
+      { version: 2, type: 'material_shift', headline: 'Test Cluster' },
+      { version: 2, type: 'clarification', headline: 'Test Cluster' }
+    ]
+  };
+
+  // Legacy |h3 signature with 1 clarification in v2 -> fresh (zero deploy storm)
+  assert.equal(isClusterBriefingSignatureFresh(cl, getClusterSummarySynthesisSignature(cl)), true);
+
+  // Add clarifications #2 and #3 in v2 -> still ce0 and < 4 new clarifications since h3 -> fresh
+  cl.evolutionHistory.push({ version: 2, type: 'clarification', headline: 'Test Cluster' });
+  cl.evolutionHistory.push({ version: 2, type: 'clarification', headline: 'Test Cluster' });
+  assert.equal(getClusterSummarySynthesisSignature(cl), 'test-cluster|v2|ce0');
+  assert.equal(isClusterBriefingSignatureFresh(cl, getClusterSummarySynthesisSignature(cl)), true);
+
+  // Stamp new ce0 signature, then add clarification #4 in v2 -> bumps to ce1 -> requires refresh!
+  cl.summarySynthesizedSig = getClusterSummarySynthesisSignature(cl);
+  cl.evolutionHistory.push({ version: 2, type: 'clarification', headline: 'Test Cluster' });
+  assert.equal(getClusterSummarySynthesisSignature(cl), 'test-cluster|v2|ce1');
+  assert.equal(isClusterBriefingSignatureFresh(cl, getClusterSummarySynthesisSignature(cl)), false);
+
+  // Stamp ce1, then simulate material_shift v2 -> v3 -> requires immediate refresh!
+  cl.summarySynthesizedSig = getClusterSummarySynthesisSignature(cl);
+  cl.version = 3;
+  cl.evolutionHistory.push({ version: 3, type: 'material_shift', headline: 'Test Cluster Escalates' });
+  assert.equal(getClusterSummarySynthesisSignature(cl), 'test-cluster|v3|ce0');
+  assert.equal(isClusterBriefingSignatureFresh(cl, getClusterSummarySynthesisSignature(cl)), false);
+
+  // Verify callGeminiDecisionsApi skips PAID tier by default ($0 Paid overflow)
+  const paidRes = await callGeminiDecisionsApi(
+    [{ tier: 'PAID', key: 'fake_paid_only' }],
+    'Sample cluster input',
+    { q: { type: 'noul', instructions: 'Same event?' } }
+  );
+  assert.equal(paidRes, null, 'Decisions pre-triage must stay on FREE tier by default');
+});
+
+test('15. Fast (<8s) Flex 503 micro-spike retries Flex once and recovers 50% Flex discount without falling back to 2x Standard', async () => {
+  const tierCalls = [];
+
+  class FakeGenAIFlexSpike {
+    constructor() {
+      this.interactions = {
+        create: async (params) => {
+          tierCalls.push(params.service_tier || 'standard');
+          if (tierCalls.length === 1) {
+            const err = new Error('503 gemini-helium is currently experiencing high demand');
+            err.status = 503;
+            throw err;
+          }
+          return (async function* () {
+            yield { event_type: 'step.start' };
+            yield { event_type: 'step.delta', delta: { type: 'text', text: '{"recovered":true}' } };
+            yield { event_type: 'interaction.completed', interaction: { id: 'flex_ok', status: 'completed' } };
+          })();
+        }
+      };
+    }
+  }
+
+  const clientPath = path.resolve(__dirname, '../scripts/gemini-client.js');
+  delete require.cache[clientPath];
+  const origCacheEntry = Module._cache[genaiPkgPath];
+  Module._cache[genaiPkgPath] = {
+    id: genaiPkgPath,
+    filename: genaiPkgPath,
+    loaded: true,
+    exports: { ...realGenAiModule, GoogleGenAI: FakeGenAIFlexSpike }
+  };
+
+  try {
+    const { callGeminiInteraction } = require(clientPath);
+    const res = await callGeminiInteraction({
+      apiKey: 'paid-k',
+      model: 'gemini-helium',
+      input: 'Recoverable micro-spike prompt',
+      serviceTierMode: 'flex_with_fallback',
+      flexTimeoutMs: 25000,
+      timeoutMs: 30000
+    });
+    assert.equal(res.serviceTierUsed, 'flex', 'Expected fast 503 micro-spike to recover on 2nd Flex try without 2x Standard fallback');
+    assert.deepEqual(tierCalls, ['flex', 'flex']);
+  } finally {
+    if (origCacheEntry) Module._cache[genaiPkgPath] = origCacheEntry;
+    delete require.cache[clientPath];
+  }
+});

@@ -354,15 +354,64 @@ async function main() {
     };
 
     const siloResults = [];
+    const preferFreeFirst = Boolean(freeApiKey && !process.argv.includes('--paid-batch'));
+    let remainingSilos = [...preparedSilos];
+
+    // Harvest expiring end-of-day Free RPD first (07:45 UTC runs 15m before Google's 08:00 UTC Pacific midnight RPD reset!)
+    if (preferFreeFirst) {
+      const freeModels = ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite'];
+      const exhaustedFree = new Set();
+      const uncompleted = [];
+      for (let i = 0; i < remainingSilos.length; i++) {
+        const s = remainingSilos[i];
+        const availModels = freeModels.filter(m => !exhaustedFree.has(m));
+        if (availModels.length === 0) {
+          uncompleted.push(...remainingSilos.slice(i));
+          break;
+        }
+        if (i > 0) await new Promise(r => setTimeout(r, 3000));
+        let doneOnFree = false;
+        for (const model of availModels) {
+          try {
+            const { parsed } = await callGeminiInteraction({
+              apiKey: freeApiKey,
+              model,
+              systemInstruction: REALIGN_SYSTEM_INSTRUCTION,
+              input: s.inputPrompt,
+              thinkingLevel: (model.includes('flash-lite') || model === 'gemini-3.6-flash' || model === 'gemini-3-flash-preview') ? 'minimal' : 'low',
+              maxOutputTokens: 32768,
+              jsonMode: true,
+              serviceTierMode: 'standard',
+              timeoutMs: 180000,
+              cacheControl: 'off'
+            });
+            siloResults.push(mapParsedSiloOutput(parsed, s.codeToCluster));
+            console.log(`[Realign] Silo "${s.siloDef.id}" completed via ${model} [FREE key].`);
+            doneOnFree = true;
+            break;
+          } catch (freeErr) {
+            const fMsg = String(freeErr?.message || freeErr || '');
+            if (/per[_ ]day|requests per day|limit:\s*0\b/i.test(fMsg)) {
+              exhaustedFree.add(model);
+            }
+          }
+        }
+        if (!doneOnFree) {
+          uncompleted.push(s);
+        }
+      }
+      remainingSilos = uncompleted;
+    }
+
     let batchFallbackKey = null;
-    if (useBatchApi) {
+    if (remainingSilos.length > 0 && useBatchApi && paidApiKey) {
       const batchModel = process.env.GEMINI_BATCH_MODEL || (Date.now() >= Date.UTC(2027, 0, 1) ? 'gemini-helium' : 'gemini-3.8-flash');
       try {
         const batchRes = await runGeminiInlineBatch({
-          apiKey,
+          apiKey: paidApiKey,
           model: batchModel,
           displayName: `realign-archive-${new Date().toISOString().slice(0, 10)}`,
-          items: preparedSilos.map(s => ({
+          items: remainingSilos.map(s => ({
             key: s.siloDef.id,
             systemInstruction: REALIGN_SYSTEM_INSTRUCTION,
             prompt: s.inputPrompt
@@ -379,39 +428,45 @@ async function main() {
           }
           console.warn(`[Realign Batch] Batch job ${batchRes.jobName} still queued after poll window — falling back to live Flex pass so morning alignment completes.`);
         } else {
-          for (const s of preparedSilos) {
+          const stillMissing = [];
+          for (const s of remainingSilos) {
             const parsed = batchRes.resultsByKey.get(s.siloDef.id);
             if (parsed) {
               siloResults.push(mapParsedSiloOutput(parsed, s.codeToCluster));
+            } else {
+              stillMissing.push(s);
             }
           }
+          remainingSilos = stillMissing;
         }
       } catch (batchErr) {
         const bMsg = String(batchErr?.message || batchErr || '');
         if (/spend(?:ing)? cap|429|quota|resource_exhausted/i.test(bMsg)) {
-          if (freeApiKey && freeApiKey !== apiKey && !submitBatchOnly) {
+          if (freeApiKey && freeApiKey !== paidApiKey && !submitBatchOnly && !preferFreeFirst) {
             console.warn(`[Realign] Batch API key hit spend/quota cap (${bMsg.slice(0, 110)}) — falling back to Free-Tier sequential pass.`);
             batchFallbackKey = freeApiKey;
           } else {
-            console.warn(`[Realign] Skipping optional cross-archive realignment because API key reached spend/quota cap: ${bMsg.slice(0, 140)}`);
-            return;
+            console.warn(`[Realign] Skipping remaining cross-archive realignment silos because API key reached spend/quota cap: ${bMsg.slice(0, 140)}`);
+            if (siloResults.length === 0) return;
+            remainingSilos = [];
           }
         } else {
           throw batchErr;
         }
       }
     }
-    if (!useBatchApi || batchFallbackKey || siloResults.length === 0) {
-      const runKey = batchFallbackKey || apiKey;
-      const runModels = batchFallbackKey
+    if (remainingSilos.length > 0) {
+      const runKey = batchFallbackKey || paidApiKey || apiKey;
+      const isFreeRun = runKey === freeApiKey && runKey !== paidApiKey;
+      const runModels = isFreeRun
         ? ['gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite']
         : (Date.now() >= Date.UTC(2027, 0, 1)
             ? ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']
             : ['gemini-3.8-flash', 'gemini-helium', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']);
-      const concurrency = batchFallbackKey ? 1 : 4;
-      for (let i = 0; i < preparedSilos.length; i += concurrency) {
-        if (batchFallbackKey && i > 0) await new Promise(r => setTimeout(r, 4000));
-        const batch = preparedSilos.slice(i, i + concurrency);
+      const concurrency = isFreeRun ? 1 : 4;
+      for (let i = 0; i < remainingSilos.length; i += concurrency) {
+        if (isFreeRun && i > 0) await new Promise(r => setTimeout(r, 4000));
+        const batch = remainingSilos.slice(i, i + concurrency);
         const res = await Promise.all(batch.map(async (s) => {
           const { parsed } = await callGeminiJson(s.inputPrompt, runKey, runModels);
           return mapParsedSiloOutput(parsed, s.codeToCluster);

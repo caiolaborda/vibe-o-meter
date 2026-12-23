@@ -455,19 +455,40 @@ async function callGeminiInteraction({
       return await invokeTier('standard', timeoutMs, 0);
     }
     const queueBudgetMs = Math.min(Math.max(Number(flexTimeoutMs) || 60000, 12000), 110000);
-    const t0 = Date.now();
+    let t0 = Date.now();
     try {
       return await invokeTier('flex', timeoutMs, queueBudgetMs);
     } catch (flexErr) {
       if (!isFlexFallbackEligibleError(flexErr)) {
         throw flexErr;
       }
+      const firstElapsedMs = Date.now() - t0;
+      const isQueueTimeout = /queue timed out/i.test(String(flexErr?.message || ''));
+      // When Flex fails immediately (<8s) due to a transient 503/429 micro-spike (zero tokens billed, not a slow queue timeout),
+      // pause briefly with jitter and retry Flex once before blacklisting Flex for 3m and paying 2x Standard pricing.
+      if (!isQueueTimeout && isFlexServerCongestionError(flexErr) && firstElapsedMs < 8000) {
+        const retryPauseMs = 2200 + Math.floor(Math.random() * 900);
+        await new Promise(r => setTimeout(r, retryPauseMs));
+        t0 = Date.now();
+        try {
+          return await invokeTier('flex', timeoutMs, queueBudgetMs);
+        } catch (flexErr2) {
+          if (!isFlexFallbackEligibleError(flexErr2)) {
+            throw flexErr2;
+          }
+          if (isFlexServerCongestionError(flexErr2)) {
+            _flexCongestedByModel.set(model, Date.now() + 3 * 60 * 1000);
+          }
+          console.log(`[Gemini Flex -> Standard] ${model} Flex unavailable after retry (${Date.now() - t0}ms: ${String(flexErr2.message || '').slice(0, 100)}); falling back to Standard.`);
+          return await invokeTier('standard', timeoutMs, 0);
+        }
+      }
       // Only quarantine Flex across the model for 3m on genuine 503/429 server congestion,
       // not when a single large prompt hits its per-call queueBudgetMs.
       if (isFlexServerCongestionError(flexErr)) {
         _flexCongestedByModel.set(model, Date.now() + 3 * 60 * 1000);
       }
-      console.log(`[Gemini Flex -> Standard] ${model} Flex unavailable after ${Date.now() - t0}ms (${String(flexErr.message || '').slice(0, 100)}); falling back to Standard.`);
+      console.log(`[Gemini Flex -> Standard] ${model} Flex unavailable after ${firstElapsedMs}ms (${String(flexErr.message || '').slice(0, 100)}); falling back to Standard.`);
       return await invokeTier('standard', timeoutMs, 0);
     }
   }

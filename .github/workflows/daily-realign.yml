@@ -7,9 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       use_batch_api:
-        description: 'Submit/poll via Gemini Batch API (--batch) instead of Flex tier'
+        description: 'Submit/poll Paid overflow via Gemini Batch API (--batch) instead of Flex tier'
         required: false
         default: 'true'
+        type: string
+      bake_storylines:
+        description: 'Optionally pre-bake ISOBAR Storylines constellations (default false; ISOBAR runs on-demand)'
+        required: false
+        default: 'false'
         type: string
 
 permissions:
@@ -41,7 +46,7 @@ jobs:
       - name: Install dependencies
         run: npm ci || npm install
 
-      - name: Run Cross-Archive Realignment & Pre-Bake 08:30 UK Storylines Constellations
+      - name: Run Cross-Archive Realignment
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_PAID_API_KEY: ${{ secrets.GEMINI_PAID_API_KEY }}
@@ -51,7 +56,9 @@ jobs:
           else
             node scripts/realign-archive.js --batch
           fi
-          node scripts/bake-constellations.js --prepare-upcoming
+          if [ "${{ inputs.bake_storylines }}" = "true" ]; then
+            node scripts/bake-constellations.js --prepare-upcoming
+          fi
 
       - name: Commit updated archive & feeds
         run: |
